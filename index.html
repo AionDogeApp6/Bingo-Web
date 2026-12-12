@@ -3,39 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BINGO WEB • Multi-Nodo En Vivo</title>
+  <title>BINGO WEB • Tubo, 50/100, Chat Multimedia y Multi-Nodo</title>
   <!-- Firebase SDK v10 Compat -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
     :root {
-      --bg-dark: #140806;
+      --bg-dark: #120705;
       --bg-card: #240d09;
-      --bg-panel: #1c0b08;
+      --bg-panel: #1b0a07;
       --gold: #f5b82e;
-      --gold-bright: #ffd966;
+      --gold-bright: #ffe07d;
       --orange: #e86f1c;
       --red-velvet: #6b0f0a;
       --red-deep: #3d0704;
       --green-live: #1db954;
-      --blue-btn: #2563eb;
+      --blue-bit: #0ea5e9;
       --text-main: #fff7e8;
-      --text-muted: #d6bfa6;
-      --border-gold: rgba(245, 184, 46, 0.45);
+      --text-muted: #d8be9e;
+      --border-gold: rgba(245, 184, 46, 0.48);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Trebuchet MS', 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
       margin: 0;
-      padding: 0 0 84px 0;
-      background: radial-gradient(circle at top, #36100a 0%, var(--bg-dark) 65%);
+      padding: 0 0 88px 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(232, 111, 28, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at top, #381009 0%, var(--bg-dark) 70%);
       color: var(--text-main);
       min-height: 100vh;
+    }
+
+    body.tier-free .marquee-header {
+      background: linear-gradient(180deg, #1b5e20 0%, #0b2e13 100%);
+      border-color: #4ade80;
+    }
+
+    body.tier-standard .marquee-header {
+      background: linear-gradient(180deg, #8c160e 0%, #460805 100%);
+      border-color: var(--gold);
+    }
+
+    body.tier-high .marquee-header {
+      background: linear-gradient(180deg, #7c2d12 0%, #3b1106 100%);
+      border-color: #fb923c;
+    }
+
+    body.tier-bit .marquee-header {
+      background: linear-gradient(180deg, #0c4a6e 0%, #082f49 100%);
+      border-color: #38bdf8;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
     }
 
     .app-shell {
@@ -44,63 +67,64 @@
       padding: 10px;
     }
 
-    /* Marquesina Principal */
+    /* Tubo / Marquesina */
     .marquee-header {
-      background: linear-gradient(180deg, #8c160e 0%, #4a0905 100%);
       border: 2.5px solid var(--gold);
-      border-radius: 16px;
-      padding: 10px 12px;
+      border-radius: 999px;
+      padding: 8px 16px;
       text-align: center;
-      box-shadow: 0 0 20px rgba(245, 184, 46, 0.25);
+      box-shadow: 0 0 22px rgba(245, 184, 46, 0.25), inset 0 2px 10px rgba(255,255,255,0.16);
       user-select: none;
       cursor: pointer;
       position: relative;
+      transition: all 0.25s ease;
     }
 
     .bulbs-row {
       display: flex;
-      justify-content: space-around;
+      justify-content: space-evenly;
+      padding: 0 12px;
       margin: 2px 0;
     }
 
     .bulb {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #ffe999;
-      box-shadow: 0 0 6px #ffd24d;
-      animation: blinkBulb 1.4s infinite alternate;
+      background: #fff0ad;
+      box-shadow: 0 0 7px #ffd24d;
+      animation: blinkBulb 1.3s infinite alternate;
     }
 
     .bulb:nth-child(even) {
-      animation-delay: 0.7s;
+      animation-delay: 0.65s;
     }
 
     @keyframes blinkBulb {
-      from { opacity: 0.45; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1.15); }
+      from { opacity: 0.4; transform: scale(0.88); }
+      to { opacity: 1; transform: scale(1.18); }
     }
 
     .marquee-title {
-      margin: 4px 0;
-      font-size: 1.75rem;
+      margin: 2px 0;
+      font-size: 1.65rem;
       font-weight: 900;
-      letter-spacing: 2px;
-      color: #fff;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      letter-spacing: 2.5px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
     }
 
     .room-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(20, 8, 6, 0.78);
-      border: 1px solid var(--gold);
+      background: rgba(15, 6, 4, 0.82);
+      border: 1px solid rgba(255, 224, 125, 0.65);
       color: var(--gold-bright);
-      padding: 4px 12px;
+      padding: 3px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
     }
 
     .cloud-dot {
@@ -116,7 +140,7 @@
       box-shadow: 0 0 8px #22c55e;
     }
 
-    /* Barra de navegación */
+    /* Botones y navegación */
     .nav-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -129,33 +153,32 @@
       justify-content: space-between;
       align-items: center;
       margin-top: 6px;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .btn {
       border: 1px solid var(--border-gold);
-      background: linear-gradient(180deg, #3b1710 0%, #240c08 100%);
+      background: linear-gradient(180deg, #3b1710 0%, #220b07 100%);
       color: var(--text-main);
-      padding: 8px 10px;
+      padding: 8px 9px;
       border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       transition: transform 0.1s ease, filter 0.15s ease;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
 
     .btn-gold {
-      background: linear-gradient(180deg, #f7c33b 0%, #d48c17 100%);
+      background: linear-gradient(180deg, #ffd147 0%, #d48c17 100%);
       color: #1c0b04;
-      border-color: #ffe28a;
+      border-color: #fff0ad;
     }
 
     .btn-green {
@@ -165,9 +188,9 @@
     }
 
     .btn-blue {
-      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
       color: #fff;
-      border-color: #93c5fd;
+      border-color: #7dd3fc;
     }
 
     .btn-red {
@@ -176,7 +199,16 @@
       border-color: #fca5a5;
     }
 
-    /* Métricas de sala */
+    .admin-alert-badge {
+      background: #ef4444;
+      color: #fff;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.68rem;
+      font-weight: 900;
+    }
+
+/* Métricas */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -193,28 +225,28 @@
     }
 
     .stat-label {
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
     .stat-val {
-      font-size: 1.02rem;
-      font-weight: 800;
+      font-size: 0.98rem;
+      font-weight: 900;
       color: var(--gold-bright);
       margin-top: 2px;
     }
 
     .info-banner {
       margin-top: 8px;
-      background: rgba(58, 22, 14, 0.85);
+      background: rgba(56, 20, 12, 0.88);
       border: 1px solid var(--border-gold);
       border-radius: 11px;
       padding: 8px 10px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       text-align: center;
-      color: #fce8c5;
+      color: #ffebc2;
       line-height: 1.35;
     }
 
@@ -228,13 +260,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
 
-/* Tómbola y controles */
     .tombola-bar {
       margin-top: 8px;
-      background: linear-gradient(180deg, #2a100b 0%, #190806 100%);
+      background: linear-gradient(180deg, #2b100b 0%, #180806 100%);
       border: 1px solid var(--border-gold);
       border-radius: 12px;
       padding: 8px 10px;
@@ -246,8 +277,8 @@
     }
 
     .tombola-title {
-      font-weight: 800;
-      font-size: 0.86rem;
+      font-weight: 900;
+      font-size: 0.85rem;
       color: var(--gold-bright);
     }
 
@@ -257,7 +288,7 @@
       flex-wrap: wrap;
     }
 
-    /* Selector de cantidad de cartones */
+    /* Selector de tipo (50 / 100) y cantidad (1 a 4) */
     .card-selector-box {
       margin-top: 10px;
       background: var(--bg-panel);
@@ -267,11 +298,36 @@
       text-align: center;
     }
 
+    .mode-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mode-btn {
+      background: #140604;
+      border: 1.5px solid var(--border-gold);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(180deg, #e86f1c 0%, #9a3412 100%);
+      border-color: #fed7aa;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(232, 111, 28, 0.45);
+    }
+
     .selector-prompt {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #ffe6b8;
       margin-bottom: 8px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .qty-buttons {
@@ -285,14 +341,14 @@
       border: 1.5px solid var(--gold);
       color: #fff;
       border-radius: 10px;
-      padding: 9px 4px;
-      font-size: 0.95rem;
-      font-weight: 800;
+      padding: 8px 4px;
+      font-size: 0.92rem;
+      font-weight: 900;
       cursor: pointer;
     }
 
     .qty-btn.active {
-      background: linear-gradient(180deg, #f7c33b 0%, #d48c17 100%);
+      background: linear-gradient(180deg, #ffd147 0%, #d48c17 100%);
       color: #1c0b04;
       box-shadow: 0 0 12px rgba(245, 184, 46, 0.5);
     }
@@ -304,28 +360,16 @@
       gap: 8px;
     }
 
-    .cards-arena.grid-1 {
-      grid-template-columns: 1fr;
-    }
-
-    .cards-arena.grid-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .cards-arena.grid-3 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
+    .cards-arena.grid-1 { grid-template-columns: 1fr; }
+    .cards-arena.grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .cards-arena.grid-3 { grid-template-columns: repeat(2, 1fr); }
     .cards-arena.grid-3 .bingo-card:nth-child(3) {
       grid-column: 1 / -1;
-      max-width: 68%;
+      max-width: 70%;
       margin: 0 auto;
       width: 100%;
     }
-
-    .cards-arena.grid-4 {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    .cards-arena.grid-4 { grid-template-columns: repeat(2, 1fr); }
 
     .bingo-card {
       background: #fff9ef;
@@ -340,7 +384,7 @@
       background: linear-gradient(90deg, #7c130c, #b91c1c);
       color: #fff;
       padding: 4px 8px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       display: flex;
       justify-content: space-between;
@@ -354,7 +398,7 @@
       color: #1f0d04;
       font-weight: 900;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       padding: 2px 0;
     }
 
@@ -374,34 +418,42 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       cursor: pointer;
       user-select: none;
       border: 1px solid #d6c3a9;
-      position: relative;
+      transition: box-shadow 0.2s ease, transform 0.12s ease;
     }
 
     .grid-2 .cell,
     .grid-3 .cell,
     .grid-4 .cell {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
     }
 
     .cell.free {
       background: #fde68a;
       color: #92400e;
-      font-size: 0.62rem;
+      font-size: 0.58rem;
     }
 
     .cell.called-hint {
       border-color: #f59e0b;
-      box-shadow: inset 0 0 0 1.5px #f59e0b;
+      box-shadow: 0 0 7px rgba(245, 158, 11, 0.85), inset 0 0 4px rgba(251, 191, 36, 0.75);
+      animation: softGlow 1.5s infinite alternate;
+    }
+
+    @keyframes softGlow {
+      from { box-shadow: 0 0 5px rgba(245, 158, 11, 0.65), inset 0 0 3px rgba(251, 191, 36, 0.5); }
+      to { box-shadow: 0 0 10px rgba(251, 191, 36, 0.95), inset 0 0 6px rgba(245, 158, 11, 0.85); }
     }
 
     .cell.marked {
       background: radial-gradient(circle, #ef4444 0%, #991b1b 100%);
       color: #fff;
       border-color: #7f1d1d;
+      box-shadow: none;
+      animation: none;
     }
 
     .card-footer-actions {
@@ -419,18 +471,18 @@
       color: #78350f;
       border-radius: 6px;
       padding: 2px 6px;
-      font-weight: 700;
-      font-size: 0.66rem;
+      font-weight: 800;
+      font-size: 0.65rem;
       cursor: pointer;
     }
 
-    /* Barra inferior fija de bola y ¡BINGO! */
+    /* Barra inferior fija */
     .bottom-dock {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(20, 8, 6, 0.96);
+      background: rgba(18, 7, 5, 0.96);
       border-top: 2px solid var(--gold);
       padding: 8px 12px;
       z-index: 90;
@@ -446,8 +498,8 @@
     }
 
     .current-ball {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #fff7cc, #f5b82e 65%, #b45309 100%);
       color: #1c0b04;
@@ -461,21 +513,14 @@
       box-shadow: 0 0 14px rgba(245, 184, 46, 0.55);
     }
 
-    .current-ball small {
-      font-size: 0.56rem;
-      line-height: 1;
-    }
+    .current-ball small { font-size: 0.55rem; line-height: 1; }
+    .current-ball span { font-size: 1rem; line-height: 1.1; }
 
-    .current-ball span {
-      font-size: 1.05rem;
-      line-height: 1.1;
-    }
-
-.history-strip {
+    .history-strip {
       flex: 1;
       overflow-x: auto;
       white-space: nowrap;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
@@ -488,7 +533,7 @@
       padding: 2px 7px;
       margin-right: 4px;
       font-weight: 700;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
     }
 
     .bingo-call-btn {
@@ -496,8 +541,8 @@
       border: 2px solid #ffd966;
       color: #fff;
       font-weight: 900;
-      font-size: 0.92rem;
-      padding: 11px 14px;
+      font-size: 0.88rem;
+      padding: 10px 13px;
       border-radius: 12px;
       cursor: pointer;
       flex-shrink: 0;
@@ -508,7 +553,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
@@ -516,9 +561,7 @@
       z-index: 200;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       background: #210c08;
@@ -526,10 +569,10 @@
       border-radius: 16px;
       width: 100%;
       max-width: 500px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       padding: 14px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.85);
     }
 
     .modal-header {
@@ -544,16 +587,13 @@
     .modal-header h3 {
       margin: 0;
       color: var(--gold-bright);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
-    .field-group {
-      margin-bottom: 9px;
-    }
-
+.field-group { margin-bottom: 9px; }
     .field-group label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       margin-bottom: 3px;
     }
@@ -584,20 +624,29 @@
       text-align: left;
     }
 
-    .room-item.zona-bit {
+    .room-item.tier-free-item {
+      border-color: #4ade80;
+      background: linear-gradient(180deg, #0d2b15 0%, #140806 100%);
+    }
+
+    .room-item.tier-high-item {
+      border-color: #fb923c;
+      background: linear-gradient(180deg, #38180a 0%, #140806 100%);
+    }
+
+    .room-item.tier-bit-item {
       border-color: #38bdf8;
-      background: linear-gradient(180deg, #0f2942 0%, #140806 100%);
+      background: linear-gradient(180deg, #0c2e47 0%, #140806 100%);
     }
 
-    .room-item.active-room {
-      outline: 2px solid #22c55e;
-    }
+    .room-item.active-room { outline: 2px solid #22c55e; }
 
+    /* Chat multimedia + reacciones */
     .chat-box {
       background: #120604;
       border: 1px solid var(--border-gold);
       border-radius: 10px;
-      height: 170px;
+      height: 215px;
       overflow-y: auto;
       padding: 8px;
       font-size: 0.78rem;
@@ -605,12 +654,87 @@
     }
 
     .chat-msg {
-      margin-bottom: 6px;
-      line-height: 1.3;
+      background: #1c0a07;
+      border: 1px solid rgba(245, 184, 46, 0.22);
+      border-radius: 9px;
+      padding: 6px 8px;
+      margin-bottom: 7px;
+      line-height: 1.32;
     }
 
-    .chat-msg strong {
+    .chat-msg strong { color: var(--gold-bright); }
+
+    .chat-sticker {
+      font-size: 1.65rem;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .chat-img {
+      max-width: 100%;
+      max-height: 150px;
+      border-radius: 8px;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .chat-audio {
+      width: 100%;
+      height: 30px;
+      margin-top: 4px;
+    }
+
+    .reaction-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+
+    .react-chip {
+      border: 1px solid rgba(245, 184, 46, 0.35);
+      background: #2b100b;
+      color: #fff;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+
+    .react-chip.has-count {
+      background: rgba(245, 184, 46, 0.22);
+      border-color: var(--gold);
       color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .sticker-strip {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #1a0906;
+      border: 1px solid var(--border-gold);
+      border-radius: 9px;
+      padding: 6px;
+      margin-bottom: 7px;
+    }
+
+    .sticker-strip.open { display: flex; }
+
+    .sticker-pick-btn {
+      background: #29100b;
+      border: 1px solid rgba(245,184,46,0.3);
+      border-radius: 8px;
+      font-size: 1.2rem;
+      padding: 4px 7px;
+      cursor: pointer;
+    }
+
+    .chat-media-toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
 
     .tab-strip {
@@ -629,6 +753,14 @@
       font-size: 0.78rem;
     }
 
+    .proof-thumb {
+      max-width: 100%;
+      max-height: 160px;
+      border-radius: 8px;
+      margin-top: 6px;
+      border: 1px solid var(--border-gold);
+    }
+
     .toast {
       position: fixed;
       top: 14px;
@@ -643,20 +775,19 @@
       font-weight: 700;
       z-index: 350;
       display: none;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.7);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.75);
       text-align: center;
       max-width: 92%;
     }
   </style>
 </head>
-<body>
+<body class="tier-free">
   <div id="toast" class="toast"></div>
 
   <div class="app-shell">
-    <!-- Marquesina con acceso oculto de 7 toques al panel admin -->
+    <!-- Tubo / Marquesina con acceso oculto de 7 toques al panel admin -->
     <header class="marquee-header" id="marqueeHeader" title="Bingo Web">
       <div class="bulbs-row">
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
       </div>
@@ -665,8 +796,7 @@
         <span id="cloudDot" class="cloud-dot"></span>
         <span id="roomHeaderLabel">Sala 1/100 • Gratis (0 Bs)</span>
       </div>
-      <div class="bulbs-row" style="margin-top:4px;">
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <div class="bulbs-row">
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
       </div>
@@ -674,7 +804,7 @@
 
     <!-- Navegación principal -->
     <nav class="nav-bar">
-      <button class="btn" onclick="goPrevRoom()">◀ Atrás</button>
+      <button class="btn" onclick="goBackAction()">◀ Atrás</button>
       <button class="btn btn-gold" onclick="openRoomsModal()">🏛 100 Salas</button>
       <button class="btn btn-blue" onclick="openCommunityModal()">👥 Comunidad</button>
       <button class="btn" onclick="openAccountModal()">🔑 Cuenta</button>
@@ -682,7 +812,10 @@
 
     <div class="sub-nav">
       <button class="btn" id="voiceBtn" onclick="toggleVoice()">🔊 Voz: ON</button>
-      <span id="cloudStatusText" style="font-size:0.72rem; color:#d6bfa6;">Conectando nube...</span>
+      <span id="cloudStatusText" style="font-size:0.72rem; color:#d8be9e;">Conectando nube...</span>
+      <button class="btn" id="adminAlertBtn" style="display:none;" onclick="openAdminModalDirect()">
+        🔔 Pagos <span class="admin-alert-badge" id="adminPendingCount">0</span>
+      </button>
       <button class="btn btn-red" onclick="resetCurrentGame(true)">✖ Reiniciar</button>
     </div>
 
@@ -703,7 +836,7 @@
     </section>
 
     <div class="info-banner" id="roomRuleBanner">
-      Sala 1 Totalmente Gratis: Juega sin apostar • Máx. 4 cartones/persona • Cuadro(4)/Cruz(5) +1% cartón (máx. 2/juego).
+      Sala 1 Totalmente Gratis: Bingo Web 50 y 100 sin apostar • Máx. 4 cartones/persona • Cuadro(4)/Cruz(5) +1% cartón (máx. 2/juego).
     </div>
 
     <!-- Barra de Comunidad -->
@@ -717,7 +850,7 @@
     <!-- Barra de Jugador y Caja -->
     <div class="panel-row">
       <div>
-        <div>Jugador: <strong id="playerNameLabel">Invitado</strong></div>
+        <div>Jugador: <strong id="playerNameLabel">Invitado (Sala 1 Gratis)</strong></div>
         <div style="font-size:0.73rem; color:var(--text-muted);">
           Saldo: <span id="playerBalanceInline">0.00 Bs</span> • Cuadro/Cruz: <span id="sidePatternCount">0</span>/2 en juego
         </div>
@@ -734,10 +867,18 @@
       </div>
     </div>
 
-    <!-- Selector inmediato de 1 a 4 cartones -->
+    <!-- Dos tipos de cartones (Bingo Web 50 y 100) + Cantidad (1-4) -->
     <section class="card-selector-box">
+      <div class="mode-switch-row">
+        <button class="mode-btn active" id="modeBtn50" onclick="selectCardMode(50)">
+          🎟️ Bingo Web 50 <span id="mode50PriceTag">(Gratis)</span>
+        </button>
+        <button class="mode-btn" id="modeBtn100" onclick="selectCardMode(100)">
+          👑 Bingo Web 100 <span id="mode100PriceTag">(Gratis)</span>
+        </button>
+      </div>
       <div class="selector-prompt" id="selectorPromptText">
-        Toca 1, 2, 3 o 4 para abrir tus cartones de Bingo Web de inmediato:
+        Toca 1, 2, 3 o 4 para abrir tus cartones de Bingo Web 50 de inmediato:
       </div>
       <div class="qty-buttons">
         <button class="qty-btn" id="qtyBtn1" onclick="selectCardQuantity(1)">🎫 1</button>
@@ -765,7 +906,7 @@
     </div>
   </div>
 
-<!-- MODAL: 100 SALAS -->
+  <!-- MODAL: 100 SALAS -->
   <div class="modal-backdrop" id="roomsModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -775,14 +916,15 @@
       <div class="tab-strip">
         <button class="btn btn-gold" onclick="renderRoomsList('all')">Todas (1-100)</button>
         <button class="btn" onclick="renderRoomsList('free')">Gratis</button>
-        <button class="btn" onclick="renderRoomsList('standard')">Estándar (2-80)</button>
+        <button class="btn" onclick="renderRoomsList('standard')">Clásica (2-50)</button>
+        <button class="btn" onclick="renderRoomsList('high')">Alta (51-80)</button>
         <button class="btn btn-blue" onclick="renderRoomsList('bit')">⚡ Zona Bit (81-100)</button>
       </div>
       <div id="roomsListContainer" class="rooms-grid"></div>
     </div>
   </div>
 
-  <!-- MODAL: COMUNIDAD Y CHAT EN VIVO -->
+<!-- MODAL: COMUNIDAD Y CHAT MULTIMEDIA EN VIVO -->
   <div class="modal-backdrop" id="communityModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -815,8 +957,27 @@
       </div>
 
       <div class="field-group">
-        <label>💬 Chat exclusivo de la comunidad (sincronizado en tiempo real):</label>
+        <label>💬 Chat en vivo (texto, notas de voz, stickers, fotos y reacciones):</label>
         <div id="communityChatBox" class="chat-box"></div>
+
+        <div id="stickerStrip" class="sticker-strip">
+          <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('🎱')">🎱</button>
+          <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('🏆')">🏆</button>
+          <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('🔥')">🔥</button>
+          <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('😂')">😂</button>
+          <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('👏')">👏</button>
+          <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('🍀')">🍀</button>
+          <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('🎉')">🎉</button>
+          <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('⚡')">⚡</button>
+        </div>
+
+        <div class="chat-media-toolbar">
+          <button type="button" class="btn" onclick="toggleStickerStrip()">😄 Stickers</button>
+          <button type="button" class="btn btn-blue" onclick="triggerChatImagePicker()">🖼️ Foto</button>
+          <button type="button" class="btn btn-green" id="voiceRecordBtn" onclick="toggleVoiceNoteRecording()">🎙️ Nota de voz</button>
+          <input type="file" id="chatImageInput" accept="image/*" style="display:none;" onchange="handleChatImageSelected(event)" />
+        </div>
+
         <div style="display:flex; gap:6px;">
           <input type="text" id="commChatInput" class="input" placeholder="Escribe un mensaje a tu comunidad..." onkeydown="if(event.key==='Enter') handleSendCommunityChat()" />
           <button class="btn btn-gold" onclick="handleSendCommunityChat()">Enviar</button>
@@ -872,7 +1033,7 @@
         <div class="list-card">
           <strong>Datos para Recarga (Pago Móvil / Transferencia):</strong><br/>
           C.I.: 18.861.481 • Teléfono: 0414-5834403 • Venezuela<br/>
-          <small style="color:var(--text-muted);">Tras reportar tu referencia, el administrador acreditará tu saldo.</small>
+          <small style="color:var(--text-muted);">Tu reporte y captura llegan directamente al buzón administrativo en la nube.</small>
         </div>
         <div class="field-group">
           <label>Monto a recargar (Bs)</label>
@@ -883,7 +1044,7 @@
           <input type="text" id="depRefInput" class="input" placeholder="Últimos 6 dígitos o referencia completa" />
         </div>
         <div class="field-group">
-          <label>Captura / Comprobante (opcional)</label>
+          <label>Captura / Comprobante de pago</label>
           <input type="file" id="depProofInput" class="input" accept="image/*" />
         </div>
         <button class="btn btn-green" style="width:100%;" onclick="submitDepositRequest()">Enviar Reporte de Recarga</button>
@@ -936,7 +1097,7 @@
 
   <script>
     /*****************************************************************
-     * 1. CONFIGURACIÓN REAL DE FIREBASE (PROYECTO: aiondogeapp6)
+     * 1. CONFIGURACIÓN FIREBASE (PROYECTO: aiondogeapp6)
      *****************************************************************/
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyA7j5vH-flLocY-7FE0CRPzXgXGWzUf0L4",
@@ -950,23 +1111,30 @@
     };
 
     const STORAGE_KEYS = {
-      USER: "bw_current_user_v2",
-      USERS_DB: "bw_users_db_v2",
-      DEPOSITS: "bw_deposits_v2",
-      WITHDRAWALS: "bw_withdrawals_v2",
-      COMMUNITIES: "bw_communities_v2",
-      ACTIVE_COMM: "bw_active_comm_v2",
-      COMM_CHATS: "bw_comm_chats_v2",
-      ADMIN_PASS: "bw_admin_pass_v2",
-      CLIENT_ID: "bw_client_node_id_v2"
+      USER: "bw_current_user_v4",
+      USERS_DB: "bw_users_db_v4",
+      DEPOSITS: "bw_deposits_v4",
+      WITHDRAWALS: "bw_withdrawals_v4",
+      ACTIVE_COMM: "bw_active_comm_v4",
+      COMM_CHATS: "bw_comm_chats_v4",
+      ADMIN_PASS: "bw_admin_pass_v4",
+      CLIENT_ID: "bw_client_node_id_v4"
     };
+
+    const REACTION_EMOJIS = ["👍", "🔥", "🎱", "😂", "❤️"];
 
     let db = null;
     let isCloudLive = false;
+    let adminAuthenticated = false;
+    let activeAdminTab = "deposits";
     let roomListenerRef = null;
     let commChatListenerRef = null;
     let autoDrawTimer = null;
     let voiceEnabled = true;
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecordingVoice = false;
 
     function getClientId() {
       let cid = localStorage.getItem(STORAGE_KEYS.CLIENT_ID);
@@ -980,44 +1148,28 @@
     const CLIENT_NODE_ID = getClientId();
 
     /*****************************************************************
-     * 2. CATÁLOGO DE 100 SALAS (SALA 1 GRATIS + ESTÁNDAR + ZONA BIT)
+     * 2. CATÁLOGO DE 100 SALAS Y TIPOS DE CARTÓN (50 / 100)
      *****************************************************************/
     const ROOMS = Array.from({ length: 100 }, (_, idx) => {
       const id = idx + 1;
       if (id === 1) {
-        return {
-          id: 1,
-          name: "Sala 1 • Gratis",
-          tier: "free",
-          cardPrice: 0,
-          basePrize: 0,
-          minBalance: 0
-        };
+        return { id: 1, name: "Sala 1 • Gratis", tier: "free", basePrice: 0, basePrize: 0 };
+      }
+      if (id <= 50) {
+        const basePrice = id * 25;
+        return { id, name: `Sala ${id} • Clásica`, tier: "standard", basePrice, basePrize: basePrice * 12 };
       }
       if (id <= 80) {
-        const price = id * 25;
-        return {
-          id,
-          name: `Sala ${id} • Clásica`,
-          tier: "standard",
-          cardPrice: price,
-          basePrize: price * 12,
-          minBalance: price
-        };
+        const basePrice = id * 45;
+        return { id, name: `Sala ${id} • Alta`, tier: "high", basePrice, basePrize: basePrice * 15 };
       }
       const bitStep = id - 80;
-      const price = 2500 + bitStep * 500;
-      return {
-        id,
-        name: `Sala ${id} • Zona Bit`,
-        tier: "bit",
-        cardPrice: price,
-        basePrize: price * 18,
-        minBalance: price
-      };
+      const basePrice = 4000 + bitStep * 600;
+      return { id, name: `Sala ${id} • Zona Bit`, tier: "bit", basePrice, basePrize: basePrice * 20 };
     });
 
     let currentRoom = ROOMS[0];
+    let selectedCardMode = 50;
     let selectedCardQty = 0;
     let activeCards = [];
     let drawnBalls = [];
@@ -1028,8 +1180,18 @@
     let activeCommunity = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVE_COMM) || "null");
     let communityChatsMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMM_CHATS) || "{}");
 
+    function getUnitCardPrice(mode = selectedCardMode, room = currentRoom) {
+      if (room.id === 1 || room.basePrice === 0) return 0;
+      return mode === 100 ? Number((room.basePrice * 1.8).toFixed(2)) : room.basePrice;
+    }
+
+    function getRoomPrizeForMode(mode = selectedCardMode, room = currentRoom) {
+      if (room.basePrize === 0) return 0;
+      return mode === 100 ? Number((room.basePrize * 2).toFixed(2)) : room.basePrize;
+    }
+
 /*****************************************************************
-     * 3. UTILIDADES DE INTERFAZ Y VOZ
+     * 3. UTILIDADES DE INTERFAZ, VOZ Y BOTÓN ATRÁS
      *****************************************************************/
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1045,6 +1207,20 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
+    }
+
+    function goBackAction() {
+      const openBackdrop = document.querySelector(".modal-backdrop.open");
+      if (openBackdrop) {
+        openBackdrop.classList.remove("open");
+        return;
+      }
+      if (currentRoom.id > 1) {
+        enterRoom(currentRoom.id - 1);
+        showToast(`Volviste a la Sala ${currentRoom.id}.`);
+      } else {
+        showToast("Estás en la Sala 1 principal.");
+      }
     }
 
     function toggleVoice() {
@@ -1072,11 +1248,11 @@
     }
 
     /*****************************************************************
-     * 4. MOTOR EN TIEMPO REAL MULTI-NODO (FIREBASE REALTIME DATABASE)
+     * 4. MOTOR EN TIEMPO REAL MULTI-NODO Y BUZÓN ADMIN EN LA NUBE
      *****************************************************************/
     function getActiveChannelKey() {
       const commPart = activeCommunity && activeCommunity.id ? activeCommunity.id : "public";
-      return `${commPart}__room_${currentRoom.id}`;
+      return `${commPart}__room_${currentRoom.id}__m${selectedCardMode}`;
     }
 
     function initRealtimeCloud() {
@@ -1101,6 +1277,7 @@
 
         subscribeToActiveChannel();
         attachActiveCommunityChatListener();
+        attachAdminInboxListeners();
       } catch (err) {
         console.warn("Firebase fallback local:", err);
         isCloudLive = false;
@@ -1142,6 +1319,7 @@
         drawnBalls,
         sidePatternsWon,
         gameEnded,
+        mode: selectedCardMode,
         updatedBy: CLIENT_NODE_ID,
         updatedAt: Date.now(),
         ...extra
@@ -1154,24 +1332,32 @@
       const chatKey = getActiveChannelKey();
       commChatListenerRef = db.ref(`bingo_web/comm_chats/${chatKey}`);
       commChatListenerRef.limitToLast(60).on("value", (snap) => {
-        const val = snap.val();
-        const msgs = val ? Object.values(val) : [];
+        const val = snap.val() || {};
+        const msgs = Object.entries(val).map(([key, item]) => ({
+          id: key,
+          ...item
+        })).sort((a, b) => (a.ts || 0) - (b.ts || 0));
         communityChatsMap[chatKey] = msgs;
         localStorage.setItem(STORAGE_KEYS.COMM_CHATS, JSON.stringify(communityChatsMap));
         renderCommunityChat();
       });
     }
 
-    function sendCommunityMessageCloud(text) {
-      const clean = (text || "").trim();
-      if (!clean) return;
+    function sendChatPayload(payload) {
       const sender = currentUser ? currentUser.name : `Jugador-${CLIENT_NODE_ID.slice(-4)}`;
-      const msg = { sender, text: clean, ts: Date.now() };
+      const msg = {
+        sender,
+        senderNode: CLIENT_NODE_ID,
+        reactions: {},
+        ts: Date.now(),
+        ...payload
+      };
       const chatKey = getActiveChannelKey();
 
       if (db) {
         db.ref(`bingo_web/comm_chats/${chatKey}`).push(msg);
       } else {
+        msg.id = "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
         communityChatsMap[chatKey] = communityChatsMap[chatKey] || [];
         communityChatsMap[chatKey].push(msg);
         localStorage.setItem(STORAGE_KEYS.COMM_CHATS, JSON.stringify(communityChatsMap));
@@ -1179,8 +1365,80 @@
       }
     }
 
+    function toggleChatReaction(msgId, emoji) {
+      const chatKey = getActiveChannelKey();
+      const list = communityChatsMap[chatKey] || [];
+      const target = list.find(m => m.id === msgId);
+      if (!target) return;
+
+      target.reactions = target.reactions || {};
+      const nextCount = Number(target.reactions[emoji] || 0) + 1;
+      target.reactions[emoji] = nextCount;
+      localStorage.setItem(STORAGE_KEYS.COMM_CHATS, JSON.stringify(communityChatsMap));
+      renderCommunityChat();
+
+      if (db && !String(msgId).startsWith("local_")) {
+        db.ref(`bingo_web/comm_chats/${chatKey}/${msgId}/reactions/${emoji}`).set(nextCount);
+      }
+    }
+
+    function attachAdminInboxListeners() {
+      if (!db) return;
+      db.ref("bingo_web/admin_inbox/deposits").on("value", (snap) => {
+        const val = snap.val() || {};
+        const list = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        localStorage.setItem(STORAGE_KEYS.DEPOSITS, JSON.stringify(list));
+        updateAdminNotificationBadge();
+        if (adminAuthenticated && activeAdminTab === "deposits") {
+          renderAdminTab("deposits");
+        }
+      });
+
+      db.ref("bingo_web/admin_inbox/withdrawals").on("value", (snap) => {
+        const val = snap.val() || {};
+        const list = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        localStorage.setItem(STORAGE_KEYS.WITHDRAWALS, JSON.stringify(list));
+        updateAdminNotificationBadge();
+        if (adminAuthenticated && activeAdminTab === "withdrawals") {
+          renderAdminTab("withdrawals");
+        }
+      });
+
+      db.ref("bingo_web/users").on("value", (snap) => {
+        const val = snap.val() || {};
+        const users = Object.values(val);
+        if (users.length) {
+          localStorage.setItem(STORAGE_KEYS.USERS_DB, JSON.stringify(users));
+          if (currentUser && currentUser.email) {
+            const mine = users.find(u => u.email === currentUser.email);
+            if (mine && typeof mine.balance === "number" && mine.balance !== currentUser.balance) {
+              currentUser.balance = mine.balance;
+              localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+              refreshHeaderAndBalances();
+            }
+          }
+          if (adminAuthenticated && activeAdminTab === "users") {
+            renderAdminTab("users");
+          }
+        }
+      });
+    }
+
+    function updateAdminNotificationBadge() {
+      const deps = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPOSITS) || "[]");
+      const wds = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
+      const pendingCount =
+        deps.filter(d => d.status === "pending").length +
+        wds.filter(w => w.status === "pending").length;
+
+      const btn = document.getElementById("adminAlertBtn");
+      const badge = document.getElementById("adminPendingCount");
+      badge.textContent = String(pendingCount);
+      btn.style.display = pendingCount > 0 ? "inline-flex" : "none";
+    }
+
     /*****************************************************************
-     * 5. LÓGICA DE SALAS, SALDO Y GENERACIÓN DE CARTONES
+     * 5. LÓGICA DE SALAS, MODO 50/100, SALDO Y CARTONES
      *****************************************************************/
     function getUserBalance() {
       return currentUser ? Number(currentUser.balance || 0) : 0;
@@ -1212,28 +1470,43 @@
       return true;
     }
 
+    function applyRoomVisualTheme() {
+      document.body.classList.remove("tier-free", "tier-standard", "tier-high", "tier-bit");
+      document.body.classList.add(`tier-${currentRoom.tier}`);
+    }
+
     function refreshHeaderAndBalances() {
+      applyRoomVisualTheme();
       const bal = getUserBalance().toFixed(2);
-      const priceLabel = currentRoom.cardPrice === 0 ? "Gratis (0 Bs)" : `${currentRoom.cardPrice} Bs/cartón`;
+      const unitPrice = getUnitCardPrice(selectedCardMode, currentRoom);
+      const prizeBase = getRoomPrizeForMode(selectedCardMode, currentRoom);
+      const priceLabel = unitPrice === 0 ? "Gratis (0 Bs)" : `${unitPrice} Bs/cartón`;
+
       document.getElementById("roomHeaderLabel").textContent = `${currentRoom.name} • ${priceLabel}`;
       document.getElementById("userBalanceVal").textContent = `${bal} Bs`;
       document.getElementById("playerBalanceInline").textContent = `${bal} Bs`;
       document.getElementById("playerNameLabel").textContent = currentUser ? currentUser.name : "Invitado (Sala 1 Gratis)";
 
-      const pot = (activeCards.length * currentRoom.cardPrice) + currentRoom.basePrize;
+      const pot = (activeCards.length * unitPrice) + prizeBase;
       document.getElementById("roomPotVal").textContent = `${pot.toFixed(2)} Bs`;
-      document.getElementById("basePrizeVal").textContent = `${currentRoom.basePrize.toFixed(2)} Bs`;
+      document.getElementById("basePrizeVal").textContent = `${prizeBase.toFixed(2)} Bs`;
       document.getElementById("sidePatternCount").textContent = String(sidePatternsWon);
+
+      const p50 = getUnitCardPrice(50, currentRoom);
+      const p100 = getUnitCardPrice(100, currentRoom);
+      document.getElementById("mode50PriceTag").textContent = p50 === 0 ? "(Gratis)" : `(${p50} Bs)`;
+      document.getElementById("mode100PriceTag").textContent = p100 === 0 ? "(Gratis)" : `(${p100} Bs)`;
+      document.getElementById("selectorPromptText").textContent =
+        `Toca 1, 2, 3 o 4 para abrir tus cartones de Bingo Web ${selectedCardMode} de inmediato:`;
 
       if (currentRoom.id === 1) {
         document.getElementById("roomRuleBanner").textContent =
-          "Sala 1 Totalmente Gratis: Juega sin apostar • Máx. 4 cartones/persona • Cuadro(4)/Cruz(5) +1% cartón (máx. 2/juego).";
+          "Sala 1 Totalmente Gratis: Bingo Web 50 y 100 sin apostar • Máx. 4 cartones/persona • Cuadro(4)/Cruz(5) +1% cartón (máx. 2/juego).";
       } else {
         document.getElementById("roomRuleBanner").textContent =
-          `${currentRoom.name}: Valor ${currentRoom.cardPrice} Bs/cartón • Premio Base ${currentRoom.basePrize} Bs • Cuadro/Cruz +1% cartón (máx. 2/juego).`;
+          `${currentRoom.name} • Modo ${selectedCardMode}: ${unitPrice} Bs/cartón • Premio Base ${prizeBase} Bs • Cuadro/Cruz +1% cartón (máx. 2/juego).`;
       }
 
-      // Control de dirección de juego en comunidad privada vs sala pública
       const controlsEl = document.getElementById("tombolaControls");
       if (activeCommunity && activeCommunity.ownerId && activeCommunity.ownerId !== CLIENT_NODE_ID) {
         controlsEl.innerHTML = `<span style="font-size:0.75rem; color:#fde68a;">🎙️ Dirige: <strong>${activeCommunity.ownerName}</strong></span>`;
@@ -1245,16 +1518,31 @@
       }
     }
 
+    function selectCardMode(mode) {
+      selectedCardMode = mode === 100 ? 100 : 50;
+      document.getElementById("modeBtn50").classList.toggle("active", selectedCardMode === 50);
+      document.getElementById("modeBtn100").classList.toggle("active", selectedCardMode === 100);
+      selectedCardQty = 0;
+      activeCards = [];
+      document.querySelectorAll(".qty-btn").forEach(b => b.classList.remove("active"));
+      refreshHeaderAndBalances();
+      renderCardsArena();
+      subscribeToActiveChannel();
+      attachActiveCommunityChatListener();
+    }
+
     function enterRoom(roomId) {
       const target = ROOMS.find(r => r.id === Number(roomId)) || ROOMS[0];
-      if (target.id > 1) {
+      const requiredBalance = getUnitCardPrice(selectedCardMode, target);
+
+      if (target.id > 1 && requiredBalance > 0) {
         if (!currentUser) {
           showToast("Regístrate o inicia sesión para entrar en salas con apuesta.");
           openAccountModal();
           return;
         }
-        if (getUserBalance() < target.cardPrice) {
-          showToast(`Saldo insuficiente para ${target.name} (mínimo ${target.cardPrice} Bs).`);
+        if (getUserBalance() < requiredBalance) {
+          showToast(`Saldo insuficiente para ${target.name} (mínimo ${requiredBalance} Bs).`);
           openWalletModal();
           return;
         }
@@ -1277,19 +1565,14 @@
       closeModal("roomsModal");
     }
 
-    function goPrevRoom() {
-      if (currentRoom.id > 1) enterRoom(currentRoom.id - 1);
-      else showToast("Ya estás en la Sala 1.");
-    }
+function generateBingoCard(index, mode = selectedCardMode) {
+      const maxNum = mode === 100 ? 100 : 50;
+      const step = maxNum / 5;
+      const ranges = Array.from({ length: 5 }, (_, c) => [
+        Math.floor(c * step) + 1,
+        Math.floor((c + 1) * step)
+      ]);
 
-    function generateBingoCard(index) {
-      const ranges = [
-        [1, 15],
-        [16, 30],
-        [31, 45],
-        [46, 60],
-        [61, 75]
-      ];
       const cols = ranges.map(([min, max]) => {
         const pool = [];
         for (let n = min; n <= max; n++) pool.push(n);
@@ -1314,7 +1597,8 @@
       }
 
       return {
-        id: `C-${index + 1}-${Math.floor(100 + Math.random() * 900)}`,
+        id: `BW${mode}-${index + 1}-${Math.floor(100 + Math.random() * 900)}`,
+        mode,
         grid,
         sideClaimed: false
       };
@@ -1322,7 +1606,8 @@
 
     function selectCardQuantity(qty) {
       const count = Math.min(4, Math.max(1, Number(qty)));
-      const totalCost = count * currentRoom.cardPrice;
+      const unitPrice = getUnitCardPrice(selectedCardMode, currentRoom);
+      const totalCost = Number((count * unitPrice).toFixed(2));
 
       if (totalCost > 0) {
         if (!currentUser) {
@@ -1331,7 +1616,7 @@
           return;
         }
         if (getUserBalance() < totalCost) {
-          showToast(`Necesitas ${totalCost.toFixed(2)} Bs para ${count} cartón(es). Recarga tu saldo.`);
+          showToast(`Necesitas ${totalCost.toFixed(2)} Bs para ${count} cartón(es) Bingo Web ${selectedCardMode}.`);
           openWalletModal();
           return;
         }
@@ -1339,7 +1624,7 @@
       }
 
       selectedCardQty = count;
-      activeCards = Array.from({ length: count }, (_, i) => generateBingoCard(i));
+      activeCards = Array.from({ length: count }, (_, i) => generateBingoCard(i, selectedCardMode));
 
       document.querySelectorAll(".qty-btn").forEach((btn, idx) => {
         btn.classList.toggle("active", idx + 1 === count);
@@ -1347,7 +1632,7 @@
 
       refreshHeaderAndBalances();
       renderCardsArena();
-      showToast(`${count} cartón(es) abierto(s) de inmediato en ${currentRoom.name}.`);
+      showToast(`${count} cartón(es) Bingo Web ${selectedCardMode} abierto(s).`);
     }
 
     function toggleCellMark(cardIdx, r, c) {
@@ -1390,8 +1675,6 @@
 
       const g = card.grid;
       const isMarked = (r, c) => g[r][c].free || (g[r][c].marked && drawnBalls.includes(g[r][c].num));
-
-// Cuadro (4 esquinas) o Cruz pequeña alrededor del centro
       const cuatroEsquinas = isMarked(0, 0) && isMarked(0, 4) && isMarked(4, 0) && isMarked(4, 4);
       const cruzCentral = isMarked(1, 2) && isMarked(3, 2) && isMarked(2, 1) && isMarked(2, 3) && isMarked(2, 2);
 
@@ -1402,7 +1685,8 @@
 
       card.sideClaimed = true;
       sidePatternsWon += 1;
-      const bonus = currentRoom.cardPrice > 0 ? currentRoom.cardPrice * 0.01 * activeCards.length : 0;
+      const unitPrice = getUnitCardPrice(card.mode, currentRoom);
+      const bonus = unitPrice > 0 ? unitPrice * 0.01 * activeCards.length : 0;
       if (bonus > 0) updateUserBalance(bonus);
 
       pushChannelStateToCloud();
@@ -1432,7 +1716,9 @@
         return;
       }
 
-      const prize = (activeCards.length * currentRoom.cardPrice) + currentRoom.basePrize;
+      const unitPrice = getUnitCardPrice(selectedCardMode, currentRoom);
+      const prizeBase = getRoomPrizeForMode(selectedCardMode, currentRoom);
+      const prize = (activeCards.length * unitPrice) + prizeBase;
       if (prize > 0 && currentUser) {
         updateUserBalance(prize);
       }
@@ -1455,9 +1741,7 @@
       arena.innerHTML = activeCards.map((card, idx) => {
         const cellsHtml = card.grid.map((row, r) =>
           row.map((cell, c) => {
-            if (cell.free) {
-              return `<div class="cell free">LIBRE</div>`;
-            }
+            if (cell.free) return `<div class="cell free">LIBRE</div>`;
             const isCalled = drawnBalls.includes(cell.num);
             const cls = [
               "cell",
@@ -1471,7 +1755,7 @@
         return `
           <article class="bingo-card">
             <div class="card-top">
-              <span>Cartón #${idx + 1}</span>
+              <span>BW-${card.mode} #${idx + 1}</span>
               <span>${card.id}</span>
             </div>
             <div class="bingo-letters">
@@ -1495,15 +1779,16 @@
         showToast("Solo el creador de la comunidad puede lanzar bolas en esta sala.");
         return;
       }
-      if (drawnBalls.length >= 75) {
+      const maxBall = selectedCardMode === 100 ? 100 : 75;
+      if (drawnBalls.length >= maxBall) {
         stopAutoDraw();
-        showToast("Ya salieron las 75 bolas de la tómbola.");
+        showToast(`Ya salieron todas las ${maxBall} bolas.`);
         return;
       }
 
       let next;
       do {
-        next = Math.floor(Math.random() * 75) + 1;
+        next = Math.floor(Math.random() * maxBall) + 1;
       } while (drawnBalls.includes(next));
 
       drawnBalls.push(next);
@@ -1551,7 +1836,8 @@
     }
 
     function renderTombolaUI() {
-      document.getElementById("drawnCount").textContent = String(drawnBalls.length);
+      const maxBall = selectedCardMode === 100 ? 100 : 75;
+      document.getElementById("drawnCount").textContent = `${drawnBalls.length}/${maxBall}`;
       const last = drawnBalls[drawnBalls.length - 1];
       document.getElementById("currentBallLetter").textContent = last ? getBallLetter(last) : "BOLA";
       document.getElementById("currentBallNum").textContent = last ? String(last) : "--";
@@ -1566,12 +1852,12 @@
     }
 
     /*****************************************************************
-     * 7. COMUNIDADES, ENLACES DE INVITACIÓN (?comm=&room=) Y CHAT
+     * 7. COMUNIDADES, ENLACES (?comm=&room=&mode=) Y CHAT MULTIMEDIA
      *****************************************************************/
     function getShareInviteUrl() {
       const base = window.location.origin + window.location.pathname;
       const commId = activeCommunity ? activeCommunity.id : "general";
-      return `${base}?comm=${encodeURIComponent(commId)}&room=${currentRoom.id}`;
+      return `${base}?comm=${encodeURIComponent(commId)}&room=${currentRoom.id}&mode=${selectedCardMode}`;
     }
 
     function createNewCommunity() {
@@ -1627,7 +1913,7 @@
         updateCommunityUI();
       };
 
-if (db) {
+      if (db) {
         db.ref(`bingo_web/communities/${code}`).once("value").then((snap) => {
           const val = snap.val();
           if (val) {
@@ -1655,7 +1941,7 @@ if (db) {
       }
     }
 
-    function leaveCommunity() {
+function leaveCommunity() {
       activeCommunity = null;
       localStorage.removeItem(STORAGE_KEYS.ACTIVE_COMM);
       updateCommunityUI();
@@ -1686,6 +1972,76 @@ if (db) {
       renderCommunityChat();
     }
 
+    function toggleStickerStrip() {
+      document.getElementById("stickerStrip").classList.toggle("open");
+    }
+
+    function sendStickerMessage(sticker) {
+      sendChatPayload({ type: "sticker", sticker });
+      document.getElementById("stickerStrip").classList.remove("open");
+    }
+
+    function triggerChatImagePicker() {
+      document.getElementById("chatImageInput").click();
+    }
+
+    async function handleChatImageSelected(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const dataUrl = await readImageAsCompactDataUrl(file);
+      if (dataUrl) {
+        sendChatPayload({ type: "image", imageDataUrl: dataUrl });
+        showToast("Imagen enviada al chat de comunidad.");
+      }
+      ev.target.value = "";
+    }
+
+    async function toggleVoiceNoteRecording() {
+      const btn = document.getElementById("voiceRecordBtn");
+      if (!isRecordingVoice) {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("Este navegador no soporta grabación de voz.");
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) audioChunks.push(e.data);
+          };
+          mediaRecorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+            if (blob.size > 450000) {
+              showToast("Nota de voz muy larga; graba un mensaje más breve.");
+              return;
+            }
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              sendChatPayload({ type: "audio", audioDataUrl: reader.result });
+              showToast("Nota de voz enviada al chat.");
+            };
+            reader.readAsDataURL(blob);
+          };
+          mediaRecorder.start();
+          isRecordingVoice = true;
+          btn.textContent = "⏹ Detener";
+          btn.className = "btn btn-red";
+          showToast("Grabando nota de voz...");
+        } catch (_) {
+          showToast("Permiso de micrófono denegado.");
+        }
+      } else {
+        isRecordingVoice = false;
+        btn.textContent = "🎙️ Nota de voz";
+        btn.className = "btn btn-green";
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+        }
+      }
+    }
+
     function renderCommunityChat() {
       const chatBox = document.getElementById("communityChatBox");
       const chatKey = getActiveChannelKey();
@@ -1694,23 +2050,48 @@ if (db) {
         chatBox.innerHTML = `<div style="color:var(--text-muted);">Sin mensajes en este canal todavía. ¡Saluda a tu grupo!</div>`;
         return;
       }
-      chatBox.innerHTML = msgs.map(m =>
-        `<div class="chat-msg"><strong>${escapeHtml(m.sender)}:</strong> ${escapeHtml(m.text)}</div>`
-      ).join("");
+
+      chatBox.innerHTML = msgs.map(m => {
+        let bodyHtml = "";
+        if (m.type === "sticker") {
+          bodyHtml = `<div class="chat-sticker">${escapeHtml(m.sticker)}</div>`;
+        } else if (m.type === "image" && m.imageDataUrl) {
+          bodyHtml = `<img src="${m.imageDataUrl}" class="chat-img" alt="Foto compartida" />`;
+        } else if (m.type === "audio" && m.audioDataUrl) {
+          bodyHtml = `<audio controls src="${m.audioDataUrl}" class="chat-audio"></audio>`;
+        } else {
+          bodyHtml = `<div>${escapeHtml(m.text)}</div>`;
+        }
+
+        const reactionsObj = m.reactions || {};
+        const reactionsHtml = REACTION_EMOJIS.map(emoji => {
+          const count = Number(reactionsObj[emoji] || 0);
+          return `<button type="button" class="react-chip ${count > 0 ? "has-count" : ""}" onclick="toggleChatReaction('${m.id}', '${emoji}')">${emoji}${count > 0 ? " " + count : ""}</button>`;
+        }).join("");
+
+        return `
+          <div class="chat-msg">
+            <strong>${escapeHtml(m.sender)}:</strong>
+            ${bodyHtml}
+            <div class="reaction-bar">${reactionsHtml}</div>
+          </div>
+        `;
+      }).join("");
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
     function handleSendCommunityChat() {
       const input = document.getElementById("commChatInput");
-      if (!input.value.trim()) return;
-      sendCommunityMessageCloud(input.value);
+      const clean = input.value.trim();
+      if (!clean) return;
+      sendChatPayload({ type: "text", text: clean });
       input.value = "";
     }
 
     function shareCommunityWhatsApp() {
       const url = getShareInviteUrl();
       const label = activeCommunity ? activeCommunity.name : currentRoom.name;
-      const text = `🎱 ¡Únete a mi sala de BINGO WEB (${label}) en vivo! Toca aquí para entrar: ${url}`;
+      const text = `🎱 ¡Únete a mi sala de BINGO WEB (${label} • Cartón ${selectedCardMode}) en vivo! Entra aquí: ${url}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     }
 
@@ -1739,7 +2120,7 @@ if (db) {
     }
 
     /*****************************************************************
-     * 8. MODALES DE SALAS, CUENTA Y CAJA (RECARGAS / RETIROS)
+     * 8. MODALES DE SALAS, CUENTA Y CAJA (CON ENVÍO A BUZÓN ADMIN)
      *****************************************************************/
     function openRoomsModal() {
       renderRoomsList("all");
@@ -1749,16 +2130,24 @@ if (db) {
     function renderRoomsList(filter) {
       const container = document.getElementById("roomsListContainer");
       const list = ROOMS.filter(r => filter === "all" || r.tier === filter);
-      container.innerHTML = list.map(r => `
-        <div class="room-item ${r.tier === "bit" ? "zona-bit" : ""} ${r.id === currentRoom.id ? "active-room" : ""}"
-             onclick="enterRoom(${r.id})">
-          <div style="font-weight:800; color:#ffd966; font-size:0.82rem;">${r.name}</div>
-          <div style="font-size:0.72rem; color:#d6bfa6;">
-            Cartón: ${r.cardPrice === 0 ? "Gratis" : r.cardPrice + " Bs"}<br/>
-            Base: ${r.basePrize} Bs
+      container.innerHTML = list.map(r => {
+        const tierClass =
+          r.tier === "free" ? "tier-free-item" :
+          r.tier === "high" ? "tier-high-item" :
+          r.tier === "bit" ? "tier-bit-item" : "";
+        const price50 = getUnitCardPrice(50, r);
+        const price100 = getUnitCardPrice(100, r);
+        return `
+          <div class="room-item ${tierClass} ${r.id === currentRoom.id ? "active-room" : ""}"
+               onclick="enterRoom(${r.id})">
+            <div style="font-weight:900; color:#ffe07d; font-size:0.8rem;">${r.name}</div>
+            <div style="font-size:0.7rem; color:#e5d1b8; margin-top:2px;">
+              50: ${price50 === 0 ? "Gratis" : price50 + " Bs"} • 100: ${price100 === 0 ? "Gratis" : price100 + " Bs"}<br/>
+              Premio base: ${r.basePrize} Bs
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function openCommunityModal() {
@@ -1814,6 +2203,7 @@ if (db) {
           name: currentUser.name,
           email: currentUser.email,
           phone: currentUser.phone || "",
+          pass: currentUser.pass,
           balance: currentUser.balance
         });
       }
@@ -1831,7 +2221,7 @@ if (db) {
       showToast("Sesión cerrada.");
     }
 
-    function openWalletModal() {
+function openWalletModal() {
       if (!currentUser) {
         showToast("Inicia sesión primero para gestionar recargas o retiros.");
         openAccountModal();
@@ -1846,20 +2236,52 @@ if (db) {
       document.getElementById("walletWithdrawPane").style.display = tab === "withdraw" ? "block" : "none";
     }
 
-    function submitDepositRequest() {
+    function readImageAsCompactDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 640;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
+          };
+          img.onerror = () => resolve("");
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitDepositRequest() {
       const amount = Number(document.getElementById("depAmountInput").value);
       const ref = document.getElementById("depRefInput").value.trim();
+      const fileInput = document.getElementById("depProofInput");
+      const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
       if (!amount || amount <= 0 || !ref) {
         showToast("Ingresa monto válido y número de referencia.");
         return;
       }
 
+      const proofDataUrl = file ? await readImageAsCompactDataUrl(file) : "";
       const req = {
-        id: "DEP-" + Date.now(),
+        id: "DEP-" + Date.now() + "-" + CLIENT_NODE_ID.slice(-4),
         email: currentUser.email,
         name: currentUser.name,
+        phone: currentUser.phone || "",
         amount,
         ref,
+        proofName: file ? file.name : "",
+        proofDataUrl,
+        senderNode: CLIENT_NODE_ID,
         status: "pending",
         ts: Date.now()
       };
@@ -1869,16 +2291,18 @@ if (db) {
       localStorage.setItem(STORAGE_KEYS.DEPOSITS, JSON.stringify(list));
 
       if (db) {
-        db.ref(`bingo_web/deposits/${req.id}`).set(req);
+        await db.ref(`bingo_web/admin_inbox/deposits/${req.id}`).set(req);
       }
 
       document.getElementById("depAmountInput").value = "";
       document.getElementById("depRefInput").value = "";
+      if (fileInput) fileInput.value = "";
+      updateAdminNotificationBadge();
       closeModal("walletModal");
-      showToast("Reporte de recarga enviado a revisión.");
+      showToast("Recarga y captura enviadas al buzón del administrador.");
     }
 
-    function submitWithdrawRequest() {
+    async function submitWithdrawRequest() {
       const amount = Number(document.getElementById("wdAmountInput").value);
       const dest = document.getElementById("wdDestInput").value.trim();
       if (!amount || amount <= 0 || !dest) {
@@ -1892,11 +2316,12 @@ if (db) {
 
       updateUserBalance(-amount);
       const req = {
-        id: "WD-" + Date.now(),
+        id: "WD-" + Date.now() + "-" + CLIENT_NODE_ID.slice(-4),
         email: currentUser.email,
         name: currentUser.name,
         amount,
         dest,
+        senderNode: CLIENT_NODE_ID,
         status: "pending",
         ts: Date.now()
       };
@@ -1906,17 +2331,18 @@ if (db) {
       localStorage.setItem(STORAGE_KEYS.WITHDRAWALS, JSON.stringify(list));
 
       if (db) {
-        db.ref(`bingo_web/withdrawals/${req.id}`).set(req);
+        await db.ref(`bingo_web/admin_inbox/withdrawals/${req.id}`).set(req);
       }
 
       document.getElementById("wdAmountInput").value = "";
       document.getElementById("wdDestInput").value = "";
+      updateAdminNotificationBadge();
       closeModal("walletModal");
-      showToast("Solicitud de retiro registrada.");
+      showToast("Solicitud de retiro enviada al administrador.");
     }
 
     /*****************************************************************
-     * 9. PANEL ADMINISTRATIVO OCULTO (7 TOQUES EN MARQUESINA)
+     * 9. PANEL ADMINISTRATIVO OCULTO (7 TOQUES EN TUBO / MARQUESINA)
      *****************************************************************/
     let marqueeTapCount = 0;
     let marqueeTapTimer = null;
@@ -1927,11 +2353,21 @@ if (db) {
       marqueeTapTimer = setTimeout(() => { marqueeTapCount = 0; }, 2200);
       if (marqueeTapCount >= 7) {
         marqueeTapCount = 0;
-        document.getElementById("adminLoginBox").style.display = "block";
-        document.getElementById("adminDashboardBox").style.display = "none";
-        openModal("adminModal");
+        openAdminModalDirect();
       }
     });
+
+    function openAdminModalDirect() {
+      if (adminAuthenticated) {
+        document.getElementById("adminLoginBox").style.display = "none";
+        document.getElementById("adminDashboardBox").style.display = "block";
+        renderAdminTab(activeAdminTab);
+      } else {
+        document.getElementById("adminLoginBox").style.display = "block";
+        document.getElementById("adminDashboardBox").style.display = "none";
+      }
+      openModal("adminModal");
+    }
 
     function getAdminPassword() {
       return localStorage.getItem(STORAGE_KEYS.ADMIN_PASS) || "admin2026";
@@ -1943,10 +2379,11 @@ if (db) {
         showToast("Clave de administrador incorrecta.");
         return;
       }
+      adminAuthenticated = true;
       document.getElementById("adminPassInput").value = "";
       document.getElementById("adminLoginBox").style.display = "none";
       document.getElementById("adminDashboardBox").style.display = "block";
-      renderAdminTab("deposits");
+      renderAdminTab(activeAdminTab);
     }
 
     function recoverAdminPassword() {
@@ -1957,18 +2394,24 @@ if (db) {
     }
 
     function renderAdminTab(tab) {
+      activeAdminTab = tab;
       const box = document.getElementById("adminTabContent");
       if (tab === "deposits") {
         const deps = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPOSITS) || "[]");
         if (!deps.length) {
-          box.innerHTML = "<div class='list-card'>Sin reportes de recarga pendientes.</div>";
+          box.innerHTML = "<div class='list-card'>Sin reportes de recarga en el buzón.</div>";
           return;
         }
-        box.innerHTML = deps.map((d, idx) => `
+        box.innerHTML = deps.map((d) => `
           <div class="list-card">
             <strong>${escapeHtml(d.name)}</strong> (${escapeHtml(d.email)})<br/>
             Monto: <strong>${d.amount} Bs</strong> • Ref: <code>${escapeHtml(d.ref)}</code> • Estado: <strong>${d.status}</strong>
-            ${d.status === "pending" ? `<div style="margin-top:6px;"><button class="btn btn-green" onclick="approveDeposit(${idx})">Aprobar y Acreditar</button></div>` : ""}
+            ${d.proofDataUrl ? `<div><img src="${d.proofDataUrl}" class="proof-thumb" alt="Captura de pago" /></div>` : (d.proofName ? `<div><small>Archivo: ${escapeHtml(d.proofName)}</small></div>` : "")}
+            ${d.status === "pending" ? `
+              <div style="margin-top:6px; display:flex; gap:6px;">
+                <button class="btn btn-green" onclick="approveDepositById('${d.id}')">Aprobar y Acreditar</button>
+                <button class="btn btn-red" onclick="rejectDepositById('${d.id}')">Rechazar</button>
+              </div>` : ""}
           </div>
         `).join("");
       } else if (tab === "withdrawals") {
@@ -1977,11 +2420,11 @@ if (db) {
           box.innerHTML = "<div class='list-card'>Sin solicitudes de retiro.</div>";
           return;
         }
-        box.innerHTML = wds.map((w, idx) => `
+        box.innerHTML = wds.map((w) => `
           <div class="list-card">
             <strong>${escapeHtml(w.name)}</strong> • Monto: <strong>${w.amount} Bs</strong><br/>
             Destino: ${escapeHtml(w.dest)} • Estado: <strong>${w.status}</strong>
-            ${w.status === "pending" ? `<div style="margin-top:6px;"><button class="btn btn-gold" onclick="markWithdrawPaid(${idx})">Marcar Pagado</button></div>` : ""}
+            ${w.status === "pending" ? `<div style="margin-top:6px;"><button class="btn btn-gold" onclick="markWithdrawPaidById('${w.id}')">Marcar Pagado</button></div>` : ""}
           </div>
         `).join("");
       } else if (tab === "users") {
@@ -2000,38 +2443,62 @@ if (db) {
       }
     }
 
-function approveDeposit(idx) {
+    function approveDepositById(id) {
       const deps = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPOSITS) || "[]");
-      const item = deps[idx];
+      const item = deps.find(d => d.id === id);
       if (!item || item.status !== "pending") return;
       item.status = "approved";
       localStorage.setItem(STORAGE_KEYS.DEPOSITS, JSON.stringify(deps));
 
+      if (db) {
+        db.ref(`bingo_web/admin_inbox/deposits/${id}`).update({ status: "approved", approvedAt: Date.now() });
+        if (item.email) {
+          const safeKey = item.email.replace(/[.#$\[\]]/g, "_");
+          db.ref(`bingo_web/users/${safeKey}/balance`).transaction((curr) => Number((Number(curr || 0) + Number(item.amount)).toFixed(2)));
+        }
+      }
+
       const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS_DB) || "[]");
       const u = users.find(x => x.email === item.email);
       if (u) {
-        u.balance = Number(u.balance || 0) + Number(item.amount);
+        u.balance = Number((Number(u.balance || 0) + Number(item.amount)).toFixed(2));
         localStorage.setItem(STORAGE_KEYS.USERS_DB, JSON.stringify(users));
       }
       if (currentUser && currentUser.email === item.email) {
-        updateUserBalance(Number(item.amount));
+        currentUser.balance = u ? u.balance : Number((Number(currentUser.balance || 0) + Number(item.amount)).toFixed(2));
+        localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+        refreshHeaderAndBalances();
       }
-      if (db) {
-        db.ref(`bingo_web/deposits/${item.id}`).update({ status: "approved" });
-      }
+
+      updateAdminNotificationBadge();
       renderAdminTab("deposits");
       showToast(`Recarga de ${item.amount} Bs acreditada.`);
     }
 
-    function markWithdrawPaid(idx) {
+    function rejectDepositById(id) {
+      const deps = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPOSITS) || "[]");
+      const item = deps.find(d => d.id === id);
+      if (!item) return;
+      item.status = "rejected";
+      localStorage.setItem(STORAGE_KEYS.DEPOSITS, JSON.stringify(deps));
+      if (db) {
+        db.ref(`bingo_web/admin_inbox/deposits/${id}`).update({ status: "rejected" });
+      }
+      updateAdminNotificationBadge();
+      renderAdminTab("deposits");
+      showToast("Recarga marcada como rechazada.");
+    }
+
+    function markWithdrawPaidById(id) {
       const wds = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
-      const item = wds[idx];
+      const item = wds.find(w => w.id === id);
       if (!item || item.status !== "pending") return;
       item.status = "paid";
       localStorage.setItem(STORAGE_KEYS.WITHDRAWALS, JSON.stringify(wds));
       if (db) {
-        db.ref(`bingo_web/withdrawals/${item.id}`).update({ status: "paid" });
+        db.ref(`bingo_web/admin_inbox/withdrawals/${id}`).update({ status: "paid", paidAt: Date.now() });
       }
+      updateAdminNotificationBadge();
       renderAdminTab("withdrawals");
       showToast("Retiro marcado como pagado.");
     }
@@ -2047,22 +2514,30 @@ function approveDeposit(idx) {
     }
 
     /*****************************************************************
-     * 10. ARRANQUE INICIAL Y PARÁMETROS DE ENLACE (?comm=&room=)
+     * 10. ARRANQUE INICIAL Y PARÁMETROS DE ENLACE (?comm=&room=&mode=)
      *****************************************************************/
     (function bootstrapApp() {
       const params = new URLSearchParams(window.location.search);
       const urlRoom = params.get("room");
       const urlComm = params.get("comm");
+      const urlMode = params.get("mode");
+
+      if (urlMode === "100" || urlMode === "50") {
+        selectedCardMode = Number(urlMode);
+        document.getElementById("modeBtn50").classList.toggle("active", selectedCardMode === 50);
+        document.getElementById("modeBtn100").classList.toggle("active", selectedCardMode === 100);
+      }
 
       if (urlRoom && Number(urlRoom) >= 1 && Number(urlRoom) <= 100) {
         const found = ROOMS.find(r => r.id === Number(urlRoom));
-        if (found && (found.id === 1 || (currentUser && getUserBalance() >= found.cardPrice))) {
+        if (found && (found.id === 1 || (currentUser && getUserBalance() >= getUnitCardPrice(selectedCardMode, found)))) {
           currentRoom = found;
         }
       }
 
       refreshHeaderAndBalances();
       renderTombolaUI();
+      updateAdminNotificationBadge();
       initRealtimeCloud();
 
       if (urlComm && urlComm !== "general") {
