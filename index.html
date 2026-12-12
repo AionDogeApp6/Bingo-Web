@@ -3,62 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BINGO WEB • Tubo, 50/100, Chat Multimedia y Multi-Nodo</title>
+  <title>BINGO WEB • Multi-Nodo En Vivo</title>
   <!-- Firebase SDK v10 Compat -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
     :root {
-      --bg-dark: #120705;
+      --bg-dark: #140806;
       --bg-card: #240d09;
-      --bg-panel: #1b0a07;
+      --bg-panel: #1c0b08;
       --gold: #f5b82e;
-      --gold-bright: #ffe07d;
+      --gold-bright: #ffd966;
       --orange: #e86f1c;
       --red-velvet: #6b0f0a;
       --red-deep: #3d0704;
       --green-live: #1db954;
-      --blue-bit: #0ea5e9;
+      --blue-btn: #2563eb;
       --text-main: #fff7e8;
-      --text-muted: #d8be9e;
-      --border-gold: rgba(245, 184, 46, 0.48);
+      --text-muted: #d6bfa6;
+      --border-gold: rgba(245, 184, 46, 0.45);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Trebuchet MS', 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
       margin: 0;
-      padding: 0 0 88px 0;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(232, 111, 28, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at top, #381009 0%, var(--bg-dark) 70%);
+      padding: 0 0 86px 0;
+      background: radial-gradient(circle at top, #36100a 0%, var(--bg-dark) 65%);
       color: var(--text-main);
       min-height: 100vh;
-    }
-
-    body.tier-free .marquee-header {
-      background: linear-gradient(180deg, #1b5e20 0%, #0b2e13 100%);
-      border-color: #4ade80;
-    }
-
-    body.tier-standard .marquee-header {
-      background: linear-gradient(180deg, #8c160e 0%, #460805 100%);
-      border-color: var(--gold);
-    }
-
-    body.tier-high .marquee-header {
-      background: linear-gradient(180deg, #7c2d12 0%, #3b1106 100%);
-      border-color: #fb923c;
-    }
-
-    body.tier-bit .marquee-header {
-      background: linear-gradient(180deg, #0c4a6e 0%, #082f49 100%);
-      border-color: #38bdf8;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
     }
 
     .app-shell {
@@ -67,64 +44,63 @@
       padding: 10px;
     }
 
-    /* Tubo / Marquesina */
+    /* Marquesina Principal del comienzo */
     .marquee-header {
+      background: linear-gradient(180deg, #8c160e 0%, #4a0905 100%);
       border: 2.5px solid var(--gold);
-      border-radius: 999px;
-      padding: 8px 16px;
+      border-radius: 16px;
+      padding: 10px 12px;
       text-align: center;
-      box-shadow: 0 0 22px rgba(245, 184, 46, 0.25), inset 0 2px 10px rgba(255,255,255,0.16);
+      box-shadow: 0 0 20px rgba(245, 184, 46, 0.25);
       user-select: none;
       cursor: pointer;
       position: relative;
-      transition: all 0.25s ease;
     }
 
     .bulbs-row {
       display: flex;
-      justify-content: space-evenly;
-      padding: 0 12px;
+      justify-content: space-around;
       margin: 2px 0;
     }
 
     .bulb {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #fff0ad;
-      box-shadow: 0 0 7px #ffd24d;
-      animation: blinkBulb 1.3s infinite alternate;
+      background: #ffe999;
+      box-shadow: 0 0 6px #ffd24d;
+      animation: blinkBulb 1.4s infinite alternate;
     }
 
     .bulb:nth-child(even) {
-      animation-delay: 0.65s;
+      animation-delay: 0.7s;
     }
 
     @keyframes blinkBulb {
-      from { opacity: 0.4; transform: scale(0.88); }
-      to { opacity: 1; transform: scale(1.18); }
+      from { opacity: 0.45; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1.15); }
     }
 
     .marquee-title {
-      margin: 2px 0;
-      font-size: 1.65rem;
+      margin: 4px 0;
+      font-size: 1.75rem;
       font-weight: 900;
-      letter-spacing: 2.5px;
-      color: #ffffff;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      letter-spacing: 2px;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
     }
 
     .room-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(15, 6, 4, 0.82);
-      border: 1px solid rgba(255, 224, 125, 0.65);
+      background: rgba(20, 8, 6, 0.78);
+      border: 1px solid var(--gold);
       color: var(--gold-bright);
-      padding: 3px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
     .cloud-dot {
@@ -140,7 +116,7 @@
       box-shadow: 0 0 8px #22c55e;
     }
 
-    /* Botones y navegación */
+    /* Barra de navegación */
     .nav-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -153,32 +129,34 @@
       justify-content: space-between;
       align-items: center;
       margin-top: 6px;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .btn {
       border: 1px solid var(--border-gold);
-      background: linear-gradient(180deg, #3b1710 0%, #220b07 100%);
+      background: linear-gradient(180deg, #3b1710 0%, #240c08 100%);
       color: var(--text-main);
-      padding: 8px 9px;
+      padding: 8px 10px;
       border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       transition: transform 0.1s ease, filter 0.15s ease;
     }
 
-    .btn:active { transform: scale(0.97); }
+    .btn:active {
+      transform: scale(0.97);
+    }
 
     .btn-gold {
-      background: linear-gradient(180deg, #ffd147 0%, #d48c17 100%);
+      background: linear-gradient(180deg, #f7c33b 0%, #d48c17 100%);
       color: #1c0b04;
-      border-color: #fff0ad;
+      border-color: #ffe28a;
     }
 
     .btn-green {
@@ -188,9 +166,9 @@
     }
 
     .btn-blue {
-      background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
       color: #fff;
-      border-color: #7dd3fc;
+      border-color: #93c5fd;
     }
 
     .btn-red {
@@ -208,7 +186,7 @@
       font-weight: 900;
     }
 
-/* Métricas */
+    /* Métricas de sala */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -225,28 +203,28 @@
     }
 
     .stat-label {
-      font-size: 0.66rem;
+      font-size: 0.67rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
     .stat-val {
-      font-size: 0.98rem;
-      font-weight: 900;
+      font-size: 1.02rem;
+      font-weight: 800;
       color: var(--gold-bright);
       margin-top: 2px;
     }
 
     .info-banner {
       margin-top: 8px;
-      background: rgba(56, 20, 12, 0.88);
+      background: rgba(58, 22, 14, 0.85);
       border: 1px solid var(--border-gold);
       border-radius: 11px;
       padding: 8px 10px;
       font-size: 0.77rem;
       text-align: center;
-      color: #ffebc2;
+      color: #fce8c5;
       line-height: 1.35;
     }
 
@@ -260,12 +238,23 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.79rem;
+      font-size: 0.8rem;
     }
 
+    .player-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      background: #3b1710;
+      flex-shrink: 0;
+    }
+
+    /* Tómbola y controles */
     .tombola-bar {
       margin-top: 8px;
-      background: linear-gradient(180deg, #2b100b 0%, #180806 100%);
+      background: linear-gradient(180deg, #2a100b 0%, #190806 100%);
       border: 1px solid var(--border-gold);
       border-radius: 12px;
       padding: 8px 10px;
@@ -277,8 +266,8 @@
     }
 
     .tombola-title {
-      font-weight: 900;
-      font-size: 0.85rem;
+      font-weight: 800;
+      font-size: 0.86rem;
       color: var(--gold-bright);
     }
 
@@ -288,7 +277,7 @@
       flex-wrap: wrap;
     }
 
-    /* Selector de tipo (50 / 100) y cantidad (1 a 4) */
+    /* Selector de tipo (50 / 100) y cantidad de cartones */
     .card-selector-box {
       margin-top: 10px;
       background: var(--bg-panel);
@@ -320,14 +309,13 @@
       background: linear-gradient(180deg, #e86f1c 0%, #9a3412 100%);
       border-color: #fed7aa;
       color: #fff;
-      box-shadow: 0 0 10px rgba(232, 111, 28, 0.45);
     }
 
     .selector-prompt {
       font-size: 0.8rem;
       color: #ffe6b8;
       margin-bottom: 8px;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .qty-buttons {
@@ -341,19 +329,19 @@
       border: 1.5px solid var(--gold);
       color: #fff;
       border-radius: 10px;
-      padding: 8px 4px;
-      font-size: 0.92rem;
-      font-weight: 900;
+      padding: 9px 4px;
+      font-size: 0.95rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .qty-btn.active {
-      background: linear-gradient(180deg, #ffd147 0%, #d48c17 100%);
+      background: linear-gradient(180deg, #f7c33b 0%, #d48c17 100%);
       color: #1c0b04;
       box-shadow: 0 0 12px rgba(245, 184, 46, 0.5);
     }
 
-    /* Cuadrícula adaptable de 1 a 4 cartones */
+/* Cuadrícula adaptable de 1 a 4 cartones */
     .cards-arena {
       margin-top: 10px;
       display: grid;
@@ -365,7 +353,7 @@
     .cards-arena.grid-3 { grid-template-columns: repeat(2, 1fr); }
     .cards-arena.grid-3 .bingo-card:nth-child(3) {
       grid-column: 1 / -1;
-      max-width: 70%;
+      max-width: 68%;
       margin: 0 auto;
       width: 100%;
     }
@@ -384,7 +372,7 @@
       background: linear-gradient(90deg, #7c130c, #b91c1c);
       color: #fff;
       padding: 4px 8px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
       display: flex;
       justify-content: space-between;
@@ -398,7 +386,7 @@
       color: #1f0d04;
       font-weight: 900;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       padding: 2px 0;
     }
 
@@ -418,25 +406,27 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       cursor: pointer;
       user-select: none;
       border: 1px solid #d6c3a9;
-      transition: box-shadow 0.2s ease, transform 0.12s ease;
+      position: relative;
+      transition: box-shadow 0.2s ease;
     }
 
     .grid-2 .cell,
     .grid-3 .cell,
     .grid-4 .cell {
-      font-size: 0.7rem;
+      font-size: 0.74rem;
     }
 
     .cell.free {
       background: #fde68a;
       color: #92400e;
-      font-size: 0.58rem;
+      font-size: 0.62rem;
     }
 
+    /* Pequeña luz cálida alrededor de la casilla nombrada */
     .cell.called-hint {
       border-color: #f59e0b;
       box-shadow: 0 0 7px rgba(245, 158, 11, 0.85), inset 0 0 4px rgba(251, 191, 36, 0.75);
@@ -471,18 +461,18 @@
       color: #78350f;
       border-radius: 6px;
       padding: 2px 6px;
-      font-weight: 800;
-      font-size: 0.65rem;
+      font-weight: 700;
+      font-size: 0.66rem;
       cursor: pointer;
     }
 
-    /* Barra inferior fija */
+    /* Barra inferior fija de bola y ¡BINGO! */
     .bottom-dock {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(18, 7, 5, 0.96);
+      background: rgba(20, 8, 6, 0.96);
       border-top: 2px solid var(--gold);
       padding: 8px 12px;
       z-index: 90;
@@ -498,8 +488,8 @@
     }
 
     .current-ball {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #fff7cc, #f5b82e 65%, #b45309 100%);
       color: #1c0b04;
@@ -513,14 +503,14 @@
       box-shadow: 0 0 14px rgba(245, 184, 46, 0.55);
     }
 
-    .current-ball small { font-size: 0.55rem; line-height: 1; }
-    .current-ball span { font-size: 1rem; line-height: 1.1; }
+    .current-ball small { font-size: 0.56rem; line-height: 1; }
+    .current-ball span { font-size: 1.05rem; line-height: 1.1; }
 
     .history-strip {
       flex: 1;
       overflow-x: auto;
       white-space: nowrap;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -533,7 +523,7 @@
       padding: 2px 7px;
       margin-right: 4px;
       font-weight: 700;
-      font-size: 0.71rem;
+      font-size: 0.72rem;
     }
 
     .bingo-call-btn {
@@ -541,8 +531,8 @@
       border: 2px solid #ffd966;
       color: #fff;
       font-weight: 900;
-      font-size: 0.88rem;
-      padding: 10px 13px;
+      font-size: 0.92rem;
+      padding: 11px 14px;
       border-radius: 12px;
       cursor: pointer;
       flex-shrink: 0;
@@ -553,7 +543,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -572,7 +562,7 @@
       max-height: 90vh;
       overflow-y: auto;
       padding: 14px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.85);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
     }
 
     .modal-header {
@@ -587,13 +577,13 @@
     .modal-header h3 {
       margin: 0;
       color: var(--gold-bright);
-      font-size: 1.02rem;
+      font-size: 1.05rem;
     }
 
-.field-group { margin-bottom: 9px; }
+    .field-group { margin-bottom: 9px; }
     .field-group label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       margin-bottom: 3px;
     }
@@ -624,29 +614,19 @@
       text-align: left;
     }
 
-    .room-item.tier-free-item {
-      border-color: #4ade80;
-      background: linear-gradient(180deg, #0d2b15 0%, #140806 100%);
-    }
-
-    .room-item.tier-high-item {
-      border-color: #fb923c;
-      background: linear-gradient(180deg, #38180a 0%, #140806 100%);
-    }
-
-    .room-item.tier-bit-item {
+    .room-item.zona-bit {
       border-color: #38bdf8;
-      background: linear-gradient(180deg, #0c2e47 0%, #140806 100%);
+      background: linear-gradient(180deg, #0f2942 0%, #140806 100%);
     }
 
     .room-item.active-room { outline: 2px solid #22c55e; }
 
-    /* Chat multimedia + reacciones */
+/* Chat multimedia + reacciones */
     .chat-box {
       background: #120604;
       border: 1px solid var(--border-gold);
       border-radius: 10px;
-      height: 215px;
+      height: 195px;
       overflow-y: auto;
       padding: 8px;
       font-size: 0.78rem;
@@ -655,42 +635,19 @@
 
     .chat-msg {
       background: #1c0a07;
-      border: 1px solid rgba(245, 184, 46, 0.22);
+      border: 1px solid rgba(245, 184, 46, 0.2);
       border-radius: 9px;
       padding: 6px 8px;
-      margin-bottom: 7px;
-      line-height: 1.32;
+      margin-bottom: 6px;
+      line-height: 1.3;
     }
 
     .chat-msg strong { color: var(--gold-bright); }
+    .chat-sticker { font-size: 1.6rem; display: inline-block; margin-top: 2px; }
+    .chat-img { max-width: 100%; max-height: 145px; border-radius: 8px; margin-top: 4px; display: block; }
+    .chat-audio { width: 100%; height: 30px; margin-top: 4px; }
 
-    .chat-sticker {
-      font-size: 1.65rem;
-      display: inline-block;
-      margin-top: 2px;
-    }
-
-    .chat-img {
-      max-width: 100%;
-      max-height: 150px;
-      border-radius: 8px;
-      margin-top: 4px;
-      display: block;
-    }
-
-    .chat-audio {
-      width: 100%;
-      height: 30px;
-      margin-top: 4px;
-    }
-
-    .reaction-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 5px;
-    }
-
+    .reaction-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
     .react-chip {
       border: 1px solid rgba(245, 184, 46, 0.35);
       background: #2b100b;
@@ -700,7 +657,6 @@
       font-size: 0.68rem;
       cursor: pointer;
     }
-
     .react-chip.has-count {
       background: rgba(245, 184, 46, 0.22);
       border-color: var(--gold);
@@ -718,7 +674,6 @@
       padding: 6px;
       margin-bottom: 7px;
     }
-
     .sticker-strip.open { display: flex; }
 
     .sticker-pick-btn {
@@ -775,19 +730,20 @@
       font-weight: 700;
       z-index: 350;
       display: none;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.75);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.7);
       text-align: center;
       max-width: 92%;
     }
   </style>
 </head>
-<body class="tier-free">
+<body>
   <div id="toast" class="toast"></div>
 
   <div class="app-shell">
-    <!-- Tubo / Marquesina con acceso oculto de 7 toques al panel admin -->
+    <!-- Marquesina con acceso oculto de 7 toques al panel admin -->
     <header class="marquee-header" id="marqueeHeader" title="Bingo Web">
       <div class="bulbs-row">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
       </div>
@@ -796,7 +752,8 @@
         <span id="cloudDot" class="cloud-dot"></span>
         <span id="roomHeaderLabel">Sala 1/100 • Gratis (0 Bs)</span>
       </div>
-      <div class="bulbs-row">
+      <div class="bulbs-row" style="margin-top:4px;">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
       </div>
@@ -812,21 +769,21 @@
 
     <div class="sub-nav">
       <button class="btn" id="voiceBtn" onclick="toggleVoice()">🔊 Voz: ON</button>
-      <span id="cloudStatusText" style="font-size:0.72rem; color:#d8be9e;">Conectando nube...</span>
+      <span id="cloudStatusText" style="font-size:0.72rem; color:#d6bfa6;">Conectando nube...</span>
       <button class="btn" id="adminAlertBtn" style="display:none;" onclick="openAdminModalDirect()">
         🔔 Pagos <span class="admin-alert-badge" id="adminPendingCount">0</span>
       </button>
-      <button class="btn btn-red" onclick="resetCurrentGame(true)">✖ Reiniciar</button>
+      <button class="btn btn-red" onclick="exitOrResetAction()">✖ Salir</button>
     </div>
 
     <!-- Métricas de Sala -->
     <section class="stats-grid">
       <div class="stat-box">
-        <div class="stat-label">Pozo Sala</div>
+        <div class="stat-label">Pozo / Acumulado</div>
         <div class="stat-val" id="roomPotVal">0.00 Bs</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Premio Base</div>
+        <div class="stat-label">Premio Base (Mín. 1000)</div>
         <div class="stat-val" id="basePrizeVal">0.00 Bs</div>
       </div>
       <div class="stat-box">
@@ -836,7 +793,7 @@
     </section>
 
     <div class="info-banner" id="roomRuleBanner">
-      Sala 1 Totalmente Gratis: Bingo Web 50 y 100 sin apostar • Máx. 4 cartones/persona • Cuadro(4)/Cruz(5) +1% cartón (máx. 2/juego).
+      Sala 1 Gratis • Mín. retiro/pago: 1000 Bs • Jugadores: 90% (45% si tarjeta es de 50 Bs, resto se acumula) • Bingo Web: 10%.
     </div>
 
     <!-- Barra de Comunidad -->
@@ -849,10 +806,13 @@
 
     <!-- Barra de Jugador y Caja -->
     <div class="panel-row">
-      <div>
-        <div>Jugador: <strong id="playerNameLabel">Invitado (Sala 1 Gratis)</strong></div>
-        <div style="font-size:0.73rem; color:var(--text-muted);">
-          Saldo: <span id="playerBalanceInline">0.00 Bs</span> • Cuadro/Cruz: <span id="sidePatternCount">0</span>/2 en juego
+      <div style="display:flex; align-items:center; gap:8px;">
+        <img id="playerAvatarImg" class="player-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%233b1710'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23f5b82e'/%3E%3Cpath d='M12 56c2-11 11-18 20-18s18 7 20 18' fill='%23f5b82e'/%3E%3C/svg%3E" alt="Foto perfil" />
+        <div>
+          <div>Jugador: <strong id="playerNameLabel">Invitado</strong></div>
+          <div style="font-size:0.73rem; color:var(--text-muted);">
+            Saldo: <span id="playerBalanceInline">0.00 Bs</span> • Cuadro/Cruz: <span id="sidePatternCount">0</span>/2 en juego
+          </div>
         </div>
       </div>
       <button class="btn btn-gold" onclick="openWalletModal()">💳 Recargar / Retirar</button>
@@ -860,14 +820,14 @@
 
     <!-- Tómbola y Dirección de Juego -->
     <div class="tombola-bar">
-      <div class="tombola-title">Tómbola (<span id="drawnCount">0</span>/75)</div>
+      <div class="tombola-title">Tómbola (<span id="drawnCount">0/75</span>)</div>
       <div class="tombola-actions" id="tombolaControls">
         <button class="btn btn-green" onclick="drawNextBall()">🎱 Lanzar Bola</button>
         <button class="btn btn-blue" id="autoDrawBtn" onclick="toggleAutoDraw()">▶ Auto</button>
       </div>
     </div>
 
-    <!-- Dos tipos de cartones (Bingo Web 50 y 100) + Cantidad (1-4) -->
+    <!-- Dos tipos de cartones (Bingo Web 50 y 100) + Cantidad (1 a 4) -->
     <section class="card-selector-box">
       <div class="mode-switch-row">
         <button class="mode-btn active" id="modeBtn50" onclick="selectCardMode(50)">
@@ -916,8 +876,7 @@
       <div class="tab-strip">
         <button class="btn btn-gold" onclick="renderRoomsList('all')">Todas (1-100)</button>
         <button class="btn" onclick="renderRoomsList('free')">Gratis</button>
-        <button class="btn" onclick="renderRoomsList('standard')">Clásica (2-50)</button>
-        <button class="btn" onclick="renderRoomsList('high')">Alta (51-80)</button>
+        <button class="btn" onclick="renderRoomsList('standard')">Estándar (2-80)</button>
         <button class="btn btn-blue" onclick="renderRoomsList('bit')">⚡ Zona Bit (81-100)</button>
       </div>
       <div id="roomsListContainer" class="rooms-grid"></div>
@@ -986,14 +945,19 @@
     </div>
   </div>
 
-  <!-- MODAL: CUENTA DE JUGADOR -->
+  <!-- MODAL: CUENTA DE JUGADOR (FOTO, PAGO MÓVIL Y RECUPERACIÓN) -->
   <div class="modal-backdrop" id="accountModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>🔑 Cuenta de Jugador</h3>
+        <h3>🔑 Cuenta y Perfil de Jugador</h3>
         <button class="btn btn-red" onclick="closeModal('accountModal')">Cerrar</button>
       </div>
       <div id="accountStatusBox" class="list-card"></div>
+
+      <div class="field-group">
+        <label>Foto de perfil (opcional)</label>
+        <input type="file" id="accAvatarInput" class="input" accept="image/*" />
+      </div>
       <div class="field-group">
         <label>Nombre o Alias</label>
         <input type="text" id="accNameInput" class="input" placeholder="Tu nombre o alias" />
@@ -1003,21 +967,27 @@
         <input type="email" id="accEmailInput" class="input" placeholder="correo@ejemplo.com" />
       </div>
       <div class="field-group">
-        <label>Teléfono / Pago Móvil</label>
-        <input type="text" id="accPhoneInput" class="input" placeholder="0414-0000000" />
+        <label>Banco Pago Móvil (para retiros / reembolsos)</label>
+        <input type="text" id="accBankInput" class="input" placeholder="Ej. Banesco / Provincial / BDV" />
+      </div>
+      <div class="field-group">
+        <label>Cédula y Teléfono Pago Móvil (para reembolsos)</label>
+        <input type="text" id="accPhoneInput" class="input" placeholder="Ej. V-18861481 • 0414-0000000" />
       </div>
       <div class="field-group">
         <label>Contraseña</label>
         <input type="password" id="accPassInput" class="input" placeholder="••••••" />
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-green" onclick="registerOrLoginPlayer()">Guardar / Iniciar Sesión</button>
+
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+        <button class="btn btn-green" onclick="registerOrLoginPlayer()">Guardar / Entrar</button>
+        <button class="btn btn-blue" onclick="recoverAccountPassword()">🛟 Olvidé mi contraseña</button>
         <button class="btn btn-red" onclick="logoutPlayer()">Cerrar Sesión</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: RECARGAR / RETIRAR -->
+  <!-- MODAL: RECARGAR / RETIRAR (MÍNIMO RETIRO 1000 BS + REEMBOLSO PAGO MÓVIL) -->
   <div class="modal-backdrop" id="walletModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1026,7 +996,7 @@
       </div>
       <div class="tab-strip">
         <button class="btn btn-green" onclick="switchWalletTab('deposit')">➕ Recargar Saldo</button>
-        <button class="btn btn-gold" onclick="switchWalletTab('withdraw')">💸 Solicitar Retiro</button>
+        <button class="btn btn-gold" onclick="switchWalletTab('withdraw')">💸 Retirar / Reembolso (Mín. 1000 Bs)</button>
       </div>
 
       <div id="walletDepositPane">
@@ -1037,7 +1007,7 @@
         </div>
         <div class="field-group">
           <label>Monto a recargar (Bs)</label>
-          <input type="number" id="depAmountInput" class="input" placeholder="Ej. 500" min="1" />
+          <input type="number" id="depAmountInput" class="input" placeholder="Ej. 1000" min="1" />
         </div>
         <div class="field-group">
           <label>Número de referencia</label>
@@ -1051,15 +1021,18 @@
       </div>
 
       <div id="walletWithdrawPane" style="display:none;">
-        <div class="field-group">
-          <label>Monto a retirar (Bs)</label>
-          <input type="number" id="wdAmountInput" class="input" placeholder="Ej. 300" min="1" />
+        <div class="list-card">
+          <strong>Política de Retiro / Reembolso:</strong> Mínimo <strong>1,000.00 Bs</strong> hacia tu Pago Móvil registrado.
         </div>
         <div class="field-group">
-          <label>Datos Pago Móvil / Cuenta destino</label>
-          <input type="text" id="wdDestInput" class="input" placeholder="Banco, Cédula y Teléfono" />
+          <label>Monto a retirar / reembolsar (Mínimo 1000 Bs)</label>
+          <input type="number" id="wdAmountInput" class="input" placeholder="Mínimo 1000" min="1000" />
         </div>
-        <button class="btn btn-gold" style="width:100%;" onclick="submitWithdrawRequest()">Solicitar Retiro</button>
+        <div class="field-group">
+          <label>Datos Pago Móvil / Reembolso (Banco, Cédula y Teléfono)</label>
+          <input type="text" id="wdDestInput" class="input" placeholder="Banco, Cédula y Teléfono Pago Móvil" />
+        </div>
+        <button class="btn btn-gold" style="width:100%;" onclick="submitWithdrawRequest()">Solicitar Retiro / Reembolso</button>
       </div>
     </div>
   </div>
@@ -1097,7 +1070,7 @@
 
   <script>
     /*****************************************************************
-     * 1. CONFIGURACIÓN FIREBASE (PROYECTO: aiondogeapp6)
+     * 1. CONFIGURACIÓN REAL DE FIREBASE (PROYECTO: aiondogeapp6)
      *****************************************************************/
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyA7j5vH-flLocY-7FE0CRPzXgXGWzUf0L4",
@@ -1111,17 +1084,20 @@
     };
 
     const STORAGE_KEYS = {
-      USER: "bw_current_user_v4",
-      USERS_DB: "bw_users_db_v4",
-      DEPOSITS: "bw_deposits_v4",
-      WITHDRAWALS: "bw_withdrawals_v4",
-      ACTIVE_COMM: "bw_active_comm_v4",
-      COMM_CHATS: "bw_comm_chats_v4",
-      ADMIN_PASS: "bw_admin_pass_v4",
-      CLIENT_ID: "bw_client_node_id_v4"
+      USER: "bw_current_user_v5",
+      USERS_DB: "bw_users_db_v5",
+      DEPOSITS: "bw_deposits_v5",
+      WITHDRAWALS: "bw_withdrawals_v5",
+      ACTIVE_COMM: "bw_active_comm_v5",
+      COMM_CHATS: "bw_comm_chats_v5",
+      ADMIN_PASS: "bw_admin_pass_v5",
+      CLIENT_ID: "bw_client_node_id_v5"
     };
 
+    const MIN_WITHDRAW_BS = 1000;
+    const MIN_PAYOUT_BS = 1000;
     const REACTION_EMOJIS = ["👍", "🔥", "🎱", "😂", "❤️"];
+    const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%233b1710'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23f5b82e'/%3E%3Cpath d='M12 56c2-11 11-18 20-18s18 7 20 18' fill='%23f5b82e'/%3E%3C/svg%3E";
 
     let db = null;
     let isCloudLive = false;
@@ -1148,28 +1124,26 @@
     const CLIENT_NODE_ID = getClientId();
 
     /*****************************************************************
-     * 2. CATÁLOGO DE 100 SALAS Y TIPOS DE CARTÓN (50 / 100)
+     * 2. CATÁLOGO DE 100 SALAS (MÍN. PAGO 1000 BS EN SALAS DE PREMIO)
      *****************************************************************/
     const ROOMS = Array.from({ length: 100 }, (_, idx) => {
       const id = idx + 1;
       if (id === 1) {
-        return { id: 1, name: "Sala 1 • Gratis", tier: "free", basePrice: 0, basePrize: 0 };
-      }
-      if (id <= 50) {
-        const basePrice = id * 25;
-        return { id, name: `Sala ${id} • Clásica`, tier: "standard", basePrice, basePrize: basePrice * 12 };
+        return { id: 1, name: "Sala 1 • Gratis", tier: "free", basePrice: 0, basePrize: 0, accumulatedPot: 0 };
       }
       if (id <= 80) {
-        const basePrice = id * 45;
-        return { id, name: `Sala ${id} • Alta`, tier: "high", basePrice, basePrize: basePrice * 15 };
+        const basePrice = id * 50;
+        const basePrize = Math.max(MIN_PAYOUT_BS, basePrice * 12);
+        return { id, name: `Sala ${id} • Clásica`, tier: "standard", basePrice, basePrize, accumulatedPot: 0 };
       }
       const bitStep = id - 80;
-      const basePrice = 4000 + bitStep * 600;
-      return { id, name: `Sala ${id} • Zona Bit`, tier: "bit", basePrice, basePrize: basePrice * 20 };
+      const basePrice = 4000 + bitStep * 500;
+      const basePrize = Math.max(MIN_PAYOUT_BS, basePrice * 18);
+      return { id, name: `Sala ${id} • Zona Bit`, tier: "bit", basePrice, basePrize, accumulatedPot: 0 };
     });
 
     let currentRoom = ROOMS[0];
-    let selectedCardMode = 50;
+    let selectedCardMode = 50; // 50 o 100
     let selectedCardQty = 0;
     let activeCards = [];
     let drawnBalls = [];
@@ -1185,9 +1159,25 @@
       return mode === 100 ? Number((room.basePrice * 1.8).toFixed(2)) : room.basePrice;
     }
 
-    function getRoomPrizeForMode(mode = selectedCardMode, room = currentRoom) {
-      if (room.basePrize === 0) return 0;
-      return mode === 100 ? Number((room.basePrize * 2).toFixed(2)) : room.basePrize;
+    function getRoomBasePrize(mode = selectedCardMode, room = currentRoom) {
+      if (room.id === 1 || room.basePrize === 0) return 0;
+      const scaled = mode === 100 ? room.basePrize * 1.5 : room.basePrize;
+      return Math.max(MIN_PAYOUT_BS, Number(scaled.toFixed(2)));
+    }
+
+    function computePayoutBreakdown(grossPot, unitPrice) {
+      if (grossPot <= 0) {
+        return { playerShare: 0, bingoWebShare: 0, accumulatedShare: 0 };
+      }
+      // Regla: 10% para Bingo Web; si tarjeta es de 50 Bs, jugadores 45% y el 45% restante se acumula; de lo contrario jugadores 90%.
+      const bingoWebShare = Number((grossPot * 0.10).toFixed(2));
+      if (Number(unitPrice) === 50) {
+        const playerShare = Number((grossPot * 0.45).toFixed(2));
+        const accumulatedShare = Number((grossPot - bingoWebShare - playerShare).toFixed(2));
+        return { playerShare, bingoWebShare, accumulatedShare };
+      }
+      const playerShare = Number((grossPot * 0.90).toFixed(2));
+      return { playerShare, bingoWebShare, accumulatedShare: 0 };
     }
 
 /*****************************************************************
@@ -1198,7 +1188,7 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 3400);
     }
 
     function openModal(id) {
@@ -1219,7 +1209,17 @@
         enterRoom(currentRoom.id - 1);
         showToast(`Volviste a la Sala ${currentRoom.id}.`);
       } else {
-        showToast("Estás en la Sala 1 principal.");
+        showToast("Estás en la Sala 1.");
+      }
+    }
+
+    function exitOrResetAction() {
+      stopAutoDraw();
+      if (currentRoom.id > 1) {
+        enterRoom(1);
+        showToast("Regresaste a Sala 1 Gratis.");
+      } else {
+        resetCurrentGame(true);
       }
     }
 
@@ -1306,9 +1306,13 @@
         if (typeof data.sidePatternsWon === "number") {
           sidePatternsWon = data.sidePatternsWon;
         }
+        if (typeof data.accumulatedPot === "number") {
+          currentRoom.accumulatedPot = data.accumulatedPot;
+        }
         gameEnded = !!data.gameEnded;
         renderTombolaUI();
         renderCardsArena();
+        refreshHeaderAndBalances();
       });
     }
 
@@ -1318,6 +1322,7 @@
       db.ref(`bingo_web/channels/${channelKey}`).update({
         drawnBalls,
         sidePatternsWon,
+        accumulatedPot: currentRoom.accumulatedPot || 0,
         gameEnded,
         mode: selectedCardMode,
         updatedBy: CLIENT_NODE_ID,
@@ -1437,8 +1442,8 @@
       btn.style.display = pendingCount > 0 ? "inline-flex" : "none";
     }
 
-    /*****************************************************************
-     * 5. LÓGICA DE SALAS, MODO 50/100, SALDO Y CARTONES
+/*****************************************************************
+     * 5. LÓGICA DE SALAS, MODO 50/100, REPARTO 90/45/10 Y CARTONES
      *****************************************************************/
     function getUserBalance() {
       return currentUser ? Number(currentUser.balance || 0) : 0;
@@ -1462,7 +1467,9 @@
         db.ref(`bingo_web/users/${safeKey}`).update({
           name: currentUser.name,
           email: currentUser.email,
+          bank: currentUser.bank || "",
           phone: currentUser.phone || "",
+          avatarDataUrl: currentUser.avatarDataUrl || "",
           balance: currentUser.balance
         });
       }
@@ -1470,24 +1477,20 @@
       return true;
     }
 
-    function applyRoomVisualTheme() {
-      document.body.classList.remove("tier-free", "tier-standard", "tier-high", "tier-bit");
-      document.body.classList.add(`tier-${currentRoom.tier}`);
-    }
-
     function refreshHeaderAndBalances() {
-      applyRoomVisualTheme();
       const bal = getUserBalance().toFixed(2);
       const unitPrice = getUnitCardPrice(selectedCardMode, currentRoom);
-      const prizeBase = getRoomPrizeForMode(selectedCardMode, currentRoom);
+      const prizeBase = getRoomBasePrize(selectedCardMode, currentRoom);
+      const accum = Number(currentRoom.accumulatedPot || 0);
       const priceLabel = unitPrice === 0 ? "Gratis (0 Bs)" : `${unitPrice} Bs/cartón`;
 
       document.getElementById("roomHeaderLabel").textContent = `${currentRoom.name} • ${priceLabel}`;
       document.getElementById("userBalanceVal").textContent = `${bal} Bs`;
       document.getElementById("playerBalanceInline").textContent = `${bal} Bs`;
-      document.getElementById("playerNameLabel").textContent = currentUser ? currentUser.name : "Invitado (Sala 1 Gratis)";
+      document.getElementById("playerNameLabel").textContent = currentUser ? currentUser.name : "Invitado";
+      document.getElementById("playerAvatarImg").src = (currentUser && currentUser.avatarDataUrl) ? currentUser.avatarDataUrl : DEFAULT_AVATAR;
 
-      const pot = (activeCards.length * unitPrice) + prizeBase;
+      const pot = (activeCards.length * unitPrice) + prizeBase + accum;
       document.getElementById("roomPotVal").textContent = `${pot.toFixed(2)} Bs`;
       document.getElementById("basePrizeVal").textContent = `${prizeBase.toFixed(2)} Bs`;
       document.getElementById("sidePatternCount").textContent = String(sidePatternsWon);
@@ -1501,10 +1504,10 @@
 
       if (currentRoom.id === 1) {
         document.getElementById("roomRuleBanner").textContent =
-          "Sala 1 Totalmente Gratis: Bingo Web 50 y 100 sin apostar • Máx. 4 cartones/persona • Cuadro(4)/Cruz(5) +1% cartón (máx. 2/juego).";
+          "Sala 1 Totalmente Gratis: Bingo Web 50 y 100 sin apostar • Mín. retiro/pago: 1000 Bs • Jugadores 90% (45% en tarjeta de 50 Bs, resto acumula) • Bingo Web 10%.";
       } else {
         document.getElementById("roomRuleBanner").textContent =
-          `${currentRoom.name} • Modo ${selectedCardMode}: ${unitPrice} Bs/cartón • Premio Base ${prizeBase} Bs • Cuadro/Cruz +1% cartón (máx. 2/juego).`;
+          `${currentRoom.name} • Mín. pago: ${MIN_PAYOUT_BS} Bs • Mín. retiro: ${MIN_WITHDRAW_BS} Bs • Jugadores: ${unitPrice === 50 ? "45% + acumula" : "90%"} • Bingo Web: 10% • Acumulado: ${accum.toFixed(2)} Bs.`;
       }
 
       const controlsEl = document.getElementById("tombolaControls");
@@ -1565,7 +1568,7 @@
       closeModal("roomsModal");
     }
 
-function generateBingoCard(index, mode = selectedCardMode) {
+    function generateBingoCard(index, mode = selectedCardMode) {
       const maxNum = mode === 100 ? 100 : 50;
       const step = maxNum / 5;
       const ranges = Array.from({ length: 5 }, (_, c) => [
@@ -1686,8 +1689,8 @@ function generateBingoCard(index, mode = selectedCardMode) {
       card.sideClaimed = true;
       sidePatternsWon += 1;
       const unitPrice = getUnitCardPrice(card.mode, currentRoom);
-      const bonus = unitPrice > 0 ? unitPrice * 0.01 * activeCards.length : 0;
-      if (bonus > 0) updateUserBalance(bonus);
+      const bonus = unitPrice > 0 ? Number((unitPrice * 0.01 * activeCards.length).toFixed(2)) : 0;
+      if (bonus > 0 && currentUser) updateUserBalance(bonus);
 
       pushChannelStateToCloud();
       refreshHeaderAndBalances();
@@ -1717,16 +1720,26 @@ function generateBingoCard(index, mode = selectedCardMode) {
       }
 
       const unitPrice = getUnitCardPrice(selectedCardMode, currentRoom);
-      const prizeBase = getRoomPrizeForMode(selectedCardMode, currentRoom);
-      const prize = (activeCards.length * unitPrice) + prizeBase;
-      if (prize > 0 && currentUser) {
-        updateUserBalance(prize);
+      const prizeBase = getRoomBasePrize(selectedCardMode, currentRoom);
+      const accum = Number(currentRoom.accumulatedPot || 0);
+      const grossPot = (activeCards.length * unitPrice) + prizeBase + accum;
+
+      let payoutMsg = "";
+      if (grossPot > 0 && currentRoom.id > 1) {
+        const split = computePayoutBreakdown(grossPot, unitPrice);
+        currentRoom.accumulatedPot = split.accumulatedShare;
+        if (currentUser && split.playerShare > 0) {
+          updateUserBalance(split.playerShare);
+        }
+        payoutMsg = ` • Jugador: ${split.playerShare.toFixed(2)} Bs | Bingo Web (10%): ${split.bingoWebShare.toFixed(2)} Bs${split.accumulatedShare > 0 ? ` | Acumulado: ${split.accumulatedShare.toFixed(2)} Bs` : ""}`;
       }
+
       gameEnded = true;
       stopAutoDraw();
       pushChannelStateToCloud();
+      refreshHeaderAndBalances();
       speakText("¡Bingo Web! Cartón ganador verificado.");
-      showToast(`🏆 ¡BINGO WEB GANADOR (${winnerCard.id})!${prize > 0 ? ` Premio: ${prize.toFixed(2)} Bs` : ""}`);
+      showToast(`🏆 ¡BINGO WEB (${winnerCard.id})!${payoutMsg}`);
     }
 
     function renderCardsArena() {
@@ -1771,7 +1784,7 @@ function generateBingoCard(index, mode = selectedCardMode) {
       }).join("");
     }
 
-    /*****************************************************************
+/*****************************************************************
      * 6. TÓMBOLA Y SORTEO SINCRONIZADO
      *****************************************************************/
     function drawNextBall() {
@@ -1941,7 +1954,7 @@ function generateBingoCard(index, mode = selectedCardMode) {
       }
     }
 
-function leaveCommunity() {
+    function leaveCommunity() {
       activeCommunity = null;
       localStorage.removeItem(STORAGE_KEYS.ACTIVE_COMM);
       updateCommunityUI();
@@ -1988,7 +2001,7 @@ function leaveCommunity() {
     async function handleChatImageSelected(ev) {
       const file = ev.target.files && ev.target.files[0];
       if (!file) return;
-      const dataUrl = await readImageAsCompactDataUrl(file);
+      const dataUrl = await readImageAsCompactDataUrl(file, 560, 0.65);
       if (dataUrl) {
         sendChatPayload({ type: "image", imageDataUrl: dataUrl });
         showToast("Imagen enviada al chat de comunidad.");
@@ -2119,8 +2132,8 @@ function leaveCommunity() {
         .replace(/"/g, "&quot;");
     }
 
-    /*****************************************************************
-     * 8. MODALES DE SALAS, CUENTA Y CAJA (CON ENVÍO A BUZÓN ADMIN)
+/*****************************************************************
+     * 8. CUENTA (FOTO, PAGO MÓVIL, OLVIDO CLAVE) Y CAJA (MÍN. 1000 BS)
      *****************************************************************/
     function openRoomsModal() {
       renderRoomsList("all");
@@ -2131,19 +2144,16 @@ function leaveCommunity() {
       const container = document.getElementById("roomsListContainer");
       const list = ROOMS.filter(r => filter === "all" || r.tier === filter);
       container.innerHTML = list.map(r => {
-        const tierClass =
-          r.tier === "free" ? "tier-free-item" :
-          r.tier === "high" ? "tier-high-item" :
-          r.tier === "bit" ? "tier-bit-item" : "";
         const price50 = getUnitCardPrice(50, r);
         const price100 = getUnitCardPrice(100, r);
+        const prize = getRoomBasePrize(selectedCardMode, r);
         return `
-          <div class="room-item ${tierClass} ${r.id === currentRoom.id ? "active-room" : ""}"
+          <div class="room-item ${r.tier === "bit" ? "zona-bit" : ""} ${r.id === currentRoom.id ? "active-room" : ""}"
                onclick="enterRoom(${r.id})">
-            <div style="font-weight:900; color:#ffe07d; font-size:0.8rem;">${r.name}</div>
-            <div style="font-size:0.7rem; color:#e5d1b8; margin-top:2px;">
+            <div style="font-weight:800; color:#ffd966; font-size:0.82rem;">${r.name}</div>
+            <div style="font-size:0.72rem; color:#d6bfa6;">
               50: ${price50 === 0 ? "Gratis" : price50 + " Bs"} • 100: ${price100 === 0 ? "Gratis" : price100 + " Bs"}<br/>
-              Premio base: ${r.basePrize} Bs
+              Premio base: ${prize} Bs
             </div>
           </div>
         `;
@@ -2161,35 +2171,44 @@ function leaveCommunity() {
         box.innerHTML = `Sesión activa: <strong>${escapeHtml(currentUser.name)}</strong> (${escapeHtml(currentUser.email)}) • Saldo: <strong>${getUserBalance().toFixed(2)} Bs</strong>`;
         document.getElementById("accNameInput").value = currentUser.name || "";
         document.getElementById("accEmailInput").value = currentUser.email || "";
+        document.getElementById("accBankInput").value = currentUser.bank || "";
         document.getElementById("accPhoneInput").value = currentUser.phone || "";
       } else {
-        box.innerHTML = "Sin sesión iniciada. Puedes jugar gratis en Sala 1 o registrarte para salas con premio.";
+        box.innerHTML = "Registra o inicia sesión con tu foto, datos de Pago Móvil para reembolsos y correo para recuperar clave.";
       }
       openModal("accountModal");
     }
 
-    function registerOrLoginPlayer() {
+    async function registerOrLoginPlayer() {
       const name = document.getElementById("accNameInput").value.trim();
       const email = document.getElementById("accEmailInput").value.trim().toLowerCase();
+      const bank = document.getElementById("accBankInput").value.trim();
       const phone = document.getElementById("accPhoneInput").value.trim();
       const pass = document.getElementById("accPassInput").value.trim();
+      const avatarFile = document.getElementById("accAvatarInput")?.files?.[0] || null;
 
       if (!name || !email || !pass) {
         showToast("Completa nombre, correo y contraseña.");
         return;
       }
 
+      const avatarDataUrl = avatarFile
+        ? await readImageAsCompactDataUrl(avatarFile, 220, 0.72)
+        : (currentUser && currentUser.email === email ? (currentUser.avatarDataUrl || "") : "");
+
       const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS_DB) || "[]");
       let existing = users.find(u => u.email === email);
       if (existing) {
         if (existing.pass !== pass) {
-          showToast("Contraseña incorrecta para este correo.");
+          showToast("Contraseña incorrecta. Usa 'Olvidé mi contraseña' para recuperarla.");
           return;
         }
         existing.name = name;
-        existing.phone = phone || existing.phone;
+        existing.bank = bank || existing.bank || "";
+        existing.phone = phone || existing.phone || "";
+        if (avatarDataUrl) existing.avatarDataUrl = avatarDataUrl;
       } else {
-        existing = { name, email, phone, pass, balance: 0 };
+        existing = { name, email, bank, phone, pass, avatarDataUrl, balance: 0 };
         users.push(existing);
       }
 
@@ -2202,15 +2221,35 @@ function leaveCommunity() {
         db.ref(`bingo_web/users/${safeKey}`).update({
           name: currentUser.name,
           email: currentUser.email,
+          bank: currentUser.bank || "",
           phone: currentUser.phone || "",
           pass: currentUser.pass,
+          avatarDataUrl: currentUser.avatarDataUrl || "",
           balance: currentUser.balance
         });
       }
 
       refreshHeaderAndBalances();
       closeModal("accountModal");
-      showToast(`Bienvenido, ${currentUser.name}.`);
+      showToast(`Perfil guardado para ${currentUser.name}.`);
+    }
+
+    function recoverAccountPassword() {
+      const email = document.getElementById("accEmailInput").value.trim().toLowerCase();
+      if (!email) {
+        showToast("Escribe tu correo electrónico registrado para recuperar la cuenta.");
+        return;
+      }
+      const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS_DB) || "[]");
+      const found = users.find(u => u.email === email);
+      if (!found) {
+        showToast("No se encontró una cuenta registrada con ese correo.");
+        return;
+      }
+      const subject = "Recuperación de cuenta - Bingo Web";
+      const body = `Hola ${found.name},\n\nSolicitud de recuperación de cuenta en Bingo Web.\nCorreo: ${found.email}\nContraseña registrada: ${found.pass}`;
+      window.location.href = `mailto:${encodeURIComponent(found.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast(`Recuperación preparada para ${found.email}.`);
     }
 
     function logoutPlayer() {
@@ -2221,11 +2260,15 @@ function leaveCommunity() {
       showToast("Sesión cerrada.");
     }
 
-function openWalletModal() {
+    function openWalletModal() {
       if (!currentUser) {
         showToast("Inicia sesión primero para gestionar recargas o retiros.");
         openAccountModal();
         return;
+      }
+      const suggestedPagoMovil = [currentUser.bank, currentUser.phone].filter(Boolean).join(" • ");
+      if (suggestedPagoMovil && !document.getElementById("wdDestInput").value.trim()) {
+        document.getElementById("wdDestInput").value = suggestedPagoMovil;
       }
       switchWalletTab("deposit");
       openModal("walletModal");
@@ -2236,7 +2279,7 @@ function openWalletModal() {
       document.getElementById("walletWithdrawPane").style.display = tab === "withdraw" ? "block" : "none";
     }
 
-    function readImageAsCompactDataUrl(file) {
+    function readImageAsCompactDataUrl(file, maxW = 640, quality = 0.65) {
       return new Promise((resolve) => {
         if (!file) return resolve("");
         const reader = new FileReader();
@@ -2244,13 +2287,12 @@ function openWalletModal() {
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement("canvas");
-            const maxW = 640;
             const scale = img.width > maxW ? maxW / img.width : 1;
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.65));
+            resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.onerror = () => resolve("");
           img.src = ev.target.result;
@@ -2271,7 +2313,7 @@ function openWalletModal() {
         return;
       }
 
-      const proofDataUrl = file ? await readImageAsCompactDataUrl(file) : "";
+      const proofDataUrl = file ? await readImageAsCompactDataUrl(file, 640, 0.65) : "";
       const req = {
         id: "DEP-" + Date.now() + "-" + CLIENT_NODE_ID.slice(-4),
         email: currentUser.email,
@@ -2305,8 +2347,12 @@ function openWalletModal() {
     async function submitWithdrawRequest() {
       const amount = Number(document.getElementById("wdAmountInput").value);
       const dest = document.getElementById("wdDestInput").value.trim();
-      if (!amount || amount <= 0 || !dest) {
-        showToast("Indica el monto y los datos de destino.");
+      if (!amount || amount < MIN_WITHDRAW_BS) {
+        showToast(`El mínimo de retiro / reembolso es de ${MIN_WITHDRAW_BS} Bs.`);
+        return;
+      }
+      if (!dest) {
+        showToast("Indica los datos de Pago Móvil o reembolso.");
         return;
       }
       if (amount > getUserBalance()) {
@@ -2334,15 +2380,13 @@ function openWalletModal() {
         await db.ref(`bingo_web/admin_inbox/withdrawals/${req.id}`).set(req);
       }
 
-      document.getElementById("wdAmountInput").value = "";
-      document.getElementById("wdDestInput").value = "";
       updateAdminNotificationBadge();
       closeModal("walletModal");
-      showToast("Solicitud de retiro enviada al administrador.");
+      showToast(`Solicitud de retiro/reembolso por ${amount.toFixed(2)} Bs enviada.`);
     }
 
-    /*****************************************************************
-     * 9. PANEL ADMINISTRATIVO OCULTO (7 TOQUES EN TUBO / MARQUESINA)
+/*****************************************************************
+     * 9. PANEL ADMINISTRATIVO OCULTO (7 TOQUES EN MARQUESINA)
      *****************************************************************/
     let marqueeTapCount = 0;
     let marqueeTapTimer = null;
@@ -2423,14 +2467,14 @@ function openWalletModal() {
         box.innerHTML = wds.map((w) => `
           <div class="list-card">
             <strong>${escapeHtml(w.name)}</strong> • Monto: <strong>${w.amount} Bs</strong><br/>
-            Destino: ${escapeHtml(w.dest)} • Estado: <strong>${w.status}</strong>
+            Pago Móvil / Reembolso: ${escapeHtml(w.dest)} • Estado: <strong>${w.status}</strong>
             ${w.status === "pending" ? `<div style="margin-top:6px;"><button class="btn btn-gold" onclick="markWithdrawPaidById('${w.id}')">Marcar Pagado</button></div>` : ""}
           </div>
         `).join("");
       } else if (tab === "users") {
         const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS_DB) || "[]");
         box.innerHTML = users.length
-          ? users.map(u => `<div class="list-card"><strong>${escapeHtml(u.name)}</strong> (${escapeHtml(u.email)}) • Saldo: <strong>${Number(u.balance || 0).toFixed(2)} Bs</strong></div>`).join("")
+          ? users.map(u => `<div class="list-card"><strong>${escapeHtml(u.name)}</strong> (${escapeHtml(u.email)}) • Pago Móvil: ${escapeHtml(u.bank || "")} ${escapeHtml(u.phone || "")} • Saldo: <strong>${Number(u.balance || 0).toFixed(2)} Bs</strong></div>`).join("")
           : "<div class='list-card'>Aún no hay jugadores registrados.</div>";
       } else if (tab === "security") {
         box.innerHTML = `
