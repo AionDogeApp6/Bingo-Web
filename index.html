@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BINGO WEB • Tubo Derecho, 50/100, OCR y Multi-Nodo</title>
+  <title>BINGO WEB • 8x5 (1-120), Tubo Derecho, OCR, Comunidad y Reglas</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -32,7 +32,7 @@
 
     body {
       margin: 0;
-      padding: 0 0 86px 0;
+      padding: 0 0 88px 0;
       background: radial-gradient(circle at top, #36100a 0%, var(--bg-dark) 65%);
       color: var(--text-main);
       min-height: 100vh;
@@ -70,14 +70,14 @@
     }
 
     .app-shell {
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto;
-      padding: 10px 66px 10px 10px;
+      padding: 10px 64px 10px 10px;
     }
 
-    @media (min-width: 720px) {
+    @media (min-width: 740px) {
       .app-shell {
-        padding: 12px 12px;
+        padding: 12px;
       }
     }
 
@@ -87,17 +87,17 @@
       right: 8px;
       top: 12px;
       bottom: 84px;
-      width: 48px;
+      width: 46px;
       background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.16) 0%,
         rgba(255, 255, 255, 0.04) 45%,
-        rgba(255, 255, 255, 0.18) 100%
+        rgba(255, 255, 255, 0.20) 100%
       );
-      border: 2px solid rgba(255, 255, 255, 0.34);
+      border: 2px solid rgba(255, 255, 255, 0.36);
       border-radius: 999px;
       backdrop-filter: blur(4px);
-      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.14), 0 4px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.15), 0 4px 16px rgba(0, 0, 0, 0.5);
       z-index: 80;
       display: flex;
       flex-direction: column;
@@ -108,10 +108,10 @@
     }
 
     .tube-cap {
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       font-weight: 900;
       letter-spacing: 0.5px;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.8);
       text-transform: uppercase;
       margin-bottom: 4px;
     }
@@ -138,7 +138,7 @@
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ffffff 0%, #ffd966 48%, #d97706 100%);
       color: #1b0b04;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -150,6 +150,11 @@
       animation: dropIntoTube 0.28s ease-out;
     }
 
+.tube-ball-item.bonus-ball {
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #4ade80 50%, #15803d 100%);
+      color: #052e16;
+    }
+
     .tube-ball-item.latest {
       transform: scale(1.08);
       box-shadow: 0 0 12px rgba(255, 217, 102, 0.95);
@@ -157,11 +162,11 @@
     }
 
     .tube-ball-item small {
-      font-size: 0.5rem;
+      font-size: 0.48rem;
     }
 
     .tube-ball-item span {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
     }
 
     @keyframes dropIntoTube {
@@ -179,7 +184,6 @@
       box-shadow: 0 0 22px rgba(245, 184, 46, 0.28);
       user-select: none;
       cursor: pointer;
-      position: relative;
       transition: all 0.25s ease;
     }
 
@@ -209,7 +213,7 @@
 
     .marquee-title {
       margin: 4px 0;
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 900;
       letter-spacing: 2px;
       color: #fff;
@@ -220,12 +224,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(20, 8, 6, 0.82);
+      background: rgba(20, 8, 6, 0.84);
       border: 1px solid var(--gold);
       color: var(--gold-bright);
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
     }
 
@@ -244,8 +248,8 @@
 
     .nav-bar {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
       margin-top: 10px;
     }
 
@@ -254,7 +258,7 @@
       justify-content: space-between;
       align-items: center;
       margin-top: 6px;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -262,15 +266,15 @@
       border: 1px solid var(--border-gold);
       background: linear-gradient(180deg, #3b1710 0%, #240c08 100%);
       color: var(--text-main);
-      padding: 8px 10px;
+      padding: 7px 8px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       transition: transform 0.1s ease, filter 0.15s ease;
     }
 
@@ -305,14 +309,14 @@
       color: #fff;
       border-radius: 999px;
       padding: 1px 6px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 900;
     }
 
-    .stats-grid {
+.stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-top: 10px;
     }
 
@@ -320,34 +324,34 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-gold);
       border-radius: 12px;
-      padding: 8px 6px;
+      padding: 7px 5px;
       text-align: center;
     }
 
     .stat-label {
-      font-size: 0.67rem;
+      font-size: 0.62rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .stat-val {
-      font-size: 1.02rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--gold-bright);
       margin-top: 2px;
     }
 
-.info-banner {
+    .info-banner {
       margin-top: 8px;
-      background: rgba(58, 22, 14, 0.88);
+      background: rgba(58, 22, 14, 0.9);
       border: 1px solid var(--border-gold);
       border-radius: 11px;
       padding: 8px 10px;
-      font-size: 0.77rem;
+      font-size: 0.75rem;
       text-align: center;
       color: #fce8c5;
-      line-height: 1.35;
+      line-height: 1.38;
     }
 
     .panel-row {
@@ -360,7 +364,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .player-avatar {
@@ -388,7 +392,7 @@
 
     .tombola-title {
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--gold-bright);
     }
 
@@ -407,32 +411,8 @@
       text-align: center;
     }
 
-    .mode-switch-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .mode-btn {
-      background: #140604;
-      border: 1.5px solid var(--border-gold);
-      color: var(--text-main);
-      border-radius: 10px;
-      padding: 7px 6px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: linear-gradient(180deg, #e86f1c 0%, #9a3412 100%);
-      border-color: #fed7aa;
-      color: #fff;
-    }
-
     .selector-prompt {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #ffe6b8;
       margin-bottom: 8px;
       font-weight: 600;
@@ -449,8 +429,8 @@
       border: 1.5px solid var(--gold);
       color: #fff;
       border-radius: 10px;
-      padding: 9px 4px;
-      font-size: 0.95rem;
+      padding: 8px 4px;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -464,19 +444,9 @@
     .cards-arena {
       margin-top: 10px;
       display: grid;
-      gap: 8px;
+      gap: 10px;
+      grid-template-columns: 1fr;
     }
-
-    .cards-arena.grid-1 { grid-template-columns: 1fr; }
-    .cards-arena.grid-2 { grid-template-columns: repeat(2, 1fr); }
-    .cards-arena.grid-3 { grid-template-columns: repeat(2, 1fr); }
-    .cards-arena.grid-3 .bingo-card:nth-child(3) {
-      grid-column: 1 / -1;
-      max-width: 68%;
-      margin: 0 auto;
-      width: 100%;
-    }
-    .cards-arena.grid-4 { grid-template-columns: repeat(2, 1fr); }
 
     .bingo-card {
       background: #fff9ef;
@@ -490,7 +460,7 @@
     .card-top {
       background: linear-gradient(90deg, #7c130c, #b91c1c);
       color: #fff;
-      padding: 4px 8px;
+      padding: 5px 8px;
       font-size: 0.72rem;
       font-weight: 800;
       display: flex;
@@ -498,51 +468,47 @@
       align-items: center;
     }
 
-    .bingo-letters {
+    .bingo-letters-8 {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(8, 1fr);
       background: #f5b82e;
       color: #1f0d04;
       font-weight: 900;
       text-align: center;
-      font-size: 0.82rem;
-      padding: 2px 0;
+      font-size: 0.76rem;
+      padding: 3px 0;
     }
 
-    .bingo-grid {
+    .bingo-grid-8x5 {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(8, 1fr);
       gap: 2px;
       padding: 4px;
       background: #e7d5bc;
     }
 
     .cell {
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 1 / 1.05;
       background: #ffffff;
       border-radius: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.76rem;
       cursor: pointer;
       user-select: none;
       border: 1px solid #d6c3a9;
-      position: relative;
       transition: box-shadow 0.2s ease;
     }
 
-    .grid-2 .cell,
-    .grid-3 .cell,
-    .grid-4 .cell {
-      font-size: 0.74rem;
-    }
-
     .cell.free {
-      background: #fde68a;
-      color: #92400e;
-      font-size: 0.62rem;
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+      color: #451a03;
+      font-size: 0.54rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.05;
     }
 
     .cell.called-hint {
@@ -551,7 +517,7 @@
       animation: softGlow 1.5s infinite alternate;
     }
 
-    @keyframes softGlow {
+@keyframes softGlow {
       from { box-shadow: 0 0 5px rgba(245, 158, 11, 0.65), inset 0 0 3px rgba(251, 191, 36, 0.5); }
       to { box-shadow: 0 0 10px rgba(251, 191, 36, 0.95), inset 0 0 6px rgba(245, 158, 11, 0.85); }
     }
@@ -567,10 +533,12 @@
     .card-footer-actions {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       padding: 4px 6px;
       background: #f5ead8;
       font-size: 0.68rem;
       gap: 4px;
+      flex-wrap: wrap;
     }
 
     .mini-chip-btn {
@@ -578,7 +546,7 @@
       background: #fff;
       color: #78350f;
       border-radius: 6px;
-      padding: 2px 6px;
+      padding: 3px 7px;
       font-weight: 700;
       font-size: 0.66rem;
       cursor: pointer;
@@ -596,7 +564,7 @@
     }
 
     .dock-inner {
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -620,8 +588,8 @@
       box-shadow: 0 0 14px rgba(245, 184, 46, 0.55);
     }
 
-    .current-ball small { font-size: 0.56rem; line-height: 1; }
-    .current-ball span { font-size: 1.05rem; line-height: 1.1; }
+    .current-ball small { font-size: 0.54rem; line-height: 1; }
+    .current-ball span { font-size: 1rem; line-height: 1.1; }
 
     .history-strip {
       flex: 1;
@@ -643,13 +611,13 @@
       font-size: 0.72rem;
     }
 
-.bingo-call-btn {
+    .bingo-call-btn {
       background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%);
       border: 2px solid #ffd966;
       color: #fff;
       font-weight: 900;
-      font-size: 0.92rem;
-      padding: 11px 14px;
+      font-size: 0.88rem;
+      padding: 11px 13px;
       border-radius: 12px;
       cursor: pointer;
       flex-shrink: 0;
@@ -674,7 +642,7 @@
       border: 2px solid var(--gold);
       border-radius: 16px;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 14px;
@@ -693,7 +661,7 @@
     .modal-header h3 {
       margin: 0;
       color: var(--gold-bright);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .field-group { margin-bottom: 9px; }
@@ -748,11 +716,11 @@
     }
     .room-item.active-room { outline: 2px solid #22c55e; }
 
-    .chat-box {
+.chat-box {
       background: #120604;
       border: 1px solid var(--border-gold);
       border-radius: 10px;
-      height: 195px;
+      height: 185px;
       overflow-y: auto;
       padding: 8px;
       font-size: 0.78rem;
@@ -820,7 +788,7 @@
 
     .tab-strip {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 10px;
       flex-wrap: wrap;
     }
@@ -832,14 +800,32 @@
       padding: 8px;
       margin-bottom: 7px;
       font-size: 0.78rem;
+      line-height: 1.38;
     }
 
     .proof-thumb {
       max-width: 100%;
-      max-height: 160px;
+      max-height: 190px;
       border-radius: 8px;
       margin-top: 6px;
       border: 1px solid var(--border-gold);
+      cursor: pointer;
+    }
+
+    .rules-section {
+      background: #150705;
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      line-height: 1.42;
+    }
+
+    .rules-section h4 {
+      margin: 0 0 5px 0;
+      color: var(--gold-bright);
+      font-size: 0.86rem;
     }
 
     .toast {
@@ -892,8 +878,9 @@
 
     <nav class="nav-bar">
       <button class="btn" onclick="goBackAction()">◀ Atrás</button>
-      <button class="btn btn-gold" onclick="openRoomsModal()">🏛 100 Salas</button>
-      <button class="btn btn-blue" onclick="openCommunityModal()">👥 Comunidad</button>
+      <button class="btn btn-gold" onclick="openRoomsModal()">🏛 Salas</button>
+      <button class="btn btn-blue" onclick="openCommunityModal()">👥 Grupo</button>
+      <button class="btn" onclick="openRulesModal()">📜 Reglas</button>
       <button class="btn" onclick="openAccountModal()">🔑 Cuenta</button>
     </nav>
 
@@ -908,12 +895,16 @@
 
     <section class="stats-grid">
       <div class="stat-box">
-        <div class="stat-label">Pozo / Acumulado</div>
+        <div class="stat-label">Pozo / Ganancia</div>
         <div class="stat-val" id="roomPotVal">0.00 Bs</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Premio Base (Mín. 1000)</div>
-        <div class="stat-val" id="basePrizeVal">0.00 Bs</div>
+        <div class="stat-label">Jugadores Sala</div>
+        <div class="stat-val" id="roomPlayersCountVal">1</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Bono 106–120</div>
+        <div class="stat-val" id="bonusEarnedVal">0.00 Bs</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Tu Saldo</div>
@@ -922,12 +913,12 @@
     </section>
 
     <div class="info-banner" id="roomRuleBanner">
-      Sala 1 Gratis • Mín. retiro/pago: 1000 Bs • Jugadores: 90% (45% si tarjeta es de 50 Bs, resto se acumula) • Bingo Web: 10%.
+      Cartón 8×5 (1–120) • 2 libres al centro • Números 106–120 = +0.50 Bs al salir si los tienes • Ganancias: 90% o 45% según cartón y jugadores en sala. Si juegas solo, usa la sala gratuita o invita conocidos.
     </div>
 
     <div class="panel-row">
       <div id="communitySummaryText">
-        👥 Conocidos: <strong>1</strong> • Crea tu comunidad e invita por WhatsApp o correo
+        👥 Conocidos: <strong>1</strong> • Crea comunidad (5% dcto. cartón) e invita por WhatsApp o correo
       </div>
       <button class="btn btn-gold" onclick="openCommunityModal()">Gestionar</button>
     </div>
@@ -937,8 +928,8 @@
         <img id="playerAvatarImg" class="player-avatar" src="" alt="Foto perfil" />
         <div>
           <div>Jugador: <strong id="playerNameLabel">Invitado</strong></div>
-          <div style="font-size:0.73rem; color:var(--text-muted);">
-            Saldo: <span id="playerBalanceInline">0.00 Bs</span> • Cuadro/Cruz: <span id="sidePatternCount">0</span>/2 en juego
+          <div style="font-size:0.72rem; color:var(--text-muted);">
+            Saldo: <span id="playerBalanceInline">0.00 Bs</span> • Cartones: <span id="openCardsCount">0</span>/4
           </div>
         </div>
       </div>
@@ -946,24 +937,16 @@
     </div>
 
     <div class="tombola-bar">
-      <div class="tombola-title">Tómbola (<span id="drawnCount">0/50</span>)</div>
+      <div class="tombola-title">Tómbola (<span id="drawnCount">0/120</span>)</div>
       <div class="tombola-actions" id="tombolaControls">
         <button class="btn btn-green" onclick="drawNextBall()">🎱 Lanzar Bola</button>
         <button class="btn btn-blue" id="autoDrawBtn" onclick="toggleAutoDraw()">▶ Auto</button>
       </div>
     </div>
 
-<section class="card-selector-box">
-      <div class="mode-switch-row">
-        <button class="mode-btn active" id="modeBtn50" onclick="selectCardMode(50)">
-          🎟️ Bingo Web 50 <span id="mode50PriceTag">(Gratis)</span>
-        </button>
-        <button class="mode-btn" id="modeBtn100" onclick="selectCardMode(100)">
-          👑 Bingo Web 100 <span id="mode100PriceTag">(Gratis)</span>
-        </button>
-      </div>
+    <section class="card-selector-box">
       <div class="selector-prompt" id="selectorPromptText">
-        Toca 1, 2, 3 o 4 para abrir tus cartones de Bingo Web 50 de inmediato:
+        Toca 1, 2, 3 o 4 para abrir tus cartones Bingo Web (8×5 • 1–120):
       </div>
       <div class="qty-buttons">
         <button class="qty-btn" id="qtyBtn1" onclick="selectCardQuantity(1)">🎫 1</button>
@@ -973,7 +956,7 @@
       </div>
     </section>
 
-    <main id="cardsArena" class="cards-arena grid-1"></main>
+    <main id="cardsArena" class="cards-arena"></main>
   </div>
 
   <div class="bottom-dock">
@@ -989,12 +972,54 @@
     </div>
   </div>
 
+ <!-- MODAL: REGLAS DEL JUEGO -->
+  <div class="modal-backdrop" id="rulesModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📜 Reglas Oficiales — BINGO WEB</h3>
+        <button class="btn btn-red" onclick="closeModal('rulesModal')">Cerrar</button>
+      </div>
+
+      <div class="rules-section">
+        <h4>1. Números del 1 al 120 y Columnas (8×5)</h4>
+        Cada cartón tiene <strong>8 columnas por 5 filas</strong> (40 casillas) con <strong>2 espacios libres en el centro</strong>:<br/>
+        • <strong>B:</strong> 1 – 15 &nbsp;|&nbsp; <strong>I:</strong> 16 – 30 &nbsp;|&nbsp; <strong>N:</strong> 31 – 45 &nbsp;|&nbsp; <strong>G:</strong> 46 – 60<br/>
+        • <strong>O:</strong> 61 – 75 &nbsp;|&nbsp; <strong>W:</strong> 76 – 90 &nbsp;|&nbsp; <strong>E:</strong> 91 – 105 &nbsp;|&nbsp; <strong>B (BW):</strong> 106 – 120<br/>
+        • <strong>Bono 106–120:</strong> Si sale un número entre <strong>106 y 120</strong> y lo tienes en tu cartón, ganas <strong>+0,50 Bs</strong> al instante.
+      </div>
+
+      <div class="rules-section">
+        <h4>2. Figuras de Victoria</h4>
+        • <strong>Línea horizontal faltando una:</strong> 7 de las 8 casillas de una fila marcadas/válidas (con al menos 6 bolas sorteadas en esa fila).<br/>
+        • <strong>Línea vertical llena:</strong> Las 5 casillas de una columna completas y sorteadas (o libres).<br/>
+        • <strong>Cruz de 5 espacios:</strong> Patrón de cruz de 5 casillas válidas.<br/>
+        • <strong>Cuadrado o rectángulo (abierto o cerrado) mínimo de 3×3:</strong> Bloque de al menos 3×3 (o mayor), cerrado o abierto/marco, con casillas sorteadas o libres.
+      </div>
+
+      <div class="rules-section">
+        <h4>3. Salas, Ganancias, Jugadores y Comunidad</h4>
+        • <strong>Ganancias:</strong> Dependiendo del tipo de cartón y de los jugadores que se unan a la sala, el reparto a jugadores es del <strong>90%</strong> o <strong>45%</strong> (con mínimo de retiro/pago de <strong>1.000 Bs</strong>).<br/>
+        • <strong>Jugar solo vs. en grupo:</strong> Si vas a jugar solo, te conviene usar la <strong>Sala Gratuita</strong> o <strong>invitar a conocidos</strong> para hacer crecer el pozo y la participación en sala.<br/>
+        • <strong>5% de descuento al crear comunidad:</strong> El usuario que crea su comunidad obtiene un <strong>5% de descuento</strong> en el valor de su cartón.
+      </div>
+
+      <div class="rules-section">
+        <h4>4. Recargas con OCR y Respaldo en Administración</h4>
+        • Al subir tu captura de pago, el <strong>OCR</strong> lee el comprobante y ayuda a completar los datos correspondientes.<br/>
+        • Todos los captures quedan guardados con respaldo en la <strong>zona de administración</strong> para verificación segura.
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: 100 SALAS -->
   <div class="modal-backdrop" id="roomsModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>🏛 100 Salas y Zona Bit</h3>
+        <h3>🏛 100 Salas y Contador de Jugadores</h3>
         <button class="btn btn-red" onclick="closeModal('roomsModal')">Cerrar</button>
+      </div>
+      <div class="list-card" style="font-size:0.74rem;">
+        💡 <strong>Consejo:</strong> Revisa cuántos jugadores hay en cada sala. Si juegas solo, juega en la <strong>Sala Gratis</strong> o crea/invita a tu comunidad (<strong>5% dcto.</strong> al crear comunidad; ganancias del <strong>90% o 45%</strong> según cartón y participación).
       </div>
       <div class="tab-strip">
         <button class="btn btn-gold" onclick="renderRoomsList('all')">Todas (1-100)</button>
@@ -1011,12 +1036,12 @@
   <div class="modal-backdrop" id="communityModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>👥 Comunidad y Sala Privada En Vivo</h3>
+        <h3>👥 Comunidad (5% Dcto. Creador) y Chat</h3>
         <button class="btn btn-red" onclick="closeModal('communityModal')">Cerrar</button>
       </div>
       <div id="activeCommunityBox" class="list-card"></div>
       <div class="field-group">
-        <label>Crear nueva comunidad de conocidos (tú diriges la tómbola en esa sala):</label>
+        <label>Crear comunidad (5% de descuento en tus cartones y tú diriges la tómbola):</label>
         <div style="display:flex; gap:6px;">
           <input type="text" id="newCommNameInput" class="input" placeholder="Ej. Familia Lara / Amigos VIP" />
           <button class="btn btn-green" onclick="createNewCommunity()">Crear</button>
@@ -1035,7 +1060,7 @@
         <button class="btn" onclick="copyCommunityLink()">🔗 Copiar Enlace</button>
       </div>
       <div class="field-group">
-        <label>💬 Chat en vivo (texto, notas de voz, stickers, fotos y reacciones):</label>
+        <label>💬 Chat en vivo de la sala/comunidad:</label>
         <div id="communityChatBox" class="chat-box"></div>
         <div id="stickerStrip" class="sticker-strip">
           <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('🎱')">🎱</button>
@@ -1054,7 +1079,7 @@
           <input type="file" id="chatImageInput" accept="image/*" style="display:none;" onchange="handleChatImageSelected(event)" />
         </div>
         <div style="display:flex; gap:6px;">
-          <input type="text" id="commChatInput" class="input" placeholder="Escribe un mensaje a tu comunidad..." onkeydown="if(event.key==='Enter') handleSendCommunityChat()" />
+          <input type="text" id="commChatInput" class="input" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter') handleSendCommunityChat()" />
           <button class="btn btn-gold" onclick="handleSendCommunityChat()">Enviar</button>
         </div>
       </div>
@@ -1078,7 +1103,7 @@
         <input type="text" id="accNameInput" class="input" placeholder="Tu nombre o seudónimo" />
       </div>
       <div class="field-group">
-        <label>Correo electrónico (opcional para notificaciones / recuperación)</label>
+        <label>Correo electrónico (opcional)</label>
         <input type="email" id="accEmailInput" class="input" placeholder="correo@ejemplo.com" />
       </div>
       <div class="field-group">
@@ -1086,7 +1111,7 @@
         <input type="text" id="accBankInput" class="input" placeholder="Ej. Banesco / Provincial / BDV" />
       </div>
       <div class="field-group">
-        <label>Cédula y Teléfono Pago Móvil (para reembolsos)</label>
+        <label>Cédula y Teléfono Pago Móvil</label>
         <input type="text" id="accPhoneInput" class="input" placeholder="Ej. V-18861481 • 0414-0000000" />
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
@@ -1097,51 +1122,50 @@
     </div>
   </div>
 
-  <!-- MODAL: RECARGAR / RETIRAR -->
+<!-- MODAL: RECARGAR / RETIRAR CON OCR -->
   <div class="modal-backdrop" id="walletModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>💳 Caja: Recargas y Retiros</h3>
+        <h3>💳 Caja: Recargas (OCR) y Retiros</h3>
         <button class="btn btn-red" onclick="closeModal('walletModal')">Cerrar</button>
       </div>
       <div class="tab-strip">
         <button class="btn btn-green" onclick="switchWalletTab('deposit')">➕ Recargar Saldo</button>
-        <button class="btn btn-gold" onclick="switchWalletTab('withdraw')">💸 Retirar / Reembolso (Mín. 1000 Bs)</button>
+        <button class="btn btn-gold" onclick="switchWalletTab('withdraw')">💸 Retirar (Mín. 1000 Bs)</button>
       </div>
       <div id="walletDepositPane">
         <div class="list-card">
-          <strong>Datos para Recarga (Pago Móvil / Transferencia):</strong><br/>
-          C.I.: 18.861.481 • Teléfono: 0414-5834403 • Venezuela<br/>
-          <small style="color:var(--text-muted);">Sube tu captura: se leerá automáticamente y quedará validada en el buzón administrativo.</small>
+          <strong>Datos para Recarga:</strong> C.I.: 18.861.481 • Teléfono: 0414-5834403 • Venezuela<br/>
+          <small style="color:var(--text-muted);">Sube tu captura: el OCR detectará referencia y monto si aparecen en el comprobante y llenará los campos automáticamente.</small>
+        </div>
+        <div class="field-group">
+          <label>Captura / Comprobante de pago (OCR automático)</label>
+          <input type="file" id="depProofInput" class="input" accept="image/*" onchange="handleDepositProofOcr(event)" />
+          <div id="ocrStatusHint" style="font-size:0.74rem; color:#fde68a; margin-top:4px;"></div>
         </div>
         <div class="field-group">
           <label>Monto a recargar (Bs)</label>
-          <input type="number" id="depAmountInput" class="input" placeholder="Ej. 1000" min="1" />
-        </div>
-        <div class="field-group">
-          <label>Captura / Comprobante de pago (lectura automática OCR)</label>
-          <input type="file" id="depProofInput" class="input" accept="image/*" onchange="handleDepositProofOcr(event)" />
-          <div id="ocrStatusHint" style="font-size:0.72rem; color:#fde68a; margin-top:4px;"></div>
+          <input type="number" id="depAmountInput" class="input" placeholder="Ej. 1000" min="1" step="0.01" />
         </div>
         <div class="field-group">
           <label>Número de referencia</label>
-          <input type="text" id="depRefInput" class="input" placeholder="Referencia real del comprobante" />
+          <input type="text" id="depRefInput" class="input" placeholder="Referencia del comprobante" />
         </div>
         <button class="btn btn-green" style="width:100%;" onclick="submitDepositRequest()">Enviar Reporte de Recarga</button>
       </div>
       <div id="walletWithdrawPane" style="display:none;">
         <div class="list-card">
-          <strong>Política de Retiro / Reembolso:</strong> Mínimo <strong>1,000.00 Bs</strong> hacia tu Pago Móvil registrado.
+          <strong>Mínimo de retiro / reembolso:</strong> <strong>1,000.00 Bs</strong> hacia tu Pago Móvil registrado.
         </div>
         <div class="field-group">
-          <label>Monto a retirar / reembolsar (Mínimo 1000 Bs)</label>
+          <label>Monto a retirar (Mínimo 1000 Bs)</label>
           <input type="number" id="wdAmountInput" class="input" placeholder="Mínimo 1000" min="1000" />
         </div>
         <div class="field-group">
-          <label>Datos Pago Móvil / Reembolso (Banco, Cédula y Teléfono)</label>
+          <label>Datos Pago Móvil (Banco, Cédula y Teléfono)</label>
           <input type="text" id="wdDestInput" class="input" placeholder="Banco, Cédula y Teléfono Pago Móvil" />
         </div>
-        <button class="btn btn-gold" style="width:100%;" onclick="submitWithdrawRequest()">Solicitar Retiro / Reembolso</button>
+        <button class="btn btn-gold" style="width:100%;" onclick="submitWithdrawRequest()">Solicitar Retiro</button>
       </div>
     </div>
   </div>
@@ -1165,7 +1189,7 @@
       </div>
       <div id="adminDashboardBox" style="display:none;">
         <div class="tab-strip">
-          <button class="btn btn-green" onclick="renderAdminTab('deposits')">Recargas</button>
+          <button class="btn btn-green" onclick="renderAdminTab('deposits')">Recargas y Captures</button>
           <button class="btn btn-gold" onclick="renderAdminTab('withdrawals')">Retiros</button>
           <button class="btn btn-blue" onclick="renderAdminTab('users')">Usuarios</button>
           <button class="btn" onclick="renderAdminTab('security')">Clave Admin</button>
@@ -1188,21 +1212,25 @@
     };
 
     const STORAGE_KEYS = {
-      USER: "bw_current_user_v6",
-      USERS_DB: "bw_users_db_v6",
-      DEPOSITS: "bw_deposits_v6",
-      WITHDRAWALS: "bw_withdrawals_v6",
-      ACTIVE_COMM: "bw_active_comm_v6",
-      COMM_CHATS: "bw_comm_chats_v6",
-      ADMIN_PASS: "bw_admin_pass_v6",
-      CLIENT_ID: "bw_client_node_id_v6"
+      USER: "bw_current_user_v7",
+      USERS_DB: "bw_users_db_v7",
+      DEPOSITS: "bw_deposits_v7",
+      WITHDRAWALS: "bw_withdrawals_v7",
+      ACTIVE_COMM: "bw_active_comm_v7",
+      COMM_CHATS: "bw_comm_chats_v7",
+      ADMIN_PASS: "bw_admin_pass_v7",
+      CLIENT_ID: "bw_client_node_id_v7",
+      ROOM_COUNTS: "bw_room_counts_v7"
     };
 
     const ADMIN_EMAIL = "tpereznervis@gmail.com";
     const ADMIN_WHATSAPP_PHONE = "584145834403";
     const MIN_WITHDRAW_BS = 1000;
     const MIN_PAYOUT_BS = 1000;
+    const BONUS_106_120_BS = 0.5;
+    const CREATOR_DISCOUNT_RATE = 0.05;
     const REACTION_EMOJIS = ["👍", "🔥", "🎱", "😂", "❤️"];
+    const BOARD_LETTERS = ["B", "I", "N", "G", "O", "W", "E", "B"];
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%233b1710'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23f5b82e'/%3E%3Cpath d='M12 56c2-11 11-18 20-18s18 7 20 18' fill='%23f5b82e'/%3E%3C/svg%3E";
 
     let db = null;
@@ -1210,6 +1238,7 @@
     let adminAuthenticated = false;
     let activeAdminTab = "deposits";
     let roomListenerRef = null;
+    let roomPresenceRef = null;
     let commChatListenerRef = null;
     let autoDrawTimer = null;
     let voiceEnabled = true;
@@ -1219,6 +1248,7 @@
     let isRecordingVoice = false;
     let lastOcrExtractedText = "";
     let lastOcrDetectedRefs = [];
+    let lastOcrDetectedAmounts = [];
 
     function getClientId() {
       let cid = localStorage.getItem(STORAGE_KEYS.CLIENT_ID);
@@ -1232,8 +1262,8 @@
     const CLIENT_NODE_ID = getClientId();
 
     (function migrateLegacyStore() {
-      const legacyUserKeys = ["bw_current_user_v5", "bw_current_user_v4", "bw_current_user_v3", "bw_current_user_v2"];
-      const legacyUsersDbKeys = ["bw_users_db_v5", "bw_users_db_v4", "bw_users_db_v3", "bw_users_db_v2"];
+      const legacyUserKeys = ["bw_current_user_v6", "bw_current_user_v5", "bw_current_user_v4"];
+      const legacyUsersDbKeys = ["bw_users_db_v6", "bw_users_db_v5", "bw_users_db_v4"];
 
       if (!localStorage.getItem(STORAGE_KEYS.USERS_DB)) {
         for (const k of legacyUsersDbKeys) {
@@ -1255,62 +1285,95 @@
       }
     })();
 
-    const ROOMS = Array.from({ length: 100 }, (_, idx) => {
+const ROOMS = Array.from({ length: 100 }, (_, idx) => {
       const id = idx + 1;
       if (id === 1) {
-        return { id: 1, name: "Sala 1 • Gratis", tier: "free", basePrice: 0, basePrize: 0, accumulatedPot: 0 };
+        return {
+          id: 1,
+          name: "Sala 1 • Gratis",
+          tier: "free",
+          basePrice: 0,
+          basePrize: 0,
+          accumulatedPot: 0,
+          payoutRate: 0.90,
+          playersCount: 1
+        };
       }
       if (id <= 50) {
-        const basePrice = id * 50;
-        const basePrize = Math.max(MIN_PAYOUT_BS, basePrice * 12);
-        return { id, name: `Sala ${id} • Clásica`, tier: "standard", basePrice, basePrize, accumulatedPot: 0 };
+        const basePrice = id <= 15 ? 500 : (id <= 30 ? 1000 : 5000);
+        const payoutRate = id % 2 === 0 ? 0.90 : 0.45;
+        return {
+          id,
+          name: `Sala ${id} • Clásica`,
+          tier: "standard",
+          basePrice,
+          basePrize: Math.max(MIN_PAYOUT_BS, basePrice * 4),
+          accumulatedPot: 0,
+          payoutRate,
+          playersCount: (id % 5) + 1
+        };
       }
       if (id <= 80) {
-        const basePrice = id * 80;
-        const basePrize = Math.max(MIN_PAYOUT_BS, basePrice * 15);
-        return { id, name: `Sala ${id} • Alta`, tier: "high", basePrice, basePrize, accumulatedPot: 0 };
+        const basePrice = 10000 + (id - 51) * 500;
+        const payoutRate = id % 2 === 0 ? 0.90 : 0.45;
+        return {
+          id,
+          name: `Sala ${id} • Alta`,
+          tier: "high",
+          basePrice,
+          basePrize: Math.max(MIN_PAYOUT_BS, basePrice * 3),
+          accumulatedPot: 0,
+          payoutRate,
+          playersCount: (id % 4) + 1
+        };
       }
       const bitStep = id - 80;
-      const basePrice = 4000 + bitStep * 500;
-      const basePrize = Math.max(MIN_PAYOUT_BS, basePrice * 18);
-      return { id, name: `Sala ${id} • Zona Bit`, tier: "bit", basePrice, basePrize, accumulatedPot: 0 };
+      const basePrice = 30000 + (bitStep - 1) * 1000;
+      const payoutRate = id % 2 === 0 ? 0.90 : 0.45;
+      return {
+        id,
+        name: `Sala ${id} • Zona Bit`,
+        tier: "bit",
+        basePrice,
+        basePrize: Math.max(MIN_PAYOUT_BS, basePrice * 3),
+        accumulatedPot: 0,
+        payoutRate,
+        playersCount: (id % 3) + 1
+      };
     });
 
     let currentRoom = ROOMS[0];
-    let selectedCardMode = 50;
     let selectedCardQty = 0;
     let activeCards = [];
     let drawnBalls = [];
-    let sidePatternsWon = 0;
+    let bonusEarnedThisRound = 0;
+    let awardedBonusKeys = new Set();
     let gameEnded = false;
 
     let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER) || "null");
     let activeCommunity = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVE_COMM) || "null");
     let communityChatsMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMM_CHATS) || "{}");
+    let roomPlayersMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.ROOM_COUNTS) || "{}");
 
-    function getUnitCardPrice(mode = selectedCardMode, room = currentRoom) {
+    function isCommunityCreator() {
+      return !!(activeCommunity && activeCommunity.ownerId && activeCommunity.ownerId === CLIENT_NODE_ID);
+    }
+
+    function getUnitCardPrice(room = currentRoom) {
       if (room.id === 1 || room.basePrice === 0) return 0;
-      return mode === 100 ? Number((room.basePrice * 1.8).toFixed(2)) : room.basePrice;
+      const discountFactor = isCommunityCreator() ? (1 - CREATOR_DISCOUNT_RATE) : 1;
+      return Number((room.basePrice * discountFactor).toFixed(2));
     }
 
-    function getRoomBasePrize(mode = selectedCardMode, room = currentRoom) {
-      if (room.id === 1 || room.basePrize === 0) return 0;
-      const scaled = mode === 100 ? room.basePrize * 1.5 : room.basePrize;
-      return Math.max(MIN_PAYOUT_BS, Number(scaled.toFixed(2)));
-    }
-
-    function computePayoutBreakdown(grossPot, unitPrice) {
-      if (grossPot <= 0) {
-        return { playerShare: 0, bingoWebShare: 0, accumulatedShare: 0 };
+    function getRoomPlayersCount(roomId = currentRoom.id) {
+      const liveMap = roomPlayersMap[String(roomId)];
+      if (liveMap && typeof liveMap === "object") {
+        const now = Date.now();
+        const activeIds = Object.entries(liveMap).filter(([, ts]) => now - Number(ts || 0) < 90000);
+        return Math.max(1, activeIds.length);
       }
-      const bingoWebShare = Number((grossPot * 0.10).toFixed(2));
-      if (Number(unitPrice) === 50) {
-        const playerShare = Number((grossPot * 0.45).toFixed(2));
-        const accumulatedShare = Number((grossPot - bingoWebShare - playerShare).toFixed(2));
-        return { playerShare, bingoWebShare, accumulatedShare };
-      }
-      const playerShare = Number((grossPot * 0.90).toFixed(2));
-      return { playerShare, bingoWebShare, accumulatedShare: 0 };
+      const roomObj = ROOMS.find(r => r.id === Number(roomId));
+      return roomObj ? Number(roomObj.playersCount || 1) : 1;
     }
 
     function showToast(msg) {
@@ -1318,11 +1381,13 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.display = "none"; }, 3400);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 3600);
     }
 
-function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openRulesModal() { openModal("rulesModal"); }
 
     function goBackAction() {
       const openBackdrop = document.querySelector(".modal-backdrop.open");
@@ -1364,22 +1429,41 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
       } catch (_) {}
     }
 
+    /* Rangos oficiales Bingo Web 1..120 por columna (0..7) */
+    function getColumnRange(colIdx) {
+      const start = colIdx * 15 + 1;
+      const end = (colIdx + 1) * 15;
+      return [start, end];
+    }
+
     function getBallLetter(num) {
       if (num <= 15) return "B";
       if (num <= 30) return "I";
       if (num <= 45) return "N";
       if (num <= 60) return "G";
-      return "O";
+      if (num <= 75) return "O";
+      if (num <= 90) return "W";
+      if (num <= 105) return "E";
+      return "BW";
     }
 
     function getActiveChannelKey() {
       const commPart = activeCommunity && activeCommunity.id ? activeCommunity.id : "public";
-      return `${commPart}__room_${currentRoom.id}__m${selectedCardMode}`;
+      return `${commPart}__room_${currentRoom.id}`;
+    }
+
+    function updateLocalPresence(roomId) {
+      const key = String(roomId);
+      roomPlayersMap[key] = roomPlayersMap[key] || {};
+      roomPlayersMap[key][CLIENT_NODE_ID] = Date.now();
+      localStorage.setItem(STORAGE_KEYS.ROOM_COUNTS, JSON.stringify(roomPlayersMap));
     }
 
     function initRealtimeCloud() {
       const dot = document.getElementById("cloudDot");
       const statusText = document.getElementById("cloudStatusText");
+      updateLocalPresence(currentRoom.id);
+
       try {
         if (!window.firebase || !FIREBASE_CONFIG.databaseURL) {
           statusText.textContent = "Modo local";
@@ -1397,7 +1481,17 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
           statusText.textContent = connected ? "Nube En Vivo (Multi-Nodo)" : "Reconectando nube...";
         });
 
-        subscribeToActiveChannel();
+        db.ref("bingo_web/presence").on("value", (snap) => {
+          const val = snap.val() || {};
+          roomPlayersMap = val;
+          localStorage.setItem(STORAGE_KEYS.ROOM_COUNTS, JSON.stringify(val));
+          refreshHeaderAndBalances();
+          if (document.getElementById("roomsModal").classList.contains("open")) {
+            renderRoomsList("all");
+          }
+        });
+
+subscribeToActiveChannel();
         attachActiveCommunityChatListener();
         attachAdminInboxListeners();
       } catch (err) {
@@ -1408,7 +1502,14 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
     }
 
     function subscribeToActiveChannel() {
+      updateLocalPresence(currentRoom.id);
       if (!db) return;
+
+      if (roomPresenceRef) roomPresenceRef.off();
+      roomPresenceRef = db.ref(`bingo_web/presence/${currentRoom.id}/${CLIENT_NODE_ID}`);
+      roomPresenceRef.set(Date.now());
+      roomPresenceRef.onDisconnect().remove();
+
       if (roomListenerRef) roomListenerRef.off();
       const channelKey = getActiveChannelKey();
       roomListenerRef = db.ref(`bingo_web/channels/${channelKey}`);
@@ -1421,11 +1522,13 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
           const newLast = drawnBalls[drawnBalls.length - 1];
           if (newLast && newLast !== prevLast) {
             speakText(`${getBallLetter(newLast)} ${newLast}`);
+            evaluateBonus106To120ForDrawnBalls();
           }
         } else if (data.resetStamp) {
           drawnBalls = [];
+          bonusEarnedThisRound = 0;
+          awardedBonusKeys.clear();
         }
-        if (typeof data.sidePatternsWon === "number") sidePatternsWon = data.sidePatternsWon;
         if (typeof data.accumulatedPot === "number") currentRoom.accumulatedPot = data.accumulatedPot;
         gameEnded = !!data.gameEnded;
         renderTombolaUI();
@@ -1439,10 +1542,8 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
       const channelKey = getActiveChannelKey();
       db.ref(`bingo_web/channels/${channelKey}`).update({
         drawnBalls,
-        sidePatternsWon,
         accumulatedPot: currentRoom.accumulatedPot || 0,
         gameEnded,
-        mode: selectedCardMode,
         updatedBy: CLIENT_NODE_ID,
         updatedAt: Date.now(),
         ...extra
@@ -1543,7 +1644,7 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
       });
     }
 
-    function updateAdminNotificationBadge() {
+function updateAdminNotificationBadge() {
       const deps = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPOSITS) || "[]");
       const wds = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
       const pendingCount =
@@ -1599,35 +1700,34 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
     function refreshHeaderAndBalances() {
       applyRoomVisualTheme();
       const bal = getUserBalance().toFixed(2);
-      const unitPrice = getUnitCardPrice(selectedCardMode, currentRoom);
-      const prizeBase = getRoomBasePrize(selectedCardMode, currentRoom);
-      const accum = Number(currentRoom.accumulatedPot || 0);
-      const priceLabel = unitPrice === 0 ? "Gratis (0 Bs)" : `${unitPrice} Bs/cartón`;
+      const unitPrice = getUnitCardPrice(currentRoom);
+      const playersInRoom = getRoomPlayersCount(currentRoom.id);
+      const creatorDisc = isCommunityCreator() && unitPrice > 0 ? " • 5% Dcto. Creador" : "";
+      const priceLabel = unitPrice === 0 ? "Gratis (0 Bs)" : `${unitPrice} Bs/cartón${creatorDisc}`;
 
       document.getElementById("roomHeaderLabel").textContent = `${currentRoom.name} • ${priceLabel}`;
       document.getElementById("userBalanceVal").textContent = `${bal} Bs`;
       document.getElementById("playerBalanceInline").textContent = `${bal} Bs`;
       document.getElementById("playerNameLabel").textContent = currentUser ? currentUser.name : "Invitado";
       document.getElementById("playerAvatarImg").src = (currentUser && currentUser.avatarDataUrl) ? currentUser.avatarDataUrl : DEFAULT_AVATAR;
+      document.getElementById("roomPlayersCountVal").textContent = String(playersInRoom);
+      document.getElementById("bonusEarnedVal").textContent = `${bonusEarnedThisRound.toFixed(2)} Bs`;
+      document.getElementById("openCardsCount").textContent = String(activeCards.length);
 
-      const pot = (activeCards.length * unitPrice) + prizeBase + accum;
-      document.getElementById("roomPotVal").textContent = `${pot.toFixed(2)} Bs`;
-      document.getElementById("basePrizeVal").textContent = `${prizeBase.toFixed(2)} Bs`;
-      document.getElementById("sidePatternCount").textContent = String(sidePatternsWon);
+      const grossPool = (activeCards.length * unitPrice) + Number(currentRoom.basePrize || 0) + Number(currentRoom.accumulatedPot || 0);
+      const playerPct = currentRoom.id === 1 ? 0 : currentRoom.payoutRate;
+      const estimatedPlayerGain = Number((grossPool * playerPct).toFixed(2));
+      document.getElementById("roomPotVal").textContent = `${estimatedPlayerGain.toFixed(2)} Bs`;
 
-      const p50 = getUnitCardPrice(50, currentRoom);
-      const p100 = getUnitCardPrice(100, currentRoom);
-      document.getElementById("mode50PriceTag").textContent = p50 === 0 ? "(Gratis)" : `(${p50} Bs)`;
-      document.getElementById("mode100PriceTag").textContent = p100 === 0 ? "(Gratis)" : `(${p100} Bs)`;
       document.getElementById("selectorPromptText").textContent =
-        `Toca 1, 2, 3 o 4 para abrir tus cartones de Bingo Web ${selectedCardMode} de inmediato:`;
+        `Toca 1, 2, 3 o 4 para abrir tus cartones Bingo Web (8×5 • 1–120)${creatorDisc}:`;
 
       if (currentRoom.id === 1) {
         document.getElementById("roomRuleBanner").textContent =
-          "Sala 1 Gratis • Mín. retiro/pago: 1000 Bs • Jugadores: 90% (45% si tarjeta es de 50 Bs, resto acumula) • Bingo Web: 10%.";
+          `Sala 1 Gratis • Jugadores: ${playersInRoom} • Bono 106–120: +0.50 Bs al salir si los tienes • Mín. retiro/pago: 1000 Bs • Si juegas solo, usa la sala gratuita o invita conocidos.`;
       } else {
         document.getElementById("roomRuleBanner").textContent =
-          `${currentRoom.name} • Mín. pago: ${MIN_PAYOUT_BS} Bs • Mín. retiro: ${MIN_WITHDRAW_BS} Bs • Jugadores: ${unitPrice === 50 ? "45% + acumula" : "90%"} • Bingo Web: 10% • Acumulado: ${accum.toFixed(2)} Bs.`;
+          `${currentRoom.name} • Jugadores en sala: ${playersInRoom} • Ganancia jugador: ${Math.round(currentRoom.payoutRate * 100)}% (según cartón y participación) • Bono 106–120: +0.50 Bs • Mín. retiro: 1000 Bs${creatorDisc}.`;
       }
 
       const controlsEl = document.getElementById("tombolaControls");
@@ -1641,24 +1741,9 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
       }
     }
 
-    function selectCardMode(mode) {
-      selectedCardMode = mode === 100 ? 100 : 50;
-      document.getElementById("modeBtn50").classList.toggle("active", selectedCardMode === 50);
-      document.getElementById("modeBtn100").classList.toggle("active", selectedCardMode === 100);
-      selectedCardQty = 0;
-      activeCards = [];
-      drawnBalls = [];
-      document.querySelectorAll(".qty-btn").forEach(b => b.classList.remove("active"));
-      refreshHeaderAndBalances();
-      renderTombolaUI();
-      renderCardsArena();
-      subscribeToActiveChannel();
-      attachActiveCommunityChatListener();
-    }
-
     function enterRoom(roomId) {
       const target = ROOMS.find(r => r.id === Number(roomId)) || ROOMS[0];
-      const requiredBalance = getUnitCardPrice(selectedCardMode, target);
+      const requiredBalance = getUnitCardPrice(target);
 
       if (target.id > 1 && requiredBalance > 0) {
         if (!currentUser) {
@@ -1673,13 +1758,15 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
         }
       }
 
-      stopAutoDraw();
+stopAutoDraw();
       currentRoom = target;
       selectedCardQty = 0;
       activeCards = [];
       drawnBalls = [];
-      sidePatternsWon = 0;
+      bonusEarnedThisRound = 0;
+      awardedBonusKeys.clear();
       gameEnded = false;
+      updateLocalPresence(currentRoom.id);
 
       document.querySelectorAll(".qty-btn").forEach(b => b.classList.remove("active"));
       refreshHeaderAndBalances();
@@ -1690,12 +1777,10 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
       closeModal("roomsModal");
     }
 
-    function generateBingoCard(index, mode = selectedCardMode) {
-      const maxNum = mode === 100 ? 100 : 50;
-      const span = maxNum / 5;
-      const ranges = Array.from({ length: 5 }, (_, c) => [c * span + 1, (c + 1) * span]);
-
-      const cols = ranges.map(([min, max]) => {
+    /* Cartón 8 columnas (0..7) x 5 filas (0..4) con 2 libres al centro: (2,3) y (2,4) */
+    function generateBingoCard8x5(index) {
+      const cols = Array.from({ length: 8 }, (_, c) => {
+        const [min, max] = getColumnRange(c);
         const pool = [];
         for (let n = min; n <= max; n++) pool.push(n);
         for (let i = pool.length - 1; i > 0; i--) {
@@ -1708,8 +1793,9 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
       const grid = [];
       for (let r = 0; r < 5; r++) {
         const row = [];
-        for (let c = 0; c < 5; c++) {
-          if (r === 2 && c === 2) {
+        for (let c = 0; c < 8; c++) {
+          const isCenterFree = (r === 2 && (c === 3 || c === 4));
+          if (isCenterFree) {
             row.push({ num: 0, free: true, marked: true });
           } else {
             row.push({ num: cols[c][r], free: false, marked: false });
@@ -1719,26 +1805,24 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
       }
 
       return {
-        id: `BW${mode}-${index + 1}-${Math.floor(100 + Math.random() * 900)}`,
-        mode,
-        grid,
-        sideClaimed: false
+        id: `BW85-${index + 1}-${Math.floor(100 + Math.random() * 900)}`,
+        grid
       };
     }
 
     function selectCardQuantity(qty) {
       const count = Math.min(4, Math.max(1, Number(qty)));
-      const unitPrice = getUnitCardPrice(selectedCardMode, currentRoom);
+      const unitPrice = getUnitCardPrice(currentRoom);
       const totalCost = Number((count * unitPrice).toFixed(2));
 
       if (totalCost > 0) {
         if (!currentUser) {
-          showToast("Registra tu nombre o seudónimo en Cuenta para jugar cartones de pago.");
+          showToast("Registra tu nombre o seudónimo en Cuenta para abrir cartones de pago.");
           openAccountModal();
           return;
         }
         if (getUserBalance() < totalCost) {
-          showToast(`Necesitas ${totalCost.toFixed(2)} Bs para ${count} cartón(es) Bingo Web ${selectedCardMode}.`);
+          showToast(`Necesitas ${totalCost.toFixed(2)} Bs para ${count} cartón(es).`);
           openWalletModal();
           return;
         }
@@ -1746,15 +1830,41 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
       }
 
       selectedCardQty = count;
-      activeCards = Array.from({ length: count }, (_, i) => generateBingoCard(i, selectedCardMode));
+      activeCards = Array.from({ length: count }, (_, i) => generateBingoCard8x5(i));
 
       document.querySelectorAll(".qty-btn").forEach((btn, idx) => {
         btn.classList.toggle("active", idx + 1 === count);
       });
 
+      evaluateBonus106To120ForDrawnBalls();
       refreshHeaderAndBalances();
       renderCardsArena();
-      showToast(`${count} cartón(es) Bingo Web ${selectedCardMode} abierto(s).`);
+      showToast(`${count} cartón(es) Bingo Web (8×5 • 1–120) abierto(s).`);
+    }
+
+    /* Bono 0,5 Bs para números del 106 al 120 al salir si el usuario lo tiene en su cartón */
+    function evaluateBonus106To120ForDrawnBalls() {
+      if (!activeCards.length || !drawnBalls.length) return;
+      let addedNow = 0;
+      activeCards.forEach((card, cIdx) => {
+        card.grid.forEach((row, rIdx) => {
+          row.forEach((cell, colIdx) => {
+            if (!cell.free && cell.num >= 106 && cell.num <= 120 && drawnBalls.includes(cell.num)) {
+              const key = `${card.id}_${rIdx}_${colIdx}_${cell.num}`;
+              if (!awardedBonusKeys.has(key)) {
+                awardedBonusKeys.add(key);
+                addedNow += BONUS_106_120_BS;
+              }
+            }
+          });
+        });
+      });
+
+      if (addedNow > 0) {
+        bonusEarnedThisRound = Number((bonusEarnedThisRound + addedNow).toFixed(2));
+        if (currentUser) updateUserBalance(addedNow);
+        showToast(`🌟 ¡Bono 106–120! +${addedNow.toFixed(2)} Bs por tener número(s) sorteado(s) del 106 al 120.`);
+      }
     }
 
     function toggleCellMark(cardIdx, r, c) {
@@ -1770,11 +1880,11 @@ function openModal(id) { document.getElementById(id).classList.add("open"); }
       renderCardsArena();
     }
 
-function autoMarkCard(cardIdx) {
+    function autoMarkCard(cardIdx) {
       const card = activeCards[cardIdx];
       if (!card) return;
       for (let r = 0; r < 5; r++) {
-        for (let c = 0; c < 5; c++) {
+        for (let c = 0; c < 8; c++) {
           const cell = card.grid[r][c];
           if (!cell.free && drawnBalls.includes(cell.num)) cell.marked = true;
         }
@@ -1782,36 +1892,86 @@ function autoMarkCard(cardIdx) {
       renderCardsArena();
     }
 
-    function claimSidePattern(cardIdx) {
-      const card = activeCards[cardIdx];
-      if (!card || card.sideClaimed) {
-        showToast("Este cartón ya cobró figura secundaria.");
-        return;
-      }
-      if (sidePatternsWon >= 2) {
-        showToast("Ya se alcanzó el máximo de 2 figuras Cuadro/Cruz en este juego.");
-        return;
-      }
-
+    /* Validación de figuras de victoria en 8x5:
+       1) Línea horizontal faltando una (7 de 8 marcadas/libres, al menos 6 bolas sorteadas en la fila)
+       2) Línea vertical llena (5 de 5 marcadas/libres y sorteadas)
+       3) Cruz de 5 espacios
+       4) Cuadrado o rectángulo (abierto o cerrado) mínimo de 3x3 */
+    function checkCardWinPattern(card) {
       const g = card.grid;
-      const isMarked = (r, c) => g[r][c].free || (g[r][c].marked && drawnBalls.includes(g[r][c].num));
-      const cuatroEsquinas = isMarked(0, 0) && isMarked(0, 4) && isMarked(4, 0) && isMarked(4, 4);
-      const cruzCentral = isMarked(1, 2) && isMarked(3, 2) && isMarked(2, 1) && isMarked(2, 3) && isMarked(2, 2);
+      const isValidMarked = (r, c) => g[r][c].free || (g[r][c].marked && drawnBalls.includes(g[r][c].num));
+      const isCalledOrFree = (r, c) => g[r][c].free || drawnBalls.includes(g[r][c].num);
 
-      if (!cuatroEsquinas && !cruzCentral) {
-        showToast("Aún no completas Cuadro (4 esquinas) ni Cruz central con bolas salidas.");
-        return;
+      // 1. Línea horizontal faltando una (7/8 marcadas y al menos 6 sorteadas en la fila)
+      for (let r = 0; r < 5; r++) {
+        let markedCount = 0;
+        let calledCount = 0;
+        for (let c = 0; c < 8; c++) {
+          if (isValidMarked(r, c)) markedCount++;
+          if (isCalledOrFree(r, c)) calledCount++;
+        }
+        if (markedCount >= 7 && calledCount >= 6) {
+          return `Línea horizontal (fila ${r + 1}) faltando 1`;
+        }
       }
 
-      card.sideClaimed = true;
-      sidePatternsWon += 1;
-      const unitPrice = getUnitCardPrice(card.mode, currentRoom);
-      const bonus = unitPrice > 0 ? Number((unitPrice * 0.01 * activeCards.length).toFixed(2)) : 0;
-      if (bonus > 0 && currentUser) updateUserBalance(bonus);
+      // 2. Línea vertical llena (5/5 marcadas)
+      for (let c = 0; c < 8; c++) {
+        let fullCol = true;
+        for (let r = 0; r < 5; r++) {
+          if (!isValidMarked(r, c)) {
+            fullCol = false;
+            break;
+          }
+        }
+        if (fullCol) {
+          return `Línea vertical llena (${BOARD_LETTERS[c]})`;
+        }
+      }
 
-      pushChannelStateToCloud();
-      refreshHeaderAndBalances();
-      showToast(`¡${cuatroEsquinas ? "Cuadro (4)" : "Cruz (5)"} validado!${bonus > 0 ? ` +${bonus.toFixed(2)} Bs` : ""}`);
+      // 3. Cruz de 5 espacios: (r, c) + arriba (r-1,c) + abajo (r+1,c) + izq (r,c-1) + der (r,c+1)
+      for (let r = 1; r <= 3; r++) {
+        for (let c = 1; c <= 6; c++) {
+          if (
+            isValidMarked(r, c) &&
+            isValidMarked(r - 1, c) &&
+            isValidMarked(r + 1, c) &&
+            isValidMarked(r, c - 1) &&
+            isValidMarked(r, c + 1)
+          ) {
+            return "Cruz de 5 espacios";
+          }
+        }
+      }
+
+      // 4. Cuadrado o rectángulo (abierto o cerrado) mínimo de 3x3 (h >= 3, w >= 3)
+      for (let r0 = 0; r0 < 5; r0++) {
+        for (let c0 = 0; c0 < 8; c0++) {
+          for (let r1 = r0 + 2; r1 < 5; r1++) {
+            for (let c1 = c0 + 2; c1 < 8; c1++) {
+              const borderCoords = [];
+              for (let c = c0; c <= c1; c++) {
+                borderCoords.push([r0, c], [r1, c]);
+              }
+              for (let r = r0 + 1; r < r1; r++) {
+                borderCoords.push([r, c0], [r, c1]);
+              }
+              const markedBorderCount = borderCoords.filter(([rr, cc]) => isValidMarked(rr, cc)).length;
+              const totalBorder = borderCoords.length;
+
+              // Cerrado: todo el perímetro marcado; Abierto: al menos un lado abierto (>= 75% del perímetro marcado)
+              if (markedBorderCount === totalBorder) {
+                return `Cuadrado/Rectángulo cerrado (${r1 - r0 + 1}×${c1 - c0 + 1})`;
+              }
+              if (markedBorderCount >= Math.ceil(totalBorder * 0.75)) {
+                return `Cuadrado/Rectángulo abierto (${r1 - r0 + 1}×${c1 - c0 + 1})`;
+              }
+            }
+          }
+        }
+      }
+
+      return null;
     }
 
     function claimBingo() {
@@ -1820,56 +1980,57 @@ function autoMarkCard(cardIdx) {
         return;
       }
 
-      let winnerCard = null;
+      let winnerInfo = null;
       for (const card of activeCards) {
-        const full = card.grid.every(row =>
-          row.every(cell => cell.free || (cell.marked && drawnBalls.includes(cell.num)))
-        );
-        if (full) {
-          winnerCard = card;
+        const pattern = checkCardWinPattern(card);
+        if (pattern) {
+          winnerInfo = { card, pattern };
           break;
         }
       }
 
-      if (!winnerCard) {
-        showToast("Aún falta marcar números sorteados para completar cartón lleno.");
+      if (!winnerInfo) {
+        showToast("Aún no completas una figura válida (línea horizontal faltando 1, vertical llena, cruz de 5 o cuadro/rectángulo ≥ 3×3).");
         return;
       }
 
-      const unitPrice = getUnitCardPrice(selectedCardMode, currentRoom);
-      const prizeBase = getRoomBasePrize(selectedCardMode, currentRoom);
-      const accum = Number(currentRoom.accumulatedPot || 0);
-      const grossPot = (activeCards.length * unitPrice) + prizeBase + accum;
+const unitPrice = getUnitCardPrice(currentRoom);
+      const playersInRoom = getRoomPlayersCount(currentRoom.id);
+      const grossPool = (activeCards.length * unitPrice * Math.max(1, playersInRoom)) + Number(currentRoom.basePrize || 0) + Number(currentRoom.accumulatedPot || 0);
 
-      let payoutMsg = "";
-      if (grossPot > 0 && currentRoom.id > 1) {
-        const split = computePayoutBreakdown(grossPot, unitPrice);
-        currentRoom.accumulatedPot = split.accumulatedShare;
-        if (currentUser && split.playerShare > 0) updateUserBalance(split.playerShare);
-        payoutMsg = ` • Jugador: ${split.playerShare.toFixed(2)} Bs | Bingo Web (10%): ${split.bingoWebShare.toFixed(2)} Bs${split.accumulatedShare > 0 ? ` | Acumulado: ${split.accumulatedShare.toFixed(2)} Bs` : ""}`;
+      let prizeMsg = "";
+      if (grossPool > 0 && currentRoom.id > 1) {
+        const playerGain = Number((grossPool * currentRoom.payoutRate).toFixed(2));
+        const bingoWebFee = Number((grossPool * 0.10).toFixed(2));
+        currentRoom.accumulatedPot = Math.max(0, Number((grossPool - playerGain - bingoWebFee).toFixed(2)));
+        if (currentUser && playerGain > 0) updateUserBalance(playerGain);
+        prizeMsg = ` • Ganancia (${Math.round(currentRoom.payoutRate * 100)}%): +${playerGain.toFixed(2)} Bs`;
       }
 
       gameEnded = true;
       stopAutoDraw();
       pushChannelStateToCloud();
       refreshHeaderAndBalances();
-      speakText("¡Bingo Web! Cartón ganador verificado.");
-      showToast(`🏆 ¡BINGO WEB (${winnerCard.id})!${payoutMsg}`);
+      speakText(`¡Bingo Web! Victoria por ${winnerInfo.pattern}.`);
+      showToast(`🏆 ¡BINGO WEB (${winnerInfo.pattern})!${prizeMsg}`);
     }
 
     function renderCardsArena() {
       const arena = document.getElementById("cardsArena");
-      arena.className = `cards-arena grid-${Math.max(1, activeCards.length)}`;
-
       if (!activeCards.length) {
         arena.innerHTML = "";
         return;
       }
 
       arena.innerHTML = activeCards.map((card, idx) => {
+        const lettersHtml = BOARD_LETTERS.map((lbl, cIdx) => {
+          const [minN, maxN] = getColumnRange(cIdx);
+          return `<div title="${minN}-${maxN}">${lbl}</div>`;
+        }).join("");
+
         const cellsHtml = card.grid.map((row, r) =>
           row.map((cell, c) => {
-            if (cell.free) return `<div class="cell free">LIBRE</div>`;
+            if (cell.free) return `<div class="cell free">LIBRE<br/>BW</div>`;
             const isCalled = drawnBalls.includes(cell.num);
             const cls = [
               "cell",
@@ -1883,16 +2044,14 @@ function autoMarkCard(cardIdx) {
         return `
           <article class="bingo-card">
             <div class="card-top">
-              <span>BW-${card.mode} #${idx + 1}</span>
+              <span>Cartón #${idx + 1} (8×5 • 1–120)</span>
               <span>${card.id}</span>
             </div>
-            <div class="bingo-letters">
-              <div>B</div><div>I</div><div>N</div><div>G</div><div>O</div>
-            </div>
-            <div class="bingo-grid">${cellsHtml}</div>
+            <div class="bingo-letters-8">${lettersHtml}</div>
+            <div class="bingo-grid-8x5">${cellsHtml}</div>
             <div class="card-footer-actions">
-              <button class="mini-chip-btn" onclick="autoMarkCard(${idx})">✓ Marcar</button>
-              <button class="mini-chip-btn" onclick="claimSidePattern(${idx})">Cuadro/Cruz</button>
+              <button class="mini-chip-btn" onclick="autoMarkCard(${idx})">✓ Marcar salidos</button>
+              <span style="color:#5c2d0c; font-weight:700;">106–120 = +0.50 Bs</span>
             </div>
           </article>
         `;
@@ -1904,22 +2063,23 @@ function autoMarkCard(cardIdx) {
         showToast("Solo el creador de la comunidad puede lanzar bolas en esta sala.");
         return;
       }
-      const maxBall = selectedCardMode === 100 ? 100 : 50;
-      if (drawnBalls.length >= maxBall) {
+      if (drawnBalls.length >= 120) {
         stopAutoDraw();
-        showToast(`Ya salieron todas las ${maxBall} bolas de Bingo Web ${selectedCardMode}.`);
+        showToast("Ya salieron las 120 bolas del sorteo.");
         return;
       }
 
       let next;
       do {
-        next = Math.floor(Math.random() * maxBall) + 1;
+        next = Math.floor(Math.random() * 120) + 1;
       } while (drawnBalls.includes(next));
 
       drawnBalls.push(next);
       speakText(`${getBallLetter(next)} ${next}`);
+      evaluateBonus106To120ForDrawnBalls();
       renderTombolaUI();
       renderCardsArena();
+      refreshHeaderAndBalances();
       pushChannelStateToCloud();
     }
 
@@ -1943,10 +2103,10 @@ function autoMarkCard(cardIdx) {
     function resetCurrentGame(broadcast = false) {
       stopAutoDraw();
       drawnBalls = [];
-      sidePatternsWon = 0;
+      bonusEarnedThisRound = 0;
+      awardedBonusKeys.clear();
       gameEnded = false;
       activeCards.forEach(card => {
-        card.sideClaimed = false;
         card.grid.forEach(row => row.forEach(cell => { cell.marked = !!cell.free; }));
       });
       renderTombolaUI();
@@ -1959,8 +2119,7 @@ function autoMarkCard(cardIdx) {
     }
 
     function renderTombolaUI() {
-      const maxBall = selectedCardMode === 100 ? 100 : 50;
-      document.getElementById("drawnCount").textContent = `${drawnBalls.length}/${maxBall}`;
+      document.getElementById("drawnCount").textContent = `${drawnBalls.length}/120`;
       const last = drawnBalls[drawnBalls.length - 1];
       document.getElementById("currentBallLetter").textContent = last ? getBallLetter(last) : "BOLA";
       document.getElementById("currentBallNum").textContent = last ? String(last) : "--";
@@ -1976,11 +2135,12 @@ function autoMarkCard(cardIdx) {
         strip.innerHTML = recent.map(n => `<span class="hist-ball">${getBallLetter(n)}-${n}</span>`).join("");
 
         if (tubeCol) {
-          const tubeSlice = drawnBalls.slice(-16);
+          const tubeSlice = drawnBalls.slice(-18);
           tubeCol.innerHTML = tubeSlice.map((n, i) => {
             const isLatest = i === tubeSlice.length - 1;
+            const isBonus = n >= 106 && n <= 120;
             return `
-              <div class="tube-ball-item ${isLatest ? "latest" : ""}">
+              <div class="tube-ball-item ${isBonus ? "bonus-ball" : ""} ${isLatest ? "latest" : ""}">
                 <small>${getBallLetter(n)}</small>
                 <span>${n}</span>
               </div>
@@ -1994,7 +2154,7 @@ function autoMarkCard(cardIdx) {
     function getShareInviteUrl() {
       const base = window.location.origin + window.location.pathname;
       const commId = activeCommunity ? activeCommunity.id : "general";
-      return `${base}?comm=${encodeURIComponent(commId)}&room=${currentRoom.id}&mode=${selectedCardMode}`;
+      return `${base}?comm=${encodeURIComponent(commId)}&room=${currentRoom.id}`;
     }
 
     function createNewCommunity() {
@@ -2013,9 +2173,10 @@ function autoMarkCard(cardIdx) {
 
       nameInput.value = "";
       updateCommunityUI();
+      refreshHeaderAndBalances();
       subscribeToActiveChannel();
       attachActiveCommunityChatListener();
-      showToast(`Comunidad "${name}" creada. Comparte el enlace con tus conocidos.`);
+      showToast(`Comunidad "${name}" creada. ¡Tienes 5% de descuento en tus cartones!`);
     }
 
     function joinCommunityByCode(directId = null, directRoomId = null) {
@@ -2039,7 +2200,7 @@ function autoMarkCard(cardIdx) {
         updateCommunityUI();
       };
 
-      if (db) {
+if (db) {
         db.ref(`bingo_web/communities/${code}`).once("value").then((snap) => {
           const val = snap.val();
           if (val) {
@@ -2059,29 +2220,30 @@ function autoMarkCard(cardIdx) {
       activeCommunity = null;
       localStorage.removeItem(STORAGE_KEYS.ACTIVE_COMM);
       updateCommunityUI();
+      refreshHeaderAndBalances();
       subscribeToActiveChannel();
       attachActiveCommunityChatListener();
-      refreshHeaderAndBalances();
       showToast("Saliste de la comunidad privada.");
     }
 
-function updateCommunityUI() {
+    function updateCommunityUI() {
       const summary = document.getElementById("communitySummaryText");
       const box = document.getElementById("activeCommunityBox");
       if (activeCommunity) {
-        summary.innerHTML = `👥 Comunidad: <strong>${activeCommunity.name}</strong> (${activeCommunity.id})`;
+        const discText = isCommunityCreator() ? " • 5% Dcto. Creador activo" : "";
+        summary.innerHTML = `👥 Comunidad: <strong>${activeCommunity.name}</strong>${discText}`;
         box.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div>
               <strong>${activeCommunity.name}</strong> • Código: <code>${activeCommunity.id}</code><br/>
-              <small style="color:var(--text-muted);">Director de tómbola: ${activeCommunity.ownerName}</small>
+              <small style="color:var(--text-muted);">Director: ${activeCommunity.ownerName}${isCommunityCreator() ? " (5% dcto. cartón)" : ""}</small>
             </div>
             <button class="btn btn-red" onclick="leaveCommunity()">Salir</button>
           </div>
         `;
       } else {
-        summary.innerHTML = `👥 Conocidos: <strong>1</strong> • Crea tu comunidad e invita por WhatsApp o correo`;
-        box.innerHTML = `No estás en una comunidad privada aún. Crea una abajo o pega un código de invitación.`;
+        summary.innerHTML = `👥 Conocidos: <strong>1</strong> • Crea comunidad (5% dcto. cartón) e invita por WhatsApp o correo`;
+        box.innerHTML = `No estás en una comunidad privada aún. Crea una para obtener <strong>5% de descuento</strong> en tus cartones y dirigir tu sala.`;
       }
       renderCommunityChat();
     }
@@ -2099,7 +2261,7 @@ function updateCommunityUI() {
       const dataUrl = await readImageAsCompactDataUrl(file, 560, 0.65);
       if (dataUrl) {
         sendChatPayload({ type: "image", imageDataUrl: dataUrl });
-        showToast("Imagen enviada al chat de comunidad.");
+        showToast("Imagen enviada al chat.");
       }
       ev.target.value = "";
     }
@@ -2126,7 +2288,7 @@ function updateCommunityUI() {
             const reader = new FileReader();
             reader.onloadend = () => {
               sendChatPayload({ type: "audio", audioDataUrl: reader.result });
-              showToast("Nota de voz enviada al chat.");
+              showToast("Nota de voz enviada.");
             };
             reader.readAsDataURL(blob);
           };
@@ -2190,7 +2352,7 @@ function updateCommunityUI() {
     function shareCommunityWhatsApp() {
       const url = getShareInviteUrl();
       const label = activeCommunity ? activeCommunity.name : currentRoom.name;
-      const text = `🎱 ¡Únete a mi sala de BINGO WEB (${label} • Cartón ${selectedCardMode}) en vivo! Entra aquí: ${url}`;
+      const text = `🎱 ¡Únete a jugar BINGO WEB (${label} • 8×5) en vivo! Entra aquí: ${url}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     }
 
@@ -2227,16 +2389,16 @@ function updateCommunityUI() {
       const container = document.getElementById("roomsListContainer");
       const list = ROOMS.filter(r => filter === "all" || r.tier === filter);
       container.innerHTML = list.map(r => {
-        const price50 = getUnitCardPrice(50, r);
-        const price100 = getUnitCardPrice(100, r);
-        const prize = getRoomBasePrize(selectedCardMode, r);
+        const price = getUnitCardPrice(r);
+        const players = getRoomPlayersCount(r.id);
+        const pctLabel = r.id === 1 ? "Gratis" : `${Math.round(r.payoutRate * 100)}% jugador`;
         return `
           <div class="room-item tier-${r.tier} ${r.id === currentRoom.id ? "active-room" : ""}"
                onclick="enterRoom(${r.id})">
             <div style="font-weight:800; color:#ffd966; font-size:0.82rem;">${r.name}</div>
-            <div style="font-size:0.72rem; color:#f3e5d0;">
-              50: ${price50 === 0 ? "Gratis" : price50 + " Bs"} • 100: ${price100 === 0 ? "Gratis" : price100 + " Bs"}<br/>
-              Premio base: ${prize} Bs
+            <div style="font-size:0.71rem; color:#f3e5d0;">
+              Cartón: <strong>${price === 0 ? "Gratis" : price + " Bs"}</strong> • ${pctLabel}<br/>
+              👥 Jugadores en sala: <strong>${players}</strong>
             </div>
           </div>
         `;
@@ -2251,13 +2413,13 @@ function updateCommunityUI() {
     function openAccountModal() {
       const box = document.getElementById("accountStatusBox");
       if (currentUser) {
-        box.innerHTML = `Perfil activo: <strong>${escapeHtml(currentUser.name)}</strong> • Saldo conservado: <strong>${getUserBalance().toFixed(2)} Bs</strong>`;
+        box.innerHTML = `Perfil activo: <strong>${escapeHtml(currentUser.name)}</strong> • Saldo: <strong>${getUserBalance().toFixed(2)} Bs</strong>`;
         document.getElementById("accNameInput").value = currentUser.name || "";
         document.getElementById("accEmailInput").value = currentUser.email || "";
         document.getElementById("accBankInput").value = currentUser.bank || "";
         document.getElementById("accPhoneInput").value = currentUser.phone || "";
       } else {
-        box.innerHTML = "Ingresa tu nombre o seudónimo, foto opcional y datos de Pago Móvil para reembolsos (sin contraseña).";
+        box.innerHTML = "Ingresa tu nombre o seudónimo, foto opcional y datos de Pago Móvil (sin contraseña).";
       }
       openModal("accountModal");
     }
@@ -2338,21 +2500,15 @@ function updateCommunityUI() {
       document.getElementById("accBankInput").value = found.bank || "";
       document.getElementById("accPhoneInput").value = found.phone || "";
       refreshHeaderAndBalances();
-
-      if (found.email) {
-        const subject = "Recuperación de cuenta - Bingo Web";
-        const body = `Perfil: ${found.name}\nSaldo actual: ${Number(found.balance || 0).toFixed(2)} Bs\nPago Móvil: ${found.bank || ""} ${found.phone || ""}`;
-        window.location.href = `mailto:${encodeURIComponent(found.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      }
       showToast(`Cuenta recuperada: ${found.name} (${Number(found.balance || 0).toFixed(2)} Bs).`);
     }
 
-    function logoutPlayer() {
+function logoutPlayer() {
       currentUser = null;
       localStorage.removeItem(STORAGE_KEYS.USER);
       refreshHeaderAndBalances();
       closeModal("accountModal");
-      showToast("Sesión cerrada (tu perfil y saldo siguen guardados).");
+      showToast("Sesión cerrada.");
     }
 
     function openWalletModal() {
@@ -2375,7 +2531,7 @@ function updateCommunityUI() {
       document.getElementById("walletWithdrawPane").style.display = tab === "withdraw" ? "block" : "none";
     }
 
-    function readImageAsCompactDataUrl(file, maxW = 640, quality = 0.65) {
+    function readImageAsCompactDataUrl(file, maxW = 720, quality = 0.72) {
       return new Promise((resolve) => {
         if (!file) return resolve("");
         const reader = new FileReader();
@@ -2398,38 +2554,58 @@ function updateCommunityUI() {
       });
     }
 
+    /* OCR automático que llena referencia y monto detectados cuando están presentes */
     async function handleDepositProofOcr(ev) {
       const file = ev.target.files && ev.target.files[0];
       const hint = document.getElementById("ocrStatusHint");
       lastOcrExtractedText = "";
       lastOcrDetectedRefs = [];
+      lastOcrDetectedAmounts = [];
       if (!file) return;
 
-      hint.textContent = "🔍 Leyendo captura automáticamente (OCR)...";
+      hint.textContent = "🔍 Leyendo captura con OCR...";
       try {
         if (window.Tesseract && typeof window.Tesseract.recognize === "function") {
           const res = await window.Tesseract.recognize(file, "spa+eng");
           const rawText = (res && res.data && res.data.text) ? res.data.text : "";
           lastOcrExtractedText = rawText.trim();
-          const matches = rawText.match(/\b\d{6,16}\b/g) || [];
-          lastOcrDetectedRefs = Array.from(new Set(matches));
+
+          const refMatches = rawText.match(/\b\d{6,16}\b/g) || [];
+          lastOcrDetectedRefs = Array.from(new Set(refMatches));
+
+          const amtMatches = rawText.match(/(?:bs\.?|ves|monto|total)?\s*[:\-]?\s*(\d{2,7}(?:[.,]\d{1,2})?)/gi) || [];
+          const parsedAmts = [];
+          for (const m of amtMatches) {
+            const numPart = m.match(/(\d{2,7}(?:[.,]\d{1,2})?)/);
+            if (numPart) {
+              const val = Number(numPart[1].replace(",", "."));
+              if (!isNaN(val) && val > 0 && !refMatches.includes(numPart[1])) {
+                parsedAmts.push(val);
+              }
+            }
+          }
+          lastOcrDetectedAmounts = Array.from(new Set(parsedAmts));
 
           const refInput = document.getElementById("depRefInput");
+          const amtInput = document.getElementById("depAmountInput");
+
           if (lastOcrDetectedRefs.length && !refInput.value.trim()) {
             refInput.value = lastOcrDetectedRefs[0];
           }
-          hint.textContent = lastOcrDetectedRefs.length
-            ? `✅ Captura leída • Referencia detectada: ${lastOcrDetectedRefs.join(", ")}`
-            : "⚠️ Captura leída, verifica el número de referencia del comprobante.";
+          if (lastOcrDetectedAmounts.length && !amtInput.value.trim()) {
+            amtInput.value = String(lastOcrDetectedAmounts[0]);
+          }
+
+          hint.textContent = `✅ OCR listo • Ref: ${lastOcrDetectedRefs.join(", ") || "manual"} • Monto sugerido: ${lastOcrDetectedAmounts.join(", ") || "manual"}`;
         } else {
-          hint.textContent = "ℹ️ Captura adjuntada para revisión visual en el buzón admin.";
+          hint.textContent = "ℹ️ Captura adjuntada; ingresa o confirma referencia y monto.";
         }
       } catch (_) {
-        hint.textContent = "ℹ️ Captura cargada; verifica tu referencia antes de enviar.";
+        hint.textContent = "ℹ️ Captura cargada; verifica referencia y monto manualmente.";
       }
     }
 
-function isSuspiciousOrFakeRef(ref) {
+    function isSuspiciousOrFakeRef(ref) {
       const clean = String(ref || "").trim();
       const lower = clean.toLowerCase();
       if (clean.length < 6) return true;
@@ -2449,11 +2625,11 @@ function isSuspiciousOrFakeRef(ref) {
         return;
       }
       if (!file) {
-        showToast("Debes adjuntar la captura del comprobante de pago.");
+        showToast("Adjunta la captura del comprobante de pago.");
         return;
       }
       if (isSuspiciousOrFakeRef(ref)) {
-        showToast("Número de referencia inválido o no verificado. Revisa tu captura.");
+        showToast("Número de referencia inválido o no verificado.");
         return;
       }
 
@@ -2469,11 +2645,11 @@ function isSuspiciousOrFakeRef(ref) {
         (lastOcrExtractedText && lastOcrExtractedText.toLowerCase().includes(ref.toLowerCase()));
 
       if (lastOcrExtractedText && !ocrMatched) {
-        showToast("La referencia escrita no coincide con el texto leído en la captura.");
+        showToast("La referencia escrita no coincide con el texto leído por el OCR en la captura.");
         return;
       }
 
-      const proofDataUrl = await readImageAsCompactDataUrl(file, 640, 0.65);
+      const proofDataUrl = await readImageAsCompactDataUrl(file, 760, 0.72);
       const req = {
         id: "DEP-" + Date.now() + "-" + CLIENT_NODE_ID.slice(-4),
         email: currentUser.email || "",
@@ -2482,7 +2658,9 @@ function isSuspiciousOrFakeRef(ref) {
         amount,
         ref,
         ocrVerified: !!ocrMatched,
-        ocrSnippet: lastOcrExtractedText.slice(0, 180),
+        ocrDetectedRefs: lastOcrDetectedRefs,
+        ocrDetectedAmounts: lastOcrDetectedAmounts,
+        ocrSnippet: lastOcrExtractedText.slice(0, 220),
         proofName: file.name,
         proofDataUrl,
         senderNode: CLIENT_NODE_ID,
@@ -2500,10 +2678,11 @@ function isSuspiciousOrFakeRef(ref) {
       document.getElementById("ocrStatusHint").textContent = "";
       lastOcrExtractedText = "";
       lastOcrDetectedRefs = [];
+      lastOcrDetectedAmounts = [];
       if (fileInput) fileInput.value = "";
       updateAdminNotificationBadge();
       closeModal("walletModal");
-      showToast("Recarga verificada y enviada al buzón administrativo.");
+      showToast("Recarga enviada con respaldo de captura y lectura OCR.");
     }
 
     async function submitWithdrawRequest() {
@@ -2534,7 +2713,7 @@ function isSuspiciousOrFakeRef(ref) {
         ts: Date.now()
       };
 
-      const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
+const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
       list.unshift(req);
       localStorage.setItem(STORAGE_KEYS.WITHDRAWALS, JSON.stringify(list));
 
@@ -2542,7 +2721,7 @@ function isSuspiciousOrFakeRef(ref) {
 
       updateAdminNotificationBadge();
       closeModal("walletModal");
-      showToast(`Solicitud de retiro/reembolso por ${amount.toFixed(2)} Bs enviada.`);
+      showToast(`Solicitud de retiro por ${amount.toFixed(2)} Bs enviada.`);
     }
 
     let marqueeTapCount = 0;
@@ -2592,6 +2771,14 @@ function isSuspiciousOrFakeRef(ref) {
       showToast(`Preparando envío de recuperación a ${ADMIN_EMAIL}`);
     }
 
+    function openProofFullscreen(dataUrl) {
+      if (!dataUrl) return;
+      const win = window.open("", "_blank");
+      if (win) {
+        win.document.write(`<title>Respaldo de Captura - Bingo Web</title><body style="margin:0;background:#111;display:flex;justify-content:center;align-items:center;min-height:100vh;"><img src="${dataUrl}" style="max-width:100%;max-height:100vh;object-fit:contain;" /></body>`);
+      }
+    }
+
     function notifyDepositByWhatsApp(id) {
       const deps = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPOSITS) || "[]");
       const d = deps.find(x => x.id === id);
@@ -2605,7 +2792,7 @@ function isSuspiciousOrFakeRef(ref) {
       const d = deps.find(x => x.id === id);
       if (!d) return;
       const subject = `Recarga Bingo Web - ${d.name} (${d.amount} Bs)`;
-      const body = `Jugador: ${d.name}\nCorreo: ${d.email || "N/A"}\nMonto: ${d.amount} Bs\nReferencia: ${d.ref}\nOCR: ${d.ocrVerified ? "Verificado" : "Revisar"}\nID Solicitud: ${d.id}`;
+      const body = `Jugador: ${d.name}\nCorreo: ${d.email || "N/A"}\nMonto: ${d.amount} Bs\nReferencia: ${d.ref}\nOCR: ${d.ocrVerified ? "Verificado" : "Revisar"}\nID: ${d.id}`;
       window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
@@ -2613,7 +2800,7 @@ function isSuspiciousOrFakeRef(ref) {
       const wds = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
       const w = wds.find(x => x.id === id);
       if (!w) return;
-      const text = `💸 *Retiro / Reembolso Bingo Web*\nJugador: ${w.name}\nMonto: ${w.amount} Bs\nPago Móvil: ${w.dest}\nID: ${w.id}`;
+      const text = `💸 *Retiro Bingo Web*\nJugador: ${w.name}\nMonto: ${w.amount} Bs\nPago Móvil: ${w.dest}\nID: ${w.id}`;
       window.open(`https://wa.me/${ADMIN_WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`, "_blank");
     }
 
@@ -2621,8 +2808,8 @@ function isSuspiciousOrFakeRef(ref) {
       const wds = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
       const w = wds.find(x => x.id === id);
       if (!w) return;
-      const subject = `Retiro / Reembolso Bingo Web - ${w.name} (${w.amount} Bs)`;
-      const body = `Jugador: ${w.name}\nMonto: ${w.amount} Bs\nDatos Pago Móvil: ${w.dest}\nID Solicitud: ${w.id}`;
+      const subject = `Retiro Bingo Web - ${w.name} (${w.amount} Bs)`;
+      const body = `Jugador: ${w.name}\nMonto: ${w.amount} Bs\nPago Móvil: ${w.dest}\nID: ${w.id}`;
       window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
@@ -2638,9 +2825,10 @@ function isSuspiciousOrFakeRef(ref) {
         box.innerHTML = deps.map((d) => `
           <div class="list-card">
             <strong>${escapeHtml(d.name)}</strong> ${d.email ? `(${escapeHtml(d.email)})` : ""}<br/>
-            Monto: <strong>${d.amount} Bs</strong> • Ref: <code>${escapeHtml(d.ref)}</code> • Estado: <strong>${d.status}</strong>
-            ${d.ocrVerified ? `<div><small style="color:#4ade80;">✓ Coincidencia OCR verificada</small></div>` : ""}
-            ${d.proofDataUrl ? `<div><img src="${d.proofDataUrl}" class="proof-thumb" alt="Captura de pago" /></div>` : ""}
+            Monto: <strong>${d.amount} Bs</strong> • Ref: <code>${escapeHtml(d.ref)}</code> • Estado: <strong>${d.status}</strong><br/>
+            <small style="color:#fde68a;">OCR: ${d.ocrVerified ? "Coincidencia verificada" : "Revisar"} • Refs detectadas: ${(d.ocrDetectedRefs || []).join(", ") || "—"} • Montos OCR: ${(d.ocrDetectedAmounts || []).join(", ") || "—"}</small>
+            ${d.ocrSnippet ? `<div><small style="color:var(--text-muted);">Texto OCR: "${escapeHtml(d.ocrSnippet)}"</small></div>` : ""}
+            ${d.proofDataUrl ? `<div><img src="${d.proofDataUrl}" class="proof-thumb" alt="Respaldo de captura" onclick="openProofFullscreen('${d.proofDataUrl}')" title="Toca para ampliar respaldo" /></div>` : ""}
             <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
               ${d.status === "pending" ? `
                 <button class="btn btn-green" onclick="approveDepositById('${d.id}')">Aprobar y Acreditar</button>
@@ -2660,7 +2848,7 @@ function isSuspiciousOrFakeRef(ref) {
         box.innerHTML = wds.map((w) => `
           <div class="list-card">
             <strong>${escapeHtml(w.name)}</strong> • Monto: <strong>${w.amount} Bs</strong><br/>
-            Pago Móvil / Reembolso: ${escapeHtml(w.dest)} • Estado: <strong>${w.status}</strong>
+            Pago Móvil: ${escapeHtml(w.dest)} • Estado: <strong>${w.status}</strong>
             <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
               ${w.status === "pending" ? `<button class="btn btn-gold" onclick="markWithdrawPaidById('${w.id}')">Marcar Pagado</button>` : ""}
               <button class="btn btn-blue" onclick="notifyWithdrawByWhatsApp('${w.id}')">📲 WhatsApp</button>
@@ -2684,7 +2872,7 @@ function isSuspiciousOrFakeRef(ref) {
       }
     }
 
-    function approveDepositById(id) {
+function approveDepositById(id) {
       const deps = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPOSITS) || "[]");
       const item = deps.find(d => d.id === id);
       if (!item || item.status !== "pending") return;
@@ -2754,17 +2942,10 @@ function isSuspiciousOrFakeRef(ref) {
       const params = new URLSearchParams(window.location.search);
       const urlRoom = params.get("room");
       const urlComm = params.get("comm");
-      const urlMode = params.get("mode");
-
-      if (urlMode === "100" || urlMode === "50") {
-        selectedCardMode = Number(urlMode);
-        document.getElementById("modeBtn50").classList.toggle("active", selectedCardMode === 50);
-        document.getElementById("modeBtn100").classList.toggle("active", selectedCardMode === 100);
-      }
 
       if (urlRoom && Number(urlRoom) >= 1 && Number(urlRoom) <= 100) {
         const found = ROOMS.find(r => r.id === Number(urlRoom));
-        if (found && (found.id === 1 || (currentUser && getUserBalance() >= getUnitCardPrice(selectedCardMode, found)))) {
+        if (found && (found.id === 1 || (currentUser && getUserBalance() >= getUnitCardPrice(found)))) {
           currentRoom = found;
         }
       }
