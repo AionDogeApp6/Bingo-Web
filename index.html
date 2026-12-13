@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BINGO WEB • 8x5 (1-120), Tubo Derecho, OCR, Comunidad y Reglas</title>
+  <title>BINGO WEB • 8x5 (1-120), Salas VIP, Tubo Derecho, OCR y Comunidad</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -48,8 +48,8 @@
     body.room-theme-high {
       background: radial-gradient(circle at top, #9a3412 0%, #1c0905 70%);
     }
-    body.room-theme-bit {
-      background: radial-gradient(circle at top, #0369a1 0%, #071929 70%);
+    body.room-theme-vip {
+      background: radial-gradient(circle at top, #7e22ce 0%, #1b072b 70%);
     }
 
     body.room-theme-free .marquee-header {
@@ -64,9 +64,9 @@
       background: linear-gradient(180deg, #ea580c 0%, #5c1b07 100%);
       border-color: #fed7aa;
     }
-    body.room-theme-bit .marquee-header {
-      background: linear-gradient(180deg, #0284c7 0%, #082f49 100%);
-      border-color: #7dd3fc;
+    body.room-theme-vip .marquee-header {
+      background: linear-gradient(180deg, #9333ea 0%, #3b0764 100%);
+      border-color: #f0abfc;
     }
 
     .app-shell {
@@ -150,7 +150,7 @@
       animation: dropIntoTube 0.28s ease-out;
     }
 
-.tube-ball-item.bonus-ball {
+    .tube-ball-item.bonus-ball {
       background: radial-gradient(circle at 30% 30%, #ffffff 0%, #4ade80 50%, #15803d 100%);
       color: #052e16;
     }
@@ -206,7 +206,7 @@
       animation-delay: 0.7s;
     }
 
-    @keyframes blinkBulb {
+@keyframes blinkBulb {
       from { opacity: 0.45; transform: scale(0.9); }
       to { opacity: 1; transform: scale(1.15); }
     }
@@ -313,7 +313,7 @@
       font-weight: 900;
     }
 
-.stats-grid {
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
@@ -336,7 +336,7 @@
     }
 
     .stat-val {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--gold-bright);
       margin-top: 2px;
@@ -409,6 +409,18 @@
       border-radius: 14px;
       padding: 10px;
       text-align: center;
+    }
+
+    .card-price-highlight {
+      display: inline-block;
+      background: rgba(245, 184, 46, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 6px;
     }
 
     .selector-prompt {
@@ -487,7 +499,7 @@
       background: #e7d5bc;
     }
 
-    .cell {
+.cell {
       aspect-ratio: 1 / 1.05;
       background: #ffffff;
       border-radius: 5px;
@@ -517,7 +529,7 @@
       animation: softGlow 1.5s infinite alternate;
     }
 
-@keyframes softGlow {
+    @keyframes softGlow {
       from { box-shadow: 0 0 5px rgba(245, 158, 11, 0.65), inset 0 0 3px rgba(251, 191, 36, 0.5); }
       to { box-shadow: 0 0 10px rgba(251, 191, 36, 0.95), inset 0 0 6px rgba(245, 158, 11, 0.85); }
     }
@@ -710,13 +722,13 @@
       border-color: #fb923c;
       background: linear-gradient(180deg, #9a3412 0%, #1c0905 100%);
     }
-    .room-item.tier-bit {
-      border-color: #38bdf8;
-      background: linear-gradient(180deg, #0369a1 0%, #071929 100%);
+    .room-item.tier-vip {
+      border-color: #d8b4fe;
+      background: linear-gradient(180deg, #7e22ce 0%, #1b072b 100%);
     }
     .room-item.active-room { outline: 2px solid #22c55e; }
 
-.chat-box {
+    .chat-box {
       background: #120604;
       border: 1px solid var(--border-gold);
       border-radius: 10px;
@@ -867,7 +879,7 @@
       <h1 class="marquee-title">BINGO WEB</h1>
       <div class="room-pill">
         <span id="cloudDot" class="cloud-dot"></span>
-        <span id="roomHeaderLabel">Sala 1/100 • Gratis (0 Bs)</span>
+        <span id="roomHeaderLabel">Sala 1/100 • Cartón: Gratis (0 Bs)</span>
       </div>
       <div class="bulbs-row" style="margin-top:4px;">
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
@@ -895,7 +907,7 @@
 
     <section class="stats-grid">
       <div class="stat-box">
-        <div class="stat-label">Pozo / Ganancia</div>
+        <div class="stat-label">Ganancia Est.</div>
         <div class="stat-val" id="roomPotVal">0.00 Bs</div>
       </div>
       <div class="stat-box">
@@ -913,7 +925,7 @@
     </section>
 
     <div class="info-banner" id="roomRuleBanner">
-      Cartón 8×5 (1–120) • 2 libres al centro • Números 106–120 = +0.50 Bs al salir si los tienes • Ganancias: 90% o 45% según cartón y jugadores en sala. Si juegas solo, usa la sala gratuita o invita conocidos.
+      Cartón 8×5 (1–120) • 2 libres al centro • 106–120 = +0.50 Bs al salir si los tienes • Retiros a cualquier hora; pagos de 6 a 8 AM y de 7 a 9 PM • Si juegas solo, usa la sala gratuita o invita conocidos.
     </div>
 
     <div class="panel-row">
@@ -945,6 +957,7 @@
     </div>
 
     <section class="card-selector-box">
+      <div class="card-price-highlight" id="cardPriceBadge">Valor del cartón: Gratis (0 Bs)</div>
       <div class="selector-prompt" id="selectorPromptText">
         Toca 1, 2, 3 o 4 para abrir tus cartones Bingo Web (8×5 • 1–120):
       </div>
@@ -972,7 +985,7 @@
     </div>
   </div>
 
- <!-- MODAL: REGLAS DEL JUEGO -->
+  <!-- MODAL: REGLAS DEL JUEGO -->
   <div class="modal-backdrop" id="rulesModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -998,15 +1011,15 @@
 
       <div class="rules-section">
         <h4>3. Salas, Ganancias, Jugadores y Comunidad</h4>
-        • <strong>Ganancias:</strong> Dependiendo del tipo de cartón y de los jugadores que se unan a la sala, el reparto a jugadores es del <strong>90%</strong> o <strong>45%</strong> (con mínimo de retiro/pago de <strong>1.000 Bs</strong>).<br/>
-        • <strong>Jugar solo vs. en grupo:</strong> Si vas a jugar solo, te conviene usar la <strong>Sala Gratuita</strong> o <strong>invitar a conocidos</strong> para hacer crecer el pozo y la participación en sala.<br/>
-        • <strong>5% de descuento al crear comunidad:</strong> El usuario que crea su comunidad obtiene un <strong>5% de descuento</strong> en el valor de su cartón.
+        • <strong>Ganancias:</strong> Dependiendo del tipo de cartón y de los jugadores que se unan a la sala, el reparto a jugadores es del <strong>90%</strong> o <strong>45%</strong>.<br/>
+        • <strong>Jugar solo vs. en grupo:</strong> Si vas a jugar solo, es mejor jugar en la <strong>Sala Gratuita</strong> o <strong>invitar a conocidos</strong> a jugar.<br/>
+        • <strong>5% de descuento al crear comunidad:</strong> Los usuarios que creen su comunidad (quienes crean la sala) tienen un <strong>5% de descuento</strong> en el valor del cartón.
       </div>
 
       <div class="rules-section">
-        <h4>4. Recargas con OCR y Respaldo en Administración</h4>
-        • Al subir tu captura de pago, el <strong>OCR</strong> lee el comprobante y ayuda a completar los datos correspondientes.<br/>
-        • Todos los captures quedan guardados con respaldo en la <strong>zona de administración</strong> para verificación segura.
+        <h4>4. Retiros, Horarios de Pago, OCR y Respaldo</h4>
+        • <strong>Retiros y horarios de pago:</strong> Se puede solicitar retiros a <strong>cualquier hora</strong>, pero <strong>los pagos se realizan de 6 a 8 AM y de 7 a 9 PM</strong> (mínimo de retiro: <strong>1.000 Bs</strong>).<br/>
+        • <strong>OCR y respaldo:</strong> El OCR completa los datos detectados en la captura y el administrador conserva el respaldo de cada capture.
       </div>
     </div>
   </div>
@@ -1015,18 +1028,18 @@
   <div class="modal-backdrop" id="roomsModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>🏛 100 Salas y Contador de Jugadores</h3>
+        <h3>🏛 100 Salas y Salas VIP</h3>
         <button class="btn btn-red" onclick="closeModal('roomsModal')">Cerrar</button>
       </div>
       <div class="list-card" style="font-size:0.74rem;">
-        💡 <strong>Consejo:</strong> Revisa cuántos jugadores hay en cada sala. Si juegas solo, juega en la <strong>Sala Gratis</strong> o crea/invita a tu comunidad (<strong>5% dcto.</strong> al crear comunidad; ganancias del <strong>90% o 45%</strong> según cartón y participación).
+        💡 <strong>Consejo:</strong> Mira el contador de jugadores por sala. Si juegas solo, juega en la <strong>Sala Gratis</strong> o invita conocidos (<strong>5% dcto.</strong> al crear comunidad; ganancias del <strong>90% o 45%</strong> según cartón y jugadores).
       </div>
       <div class="tab-strip">
         <button class="btn btn-gold" onclick="renderRoomsList('all')">Todas (1-100)</button>
         <button class="btn btn-green" onclick="renderRoomsList('free')">Gratis</button>
         <button class="btn" onclick="renderRoomsList('standard')">Clásica (2-50)</button>
         <button class="btn" style="background:linear-gradient(180deg,#ea580c,#7c2d12);" onclick="renderRoomsList('high')">Alta (51-80)</button>
-        <button class="btn btn-blue" onclick="renderRoomsList('Vip')">⚡ Zona Vip (81-100)</button>
+        <button class="btn" style="background:linear-gradient(180deg,#9333ea,#4c1d95);" onclick="renderRoomsList('vip')">👑 Salas VIP (81-100)</button>
       </div>
       <div id="roomsListContainer" class="rooms-grid"></div>
     </div>
@@ -1070,7 +1083,7 @@
           <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('👏')">👏</button>
           <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('🍀')">🍀</button>
           <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('🎉')">🎉</button>
-          <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('⚡')">⚡</button>
+          <button type="button" class="sticker-pick-btn" onclick="sendStickerMessage('👑')">👑</button>
         </div>
         <div class="chat-media-toolbar">
           <button type="button" class="btn" onclick="toggleStickerStrip()">😄 Stickers</button>
@@ -1155,7 +1168,7 @@
       </div>
       <div id="walletWithdrawPane" style="display:none;">
         <div class="list-card">
-          <strong>Mínimo de retiro / reembolso:</strong> <strong>1,000.00 Bs</strong> hacia tu Pago Móvil registrado.
+          <strong>Mínimo de retiro:</strong> <strong>1,000.00 Bs</strong>. Puedes solicitar retiros a <strong>cualquier hora</strong>; los pagos se realizan de <strong>6 a 8 AM</strong> y de <strong>7 a 9 PM</strong>.
         </div>
         <div class="field-group">
           <label>Monto a retirar (Mínimo 1000 Bs)</label>
@@ -1212,15 +1225,15 @@
     };
 
     const STORAGE_KEYS = {
-      USER: "bw_current_user_v7",
-      USERS_DB: "bw_users_db_v7",
-      DEPOSITS: "bw_deposits_v7",
-      WITHDRAWALS: "bw_withdrawals_v7",
-      ACTIVE_COMM: "bw_active_comm_v7",
-      COMM_CHATS: "bw_comm_chats_v7",
-      ADMIN_PASS: "bw_admin_pass_v7",
-      CLIENT_ID: "bw_client_node_id_v7",
-      ROOM_COUNTS: "bw_room_counts_v7"
+      USER: "bw_current_user_v8",
+      USERS_DB: "bw_users_db_v8",
+      DEPOSITS: "bw_deposits_v8",
+      WITHDRAWALS: "bw_withdrawals_v8",
+      ACTIVE_COMM: "bw_active_comm_v8",
+      COMM_CHATS: "bw_comm_chats_v8",
+      ADMIN_PASS: "bw_admin_pass_v8",
+      CLIENT_ID: "bw_client_node_id_v8",
+      ROOM_COUNTS: "bw_room_counts_v8"
     };
 
     const ADMIN_EMAIL = "tpereznervis@gmail.com";
@@ -1262,8 +1275,8 @@
     const CLIENT_NODE_ID = getClientId();
 
     (function migrateLegacyStore() {
-      const legacyUserKeys = ["bw_current_user_v6", "bw_current_user_v5", "bw_current_user_v4"];
-      const legacyUsersDbKeys = ["bw_users_db_v6", "bw_users_db_v5", "bw_users_db_v4"];
+      const legacyUserKeys = ["bw_current_user_v7", "bw_current_user_v6", "bw_current_user_v5"];
+      const legacyUsersDbKeys = ["bw_users_db_v7", "bw_users_db_v6", "bw_users_db_v5"];
 
       if (!localStorage.getItem(STORAGE_KEYS.USERS_DB)) {
         for (const k of legacyUsersDbKeys) {
@@ -1285,7 +1298,7 @@
       }
     })();
 
-const ROOMS = Array.from({ length: 100 }, (_, idx) => {
+    const ROOMS = Array.from({ length: 100 }, (_, idx) => {
       const id = idx + 1;
       if (id === 1) {
         return {
@@ -1327,13 +1340,13 @@ const ROOMS = Array.from({ length: 100 }, (_, idx) => {
           playersCount: (id % 4) + 1
         };
       }
-      const bitStep = id - 80;
-      const basePrice = 30000 + (bitStep - 1) * 1000;
+      const vipStep = id - 80;
+      const basePrice = 30000 + (vipStep - 1) * 1000;
       const payoutRate = id % 2 === 0 ? 0.90 : 0.45;
       return {
         id,
-        name: `Sala ${id} • Zona Bit`,
-        tier: "bit",
+        name: `Sala ${id} • Sala VIP`,
+        tier: "vip",
         basePrice,
         basePrize: Math.max(MIN_PAYOUT_BS, basePrice * 3),
         accumulatedPot: 0,
@@ -1429,14 +1442,13 @@ const ROOMS = Array.from({ length: 100 }, (_, idx) => {
       } catch (_) {}
     }
 
-    /* Rangos oficiales Bingo Web 1..120 por columna (0..7) */
     function getColumnRange(colIdx) {
       const start = colIdx * 15 + 1;
       const end = (colIdx + 1) * 15;
       return [start, end];
     }
 
-    function getBallLetter(num) {
+function getBallLetter(num) {
       if (num <= 15) return "B";
       if (num <= 30) return "I";
       if (num <= 45) return "N";
@@ -1491,7 +1503,7 @@ const ROOMS = Array.from({ length: 100 }, (_, idx) => {
           }
         });
 
-subscribeToActiveChannel();
+        subscribeToActiveChannel();
         attachActiveCommunityChatListener();
         attachAdminInboxListeners();
       } catch (err) {
@@ -1644,7 +1656,7 @@ subscribeToActiveChannel();
       });
     }
 
-function updateAdminNotificationBadge() {
+    function updateAdminNotificationBadge() {
       const deps = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPOSITS) || "[]");
       const wds = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
       const pendingCount =
@@ -1693,7 +1705,7 @@ function updateAdminNotificationBadge() {
     }
 
     function applyRoomVisualTheme() {
-      document.body.classList.remove("room-theme-free", "room-theme-standard", "room-theme-high", "room-theme-bit");
+      document.body.classList.remove("room-theme-free", "room-theme-standard", "room-theme-high", "room-theme-vip");
       document.body.classList.add(`room-theme-${currentRoom.tier}`);
     }
 
@@ -1703,9 +1715,14 @@ function updateAdminNotificationBadge() {
       const unitPrice = getUnitCardPrice(currentRoom);
       const playersInRoom = getRoomPlayersCount(currentRoom.id);
       const creatorDisc = isCommunityCreator() && unitPrice > 0 ? " • 5% Dcto. Creador" : "";
-      const priceLabel = unitPrice === 0 ? "Gratis (0 Bs)" : `${unitPrice} Bs/cartón${creatorDisc}`;
+      const priceLabel = unitPrice === 0 ? "Gratis (0 Bs)" : `${unitPrice} Bs`;
 
-      document.getElementById("roomHeaderLabel").textContent = `${currentRoom.name} • ${priceLabel}`;
+      document.getElementById("roomHeaderLabel").textContent = `${currentRoom.name} • Cartón: ${priceLabel}${creatorDisc}`;
+      document.getElementById("cardPriceBadge").textContent =
+        unitPrice === 0
+          ? "Valor del cartón: Gratis (0 Bs)"
+          : `Valor del cartón en esta sala: ${unitPrice} Bs${creatorDisc}`;
+
       document.getElementById("userBalanceVal").textContent = `${bal} Bs`;
       document.getElementById("playerBalanceInline").textContent = `${bal} Bs`;
       document.getElementById("playerNameLabel").textContent = currentUser ? currentUser.name : "Invitado";
@@ -1714,20 +1731,20 @@ function updateAdminNotificationBadge() {
       document.getElementById("bonusEarnedVal").textContent = `${bonusEarnedThisRound.toFixed(2)} Bs`;
       document.getElementById("openCardsCount").textContent = String(activeCards.length);
 
-      const grossPool = (activeCards.length * unitPrice) + Number(currentRoom.basePrize || 0) + Number(currentRoom.accumulatedPot || 0);
+      const grossPool = (activeCards.length * unitPrice * Math.max(1, playersInRoom)) + Number(currentRoom.basePrize || 0) + Number(currentRoom.accumulatedPot || 0);
       const playerPct = currentRoom.id === 1 ? 0 : currentRoom.payoutRate;
       const estimatedPlayerGain = Number((grossPool * playerPct).toFixed(2));
       document.getElementById("roomPotVal").textContent = `${estimatedPlayerGain.toFixed(2)} Bs`;
 
       document.getElementById("selectorPromptText").textContent =
-        `Toca 1, 2, 3 o 4 para abrir tus cartones Bingo Web (8×5 • 1–120)${creatorDisc}:`;
+        `Toca 1, 2, 3 o 4 para abrir tus cartones (${priceLabel} c/u):`;
 
       if (currentRoom.id === 1) {
         document.getElementById("roomRuleBanner").textContent =
-          `Sala 1 Gratis • Jugadores: ${playersInRoom} • Bono 106–120: +0.50 Bs al salir si los tienes • Mín. retiro/pago: 1000 Bs • Si juegas solo, usa la sala gratuita o invita conocidos.`;
+          `Sala 1 Gratis (Cartón: 0 Bs) • Jugadores: ${playersInRoom} • Bono 106–120: +0.50 Bs • Retiros a cualquier hora; pagos de 6–8 AM y 7–9 PM • Si juegas solo, usa la sala gratuita o invita conocidos.`;
       } else {
         document.getElementById("roomRuleBanner").textContent =
-          `${currentRoom.name} • Jugadores en sala: ${playersInRoom} • Ganancia jugador: ${Math.round(currentRoom.payoutRate * 100)}% (según cartón y participación) • Bono 106–120: +0.50 Bs • Mín. retiro: 1000 Bs${creatorDisc}.`;
+          `${currentRoom.name} • Cartón: ${priceLabel} • Jugadores: ${playersInRoom} • Ganancia: ${Math.round(currentRoom.payoutRate * 100)}% • Retiros a cualquier hora; pagos de 6–8 AM y 7–9 PM${creatorDisc}.`;
       }
 
       const controlsEl = document.getElementById("tombolaControls");
@@ -1741,7 +1758,7 @@ function updateAdminNotificationBadge() {
       }
     }
 
-    function enterRoom(roomId) {
+function enterRoom(roomId) {
       const target = ROOMS.find(r => r.id === Number(roomId)) || ROOMS[0];
       const requiredBalance = getUnitCardPrice(target);
 
@@ -1752,13 +1769,13 @@ function updateAdminNotificationBadge() {
           return;
         }
         if (getUserBalance() < requiredBalance) {
-          showToast(`Saldo insuficiente para ${target.name} (mínimo ${requiredBalance} Bs).`);
+          showToast(`Saldo insuficiente para ${target.name} (cartón: ${requiredBalance} Bs).`);
           openWalletModal();
           return;
         }
       }
 
-stopAutoDraw();
+      stopAutoDraw();
       currentRoom = target;
       selectedCardQty = 0;
       activeCards = [];
@@ -1777,7 +1794,6 @@ stopAutoDraw();
       closeModal("roomsModal");
     }
 
-    /* Cartón 8 columnas (0..7) x 5 filas (0..4) con 2 libres al centro: (2,3) y (2,4) */
     function generateBingoCard8x5(index) {
       const cols = Array.from({ length: 8 }, (_, c) => {
         const [min, max] = getColumnRange(c);
@@ -1839,14 +1855,13 @@ stopAutoDraw();
       evaluateBonus106To120ForDrawnBalls();
       refreshHeaderAndBalances();
       renderCardsArena();
-      showToast(`${count} cartón(es) Bingo Web (8×5 • 1–120) abierto(s).`);
+      showToast(`${count} cartón(es) abierto(s) • Valor c/u: ${unitPrice === 0 ? "Gratis" : unitPrice + " Bs"}.`);
     }
 
-    /* Bono 0,5 Bs para números del 106 al 120 al salir si el usuario lo tiene en su cartón */
     function evaluateBonus106To120ForDrawnBalls() {
       if (!activeCards.length || !drawnBalls.length) return;
       let addedNow = 0;
-      activeCards.forEach((card, cIdx) => {
+      activeCards.forEach((card) => {
         card.grid.forEach((row, rIdx) => {
           row.forEach((cell, colIdx) => {
             if (!cell.free && cell.num >= 106 && cell.num <= 120 && drawnBalls.includes(cell.num)) {
@@ -1892,17 +1907,11 @@ stopAutoDraw();
       renderCardsArena();
     }
 
-    /* Validación de figuras de victoria en 8x5:
-       1) Línea horizontal faltando una (7 de 8 marcadas/libres, al menos 6 bolas sorteadas en la fila)
-       2) Línea vertical llena (5 de 5 marcadas/libres y sorteadas)
-       3) Cruz de 5 espacios
-       4) Cuadrado o rectángulo (abierto o cerrado) mínimo de 3x3 */
     function checkCardWinPattern(card) {
       const g = card.grid;
       const isValidMarked = (r, c) => g[r][c].free || (g[r][c].marked && drawnBalls.includes(g[r][c].num));
       const isCalledOrFree = (r, c) => g[r][c].free || drawnBalls.includes(g[r][c].num);
 
-      // 1. Línea horizontal faltando una (7/8 marcadas y al menos 6 sorteadas en la fila)
       for (let r = 0; r < 5; r++) {
         let markedCount = 0;
         let calledCount = 0;
@@ -1915,7 +1924,6 @@ stopAutoDraw();
         }
       }
 
-      // 2. Línea vertical llena (5/5 marcadas)
       for (let c = 0; c < 8; c++) {
         let fullCol = true;
         for (let r = 0; r < 5; r++) {
@@ -1929,7 +1937,6 @@ stopAutoDraw();
         }
       }
 
-      // 3. Cruz de 5 espacios: (r, c) + arriba (r-1,c) + abajo (r+1,c) + izq (r,c-1) + der (r,c+1)
       for (let r = 1; r <= 3; r++) {
         for (let c = 1; c <= 6; c++) {
           if (
@@ -1944,7 +1951,6 @@ stopAutoDraw();
         }
       }
 
-      // 4. Cuadrado o rectángulo (abierto o cerrado) mínimo de 3x3 (h >= 3, w >= 3)
       for (let r0 = 0; r0 < 5; r0++) {
         for (let c0 = 0; c0 < 8; c0++) {
           for (let r1 = r0 + 2; r1 < 5; r1++) {
@@ -1959,7 +1965,6 @@ stopAutoDraw();
               const markedBorderCount = borderCoords.filter(([rr, cc]) => isValidMarked(rr, cc)).length;
               const totalBorder = borderCoords.length;
 
-              // Cerrado: todo el perímetro marcado; Abierto: al menos un lado abierto (>= 75% del perímetro marcado)
               if (markedBorderCount === totalBorder) {
                 return `Cuadrado/Rectángulo cerrado (${r1 - r0 + 1}×${c1 - c0 + 1})`;
               }
@@ -1994,7 +1999,7 @@ stopAutoDraw();
         return;
       }
 
-const unitPrice = getUnitCardPrice(currentRoom);
+      const unitPrice = getUnitCardPrice(currentRoom);
       const playersInRoom = getRoomPlayersCount(currentRoom.id);
       const grossPool = (activeCards.length * unitPrice * Math.max(1, playersInRoom)) + Number(currentRoom.basePrize || 0) + Number(currentRoom.accumulatedPot || 0);
 
@@ -2058,7 +2063,7 @@ const unitPrice = getUnitCardPrice(currentRoom);
       }).join("");
     }
 
-    function drawNextBall() {
+function drawNextBall() {
       if (activeCommunity && activeCommunity.ownerId && activeCommunity.ownerId !== CLIENT_NODE_ID) {
         showToast("Solo el creador de la comunidad puede lanzar bolas en esta sala.");
         return;
@@ -2200,7 +2205,7 @@ const unitPrice = getUnitCardPrice(currentRoom);
         updateCommunityUI();
       };
 
-if (db) {
+      if (db) {
         db.ref(`bingo_web/communities/${code}`).once("value").then((snap) => {
           const val = snap.val();
           if (val) {
@@ -2308,7 +2313,7 @@ if (db) {
       }
     }
 
-    function renderCommunityChat() {
+function renderCommunityChat() {
       const chatBox = document.getElementById("communityChatBox");
       const chatKey = getActiveChannelKey();
       const msgs = communityChatsMap[chatKey] || [];
@@ -2397,7 +2402,7 @@ if (db) {
                onclick="enterRoom(${r.id})">
             <div style="font-weight:800; color:#ffd966; font-size:0.82rem;">${r.name}</div>
             <div style="font-size:0.71rem; color:#f3e5d0;">
-              Cartón: <strong>${price === 0 ? "Gratis" : price + " Bs"}</strong> • ${pctLabel}<br/>
+              Valor cartón: <strong>${price === 0 ? "Gratis" : price + " Bs"}</strong> • ${pctLabel}<br/>
               👥 Jugadores en sala: <strong>${players}</strong>
             </div>
           </div>
@@ -2503,7 +2508,7 @@ if (db) {
       showToast(`Cuenta recuperada: ${found.name} (${Number(found.balance || 0).toFixed(2)} Bs).`);
     }
 
-function logoutPlayer() {
+    function logoutPlayer() {
       currentUser = null;
       localStorage.removeItem(STORAGE_KEYS.USER);
       refreshHeaderAndBalances();
@@ -2554,7 +2559,6 @@ function logoutPlayer() {
       });
     }
 
-    /* OCR automático que llena referencia y monto detectados cuando están presentes */
     async function handleDepositProofOcr(ev) {
       const file = ev.target.files && ev.target.files[0];
       const hint = document.getElementById("ocrStatusHint");
@@ -2605,7 +2609,7 @@ function logoutPlayer() {
       }
     }
 
-    function isSuspiciousOrFakeRef(ref) {
+function isSuspiciousOrFakeRef(ref) {
       const clean = String(ref || "").trim();
       const lower = clean.toLowerCase();
       if (clean.length < 6) return true;
@@ -2689,11 +2693,11 @@ function logoutPlayer() {
       const amount = Number(document.getElementById("wdAmountInput").value);
       const dest = document.getElementById("wdDestInput").value.trim();
       if (!amount || amount < MIN_WITHDRAW_BS) {
-        showToast(`El mínimo de retiro / reembolso es de ${MIN_WITHDRAW_BS} Bs.`);
+        showToast(`El mínimo de retiro es de ${MIN_WITHDRAW_BS} Bs.`);
         return;
       }
       if (!dest) {
-        showToast("Indica los datos de Pago Móvil o reembolso.");
+        showToast("Indica los datos de Pago Móvil.");
         return;
       }
       if (amount > getUserBalance()) {
@@ -2713,7 +2717,7 @@ function logoutPlayer() {
         ts: Date.now()
       };
 
-const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
       list.unshift(req);
       localStorage.setItem(STORAGE_KEYS.WITHDRAWALS, JSON.stringify(list));
 
@@ -2721,7 +2725,7 @@ const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
 
       updateAdminNotificationBadge();
       closeModal("walletModal");
-      showToast(`Solicitud de retiro por ${amount.toFixed(2)} Bs enviada.`);
+      showToast("Retiro solicitado. Pagos de 6 a 8 AM y de 7 a 9 PM.");
     }
 
     let marqueeTapCount = 0;
