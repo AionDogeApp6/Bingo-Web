@@ -206,7 +206,7 @@
       animation-delay: 0.7s;
     }
 
-@keyframes blinkBulb {
+    @keyframes blinkBulb {
       from { opacity: 0.45; transform: scale(0.9); }
       to { opacity: 1; transform: scale(1.15); }
     }
@@ -304,9 +304,9 @@
       border-color: #fca5a5;
     }
 
-    .admin-alert-badge {
-      background: #ef4444;
-      color: #fff;
+.social-alert-badge {
+      background: #22c55e;
+      color: #052e16;
       border-radius: 999px;
       padding: 1px 6px;
       font-size: 0.66rem;
@@ -354,6 +354,31 @@
       line-height: 1.38;
     }
 
+    .ad-banner-box {
+      margin-top: 8px;
+      background: linear-gradient(90deg, rgba(245, 184, 46, 0.16) 0%, rgba(232, 111, 28, 0.22) 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+
+    .ad-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #1b0b04;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-right: 5px;
+      text-transform: uppercase;
+    }
+
     .panel-row {
       margin-top: 8px;
       background: var(--bg-panel);
@@ -375,6 +400,32 @@
       border: 1.5px solid var(--gold);
       background: #3b1710;
       flex-shrink: 0;
+    }
+
+    .board-zone-header {
+      margin-top: 10px;
+      background: linear-gradient(180deg, #2a100b 0%, #190806 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .board-zone-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .board-zone-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
     }
 
     .tombola-bar {
@@ -403,7 +454,7 @@
     }
 
     .card-selector-box {
-      margin-top: 10px;
+      margin-top: 8px;
       background: var(--bg-panel);
       border: 1px solid var(--border-gold);
       border-radius: 14px;
@@ -499,7 +550,7 @@
       background: #e7d5bc;
     }
 
-.cell {
+    .cell {
       aspect-ratio: 1 / 1.05;
       background: #ffffff;
       border-radius: 5px;
@@ -639,7 +690,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
@@ -647,14 +698,14 @@
       z-index: 200;
     }
 
-    .modal-backdrop.open { display: flex; }
+.modal-backdrop.open { display: flex; }
 
     .modal-card {
       background: #210c08;
       border: 2px solid var(--gold);
       border-radius: 16px;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 14px;
@@ -840,6 +891,19 @@
       font-size: 0.86rem;
     }
 
+    .legal-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #150705;
+      border: 1px solid var(--border-gold);
+      border-radius: 9px;
+      padding: 8px;
+      margin-bottom: 7px;
+      font-size: 0.75rem;
+      line-height: 1.35;
+    }
+
     .toast {
       position: fixed;
       top: 14px;
@@ -879,7 +943,7 @@
       <h1 class="marquee-title">BINGO WEB</h1>
       <div class="room-pill">
         <span id="cloudDot" class="cloud-dot"></span>
-        <span id="roomHeaderLabel">Sala 1/100 • Cartón: Gratis (0 Bs)</span>
+        <span id="roomHeaderLabel">Sala 1 • Gratis • Cartón: Gratis (0 Bs)</span>
       </div>
       <div class="bulbs-row" style="margin-top:4px;">
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
@@ -899,10 +963,10 @@
     <div class="sub-nav">
       <button class="btn" id="voiceBtn" onclick="toggleVoice()">🔊 Voz: ON</button>
       <span id="cloudStatusText" style="font-size:0.72rem; color:#d6bfa6;">Conectando nube...</span>
-      <button class="btn" id="adminAlertBtn" style="display:none;" onclick="openAdminModalDirect()">
-        🔔 Pagos <span class="admin-alert-badge" id="adminPendingCount">0</span>
+      <!-- Notificaciones visibles SOLO para chat de grupos, ofertas y bonos de BINGO-WEB -->
+      <button class="btn btn-green" id="socialOffersAlertBtn" onclick="openSocialAndOffersModal()">
+        🎁 Chat / Ofertas / Bonos <span class="social-alert-badge" id="socialOffersBadge">0</span>
       </button>
-      <button class="btn btn-red" onclick="exitOrResetAction()">✖ Salir</button>
     </div>
 
     <section class="stats-grid">
@@ -928,6 +992,16 @@
       Cartón 8×5 (1–120) • 2 libres al centro • 106–120 = +0.50 Bs al salir si los tienes • Retiros a cualquier hora; pagos de 6 a 8 AM y de 7 a 9 PM • Si juegas solo, usa la sala gratuita o invita conocidos.
     </div>
 
+    <!-- Publicidad exclusiva de BINGO-WEB en Sala Gratuita -->
+    <div id="freeRoomAdBanner" class="ad-banner-box" style="display:none;">
+      <div>
+        <span class="ad-tag" id="freeAdTag">PUBLICIDAD BINGO-WEB</span>
+        <strong id="freeAdTitle">Promoción Especial Salas VIP y Bonos</strong>
+        <div id="freeAdText" style="color:var(--text-muted); font-size:0.71rem;">Espacio publicitario oficial de BINGO-WEB.</div>
+      </div>
+      <a id="freeAdLink" href="#rooms" onclick="event.preventDefault(); openRoomsModal();" class="btn btn-gold" style="text-decoration:none; flex-shrink:0;">Ver</a>
+    </div>
+
     <div class="panel-row">
       <div id="communitySummaryText">
         👥 Conocidos: <strong>1</strong> • Crea comunidad (5% dcto. cartón) e invita por WhatsApp o correo
@@ -945,7 +1019,20 @@
           </div>
         </div>
       </div>
-      <button class="btn btn-gold" onclick="openWalletModal()">💳 Recargar / Retirar</button>
+      <div style="display:flex; gap:5px; flex-wrap:wrap;">
+        <button class="btn" onclick="openLedgerModal()">📒 Historial</button>
+        <button class="btn btn-gold" onclick="openWalletModal()">💳 Caja</button>
+      </div>
+    </div>
+
+    <!-- Controles cercanos al tablero, incluyendo Salir y Reiniciar Juego -->
+    <div class="board-zone-header">
+      <div class="board-zone-title">🎯 Tablero de Juego (8×5 • 1–120)</div>
+      <div class="board-zone-actions">
+        <button class="btn" onclick="openLedgerModal()">📒 Movimientos</button>
+        <button class="btn" onclick="openSocialAndOffersModal()">🎁 Bonos/Chat</button>
+        <button class="btn btn-red" onclick="exitAndResetGameFromBoard()">✖ Salir y Reiniciar</button>
+      </div>
     </div>
 
     <div class="tombola-bar">
@@ -969,7 +1056,7 @@
       </div>
     </section>
 
-    <main id="cardsArena" class="cards-arena"></main>
+<main id="cardsArena" class="cards-arena"></main>
   </div>
 
   <div class="bottom-dock">
@@ -982,6 +1069,99 @@
         Últimas bolas: sin sorteos aún
       </div>
       <button class="bingo-call-btn" onclick="claimBingo()">¡BINGO WEB!</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PERMISOS LEGALES Y PUBLICIDAD AL ENTRAR -->
+  <div class="modal-backdrop" id="legalConsentModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚖️ Bienvenida y Permisos Legales — BINGO WEB</h3>
+      </div>
+
+      <div class="rules-section" id="entryAdBox">
+        <span class="ad-tag">PUBLICIDAD OFICIAL</span>
+        <strong id="entryAdTitle">¡Juega en Salas Gratuita, Clásica, Alta y Salas VIP!</strong>
+        <div id="entryAdText" style="margin-top:4px; color:var(--text-muted);">
+          Publicidad propia o de terceros gestionada por BINGO-WEB para beneficio exclusivo de BINGO-WEB.
+        </div>
+      </div>
+
+      <div class="legal-check-item">
+        <input type="checkbox" id="chkLegalRules" />
+        <label for="chkLegalRules">
+          <strong>Reglas y Pagos:</strong> Acepto las reglas del tablero 8×5 (1–120), reparto del 90% o 45% según sala y jugadores, 5% de descuento al creador de comunidad, retiro mínimo de 1.000 Bs y horarios de pago de 6 a 8 AM y de 7 a 9 PM (solicitudes a cualquier hora).
+        </label>
+      </div>
+
+      <div class="legal-check-item">
+        <input type="checkbox" id="chkLegalAds" />
+        <label for="chkLegalAds">
+          <strong>Derecho Publicitario Exclusivo de BINGO-WEB:</strong> Reconozco que BINGO-WEB posee el derecho exclusivo de transmitir o exhibir publicidad propia o de terceros en la sala gratuita, al entrar y al salir, para beneficio exclusivo de BINGO-WEB.
+        </label>
+      </div>
+
+      <div class="legal-check-item">
+        <input type="checkbox" id="chkLegalFinance" />
+        <label for="chkLegalFinance">
+          <strong>Historial Financiero, Caché, Nube y Bonos Personalizados:</strong> Autorizo almacenar mi historial financiero y de actividad en caché local y en la nube para auditoría, validación OCR y análisis administrativo orientado a ofertas y bonos adaptados a mi perfil y capacidad.
+        </label>
+      </div>
+
+      <div class="legal-check-item">
+        <input type="checkbox" id="chkLegalDevice" />
+        <label for="chkLegalDevice">
+          <strong>Permisos de Dispositivo y Notificaciones:</strong> Acepto el uso opcional de archivos/cámara (comprobantes OCR, foto de perfil, fotos en chat), micrófono (notas de voz) y notificaciones de chat, ofertas y bonos de BINGO-WEB.
+        </label>
+      </div>
+
+      <button class="btn btn-green" style="width:100%;" onclick="acceptLegalConsent()">Aceptar y Entrar a BINGO WEB</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PUBLICIDAD AL SALIR -->
+  <div class="modal-backdrop" id="exitAdModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>👋 ¡Gracias por jugar en BINGO WEB!</h3>
+        <button class="btn btn-red" onclick="closeModal('exitAdModal')">Seguir Jugando</button>
+      </div>
+
+      <div class="rules-section">
+        <span class="ad-tag">PUBLICIDAD AL SALIR</span>
+        <strong id="exitAdTitle">Vuelve pronto y descubre tus bonos y Salas VIP</strong>
+        <div id="exitAdText" style="margin-top:4px; color:var(--text-muted);">
+          Espacio publicitario propio o de terceros de BINGO-WEB.
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('exitAdModal')">Cancelar</button>
+        <button class="btn btn-gold" onclick="confirmExitAndReset()">Confirmar Salida y Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NOTIFICACIONES DE CHAT, OFERTAS Y BONOS DE BINGO-WEB -->
+  <div class="modal-backdrop" id="socialOffersModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🎁 Chat Grupal, Ofertas y Bonos BINGO-WEB</h3>
+        <button class="btn btn-red" onclick="closeModal('socialOffersModal')">Cerrar</button>
+      </div>
+      <div id="socialOffersList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: HISTORIAL FINANCIERO (LOCAL + NUBE) -->
+  <div class="modal-backdrop" id="ledgerModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📒 Historial Financiero (Local + Nube)</h3>
+        <button class="btn btn-red" onclick="closeModal('ledgerModal')">Cerrar</button>
+      </div>
+      <div id="ledgerSummaryBox" class="list-card"></div>
+      <div id="ledgerEntriesList"></div>
     </div>
   </div>
 
@@ -1020,6 +1200,12 @@
         <h4>4. Retiros, Horarios de Pago, OCR y Respaldo</h4>
         • <strong>Retiros y horarios de pago:</strong> Se puede solicitar retiros a <strong>cualquier hora</strong>, pero <strong>los pagos se realizan de 6 a 8 AM y de 7 a 9 PM</strong> (mínimo de retiro: <strong>1.000 Bs</strong>).<br/>
         • <strong>OCR y respaldo:</strong> El OCR completa los datos detectados en la captura y el administrador conserva el respaldo de cada capture.
+      </div>
+
+      <div class="rules-section">
+        <h4>5. Derecho Publicitario, Historial y Permisos</h4>
+        • <strong>Publicidad exclusiva de BINGO-WEB:</strong> BINGO-WEB se reserva el derecho de transmitir o emitir publicidad propia o de terceros en la sala gratuita, al entrar y al salir, para beneficio exclusivo de BINGO-WEB.<br/>
+        • <strong>Historial y bonos a medida:</strong> Se registra tu historial financiero en caché local y en la nube para análisis administrativo y asignación de bonos/ofertas según tu perfil y capacidad.
       </div>
     </div>
   </div>
@@ -1135,7 +1321,7 @@
     </div>
   </div>
 
-<!-- MODAL: RECARGAR / RETIRAR CON OCR -->
+  <!-- MODAL: RECARGAR / RETIRAR CON OCR -->
   <div class="modal-backdrop" id="walletModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1204,7 +1390,8 @@
         <div class="tab-strip">
           <button class="btn btn-green" onclick="renderAdminTab('deposits')">Recargas y Captures</button>
           <button class="btn btn-gold" onclick="renderAdminTab('withdrawals')">Retiros</button>
-          <button class="btn btn-blue" onclick="renderAdminTab('users')">Usuarios</button>
+          <button class="btn btn-blue" onclick="renderAdminTab('users')">Analítica y Bonos</button>
+          <button class="btn" style="background:linear-gradient(180deg,#d97706,#78350f);" onclick="renderAdminTab('ads')">Publicidad</button>
           <button class="btn" onclick="renderAdminTab('security')">Clave Admin</button>
         </div>
         <div id="adminTabContent"></div>
@@ -1225,16 +1412,21 @@
     };
 
     const STORAGE_KEYS = {
-      USER: "bw_current_user_v8",
-      USERS_DB: "bw_users_db_v8",
-      DEPOSITS: "bw_deposits_v8",
-      WITHDRAWALS: "bw_withdrawals_v8",
-      ACTIVE_COMM: "bw_active_comm_v8",
-      COMM_CHATS: "bw_comm_chats_v8",
-      ADMIN_PASS: "bw_admin_pass_v8",
-      CLIENT_ID: "bw_client_node_id_v8",
-      ROOM_COUNTS: "bw_room_counts_v8"
-    };
+      USER: "bw_current_user_v9",
+      USERS_DB: "bw_users_db_v9",
+      DEPOSITS: "bw_deposits_v9",
+      WITHDRAWALS: "bw_withdrawals_v9",
+      ACTIVE_COMM: "bw_active_comm_v9",
+      COMM_CHATS: "bw_comm_chats_v9",
+      ADMIN_PASS: "bw_admin_pass_v9",
+      CLIENT_ID: "bw_client_node_id_v9",
+      ROOM_COUNTS: "bw_room_counts_v9",
+      LEGAL_CONSENT: "bw_legal_consent_v9",
+      LEDGER_MAP: "bw_user_ledgers_v9",
+      OFFERS_BONUSES: "bw_offers_bonuses_v9",
+      ADS_CONFIG: "bw_ads_config_v9",
+      SEEN_SOCIAL_TS: "bw_seen_social_ts_v9"
+ };
 
     const ADMIN_EMAIL = "tpereznervis@gmail.com";
     const ADMIN_WHATSAPP_PHONE = "584145834403";
@@ -1245,6 +1437,15 @@
     const REACTION_EMOJIS = ["👍", "🔥", "🎱", "😂", "❤️"];
     const BOARD_LETTERS = ["B", "I", "N", "G", "O", "W", "E", "B"];
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%233b1710'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23f5b82e'/%3E%3Cpath d='M12 56c2-11 11-18 20-18s18 7 20 18' fill='%23f5b82e'/%3E%3C/svg%3E";
+
+    const DEFAULT_ADS = {
+      entryTitle: "Bienvenido a BINGO WEB • Tablero 8×5 (1–120)",
+      entryText: "Publicidad propia o de terceros emitida por BINGO-WEB para beneficio exclusivo de BINGO-WEB. Disfruta la Sala Gratuita o explora las Salas VIP.",
+      freeTitle: "Bono 106–120 (+0.50 Bs) y Comunidad con 5% Dcto.",
+      freeText: "Espacio publicitario oficial de BINGO-WEB en Sala Gratuita (anuncios propios o de terceros).",
+      exitTitle: "¡Gracias por participar en BINGO WEB!",
+      exitText: "Espacio publicitario al salir de BINGO-WEB. Solicita retiros a cualquier hora; pagos de 6 a 8 AM y de 7 a 9 PM."
+    };
 
     let db = null;
     let isCloudLive = false;
@@ -1274,29 +1475,21 @@
 
     const CLIENT_NODE_ID = getClientId();
 
-    (function migrateLegacyStore() {
-      const legacyUserKeys = ["bw_current_user_v7", "bw_current_user_v6", "bw_current_user_v5"];
-      const legacyUsersDbKeys = ["bw_users_db_v7", "bw_users_db_v6", "bw_users_db_v5"];
+    function getAdsConfig() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADS_CONFIG) || "null");
+      return { ...DEFAULT_ADS, ...(saved || {}) };
+    }
 
-      if (!localStorage.getItem(STORAGE_KEYS.USERS_DB)) {
-        for (const k of legacyUsersDbKeys) {
-          const raw = localStorage.getItem(k);
-          if (raw) {
-            localStorage.setItem(STORAGE_KEYS.USERS_DB, raw);
-            break;
-          }
-        }
-      }
-      if (!localStorage.getItem(STORAGE_KEYS.USER)) {
-        for (const k of legacyUserKeys) {
-          const raw = localStorage.getItem(k);
-          if (raw) {
-            localStorage.setItem(STORAGE_KEYS.USER, raw);
-            break;
-          }
-        }
-      }
-    })();
+    function applyAdsToUI() {
+      const ads = getAdsConfig();
+      document.getElementById("entryAdTitle").textContent = ads.entryTitle;
+      document.getElementById("entryAdText").textContent = ads.entryText;
+      document.getElementById("freeAdTitle").textContent = ads.freeTitle;
+      document.getElementById("freeAdText").textContent = ads.freeText;
+      document.getElementById("exitAdTitle").textContent = ads.exitTitle;
+      document.getElementById("exitAdText").textContent = ads.exitText;
+      document.getElementById("freeRoomAdBanner").style.display = currentRoom.id === 1 ? "flex" : "none";
+    }
 
     const ROOMS = Array.from({ length: 100 }, (_, idx) => {
       const id = idx + 1;
@@ -1367,6 +1560,186 @@
     let activeCommunity = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVE_COMM) || "null");
     let communityChatsMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMM_CHATS) || "{}");
     let roomPlayersMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.ROOM_COUNTS) || "{}");
+    let ledgerMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEDGER_MAP) || "{}");
+    let offersBonusesList = JSON.parse(localStorage.getItem(STORAGE_KEYS.OFFERS_BONUSES) || "[]");
+    let seenSocialTs = Number(localStorage.getItem(STORAGE_KEYS.SEEN_SOCIAL_TS) || "0");
+
+    function userKey(name) {
+      return String(name || "invitado").toLowerCase().replace(/[^a-z0-9_]/g, "_");
+    }
+
+    function recordFinancialMovement(targetName, type, amountDelta, detail, meta = {}) {
+      const cleanName = targetName || (currentUser ? currentUser.name : "Invitado");
+      const key = userKey(cleanName);
+      const entry = {
+        id: "TX-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        user: cleanName,
+        type,
+        amountDelta: Number(Number(amountDelta || 0).toFixed(2)),
+        detail: String(detail || ""),
+        roomId: currentRoom.id,
+        ts: Date.now(),
+        ...meta
+      };
+
+      ledgerMap[key] = ledgerMap[key] || [];
+      ledgerMap[key].unshift(entry);
+      if (ledgerMap[key].length > 200) ledgerMap[key] = ledgerMap[key].slice(0, 200);
+      localStorage.setItem(STORAGE_KEYS.LEDGER_MAP, JSON.stringify(ledgerMap));
+
+      if (db) {
+        db.ref(`bingo_web/ledgers/${key}/${entry.id}`).set(entry);
+      }
+    }
+
+    function pushOfferOrBonusNotification(kind, title, message, targetUser = "ALL", amountBs = 0) {
+      const item = {
+        id: "OB-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+        kind,
+        title,
+        message,
+        targetUser,
+        amountBs: Number(amountBs || 0),
+        ts: Date.now()
+      };
+      offersBonusesList.unshift(item);
+      if (offersBonusesList.length > 80) offersBonusesList = offersBonusesList.slice(0, 80);
+      localStorage.setItem(STORAGE_KEYS.OFFERS_BONUSES, JSON.stringify(offersBonusesList));
+
+      if (db) {
+        db.ref(`bingo_web/offers_bonuses/${item.id}`).set(item);
+      }
+
+      const appliesToMe = targetUser === "ALL" || (currentUser && currentUser.name.toLowerCase() === String(targetUser).toLowerCase());
+      if (appliesToMe) {
+        showToast(`${kind === "bono" ? "🎁 Bono BINGO-WEB" : "📣 Oferta BINGO-WEB"}: ${title}`);
+      }
+      refreshSocialOffersBadge();
+    }
+
+    function getVisibleSocialAndOfferItems() {
+      const chatKey = getActiveChannelKey();
+      const chatMsgs = (communityChatsMap[chatKey] || []).map(m => ({
+        id: m.id,
+        kind: "chat",
+        title: `Chat • ${m.sender}`,
+        message: m.type === "sticker" ? `Sticker: ${m.sticker}` : (m.type === "image" ? "Compartió una foto" : (m.type === "audio" ? "Envió una nota de voz" : (m.text || ""))),
+        ts: m.ts || 0
+      }));
+
+      const myName = currentUser ? currentUser.name.toLowerCase() : "";
+      const myOffers = offersBonusesList
+        .filter(o => o.targetUser === "ALL" || (myName && String(o.targetUser).toLowerCase() === myName))
+        .map(o => ({
+          id: o.id,
+          kind: o.kind || "oferta",
+          title: o.title,
+          message: o.message + (o.amountBs > 0 ? ` (+${Number(o.amountBs).toFixed(2)} Bs)` : ""),
+          ts: o.ts || 0
+        }));
+
+      return [...chatMsgs, ...myOffers].sort((a, b) => b.ts - a.ts);
+    }
+
+    function refreshSocialOffersBadge() {
+      const items = getVisibleSocialAndOfferItems();
+      const unread = items.filter(it => (it.ts || 0) > seenSocialTs).length;
+      const badge = document.getElementById("socialOffersBadge");
+      if (badge) badge.textContent = String(unread);
+    }
+
+    function openSocialAndOffersModal() {
+      const items = getVisibleSocialAndOfferItems();
+      const listEl = document.getElementById("socialOffersList");
+      if (!items.length) {
+        listEl.innerHTML = `<div class="list-card">Sin novedades de chat, ofertas o bonos por ahora.</div>`;
+      } else {
+        listEl.innerHTML = items.slice(0, 35).map(it => {
+          const tag = it.kind === "bono" ? "🎁 BONO" : (it.kind === "oferta" ? "📣 OFERTA" : "💬 CHAT");
+          return `
+            <div class="list-card">
+              <strong>${tag} • ${escapeHtml(it.title)}</strong><br/>
+              <span>${escapeHtml(it.message)}</span><br/>
+              <small style="color:var(--text-muted);">${new Date(it.ts || Date.now()).toLocaleString()}</small>
+            </div>
+          `;
+        }).join("");
+      }
+      seenSocialTs = Date.now();
+      localStorage.setItem(STORAGE_KEYS.SEEN_SOCIAL_TS, String(seenSocialTs));
+      refreshSocialOffersBadge();
+      openModal("socialOffersModal");
+    }
+
+function openLedgerModal() {
+      if (!currentUser) {
+        showToast("Abre o registra tu cuenta para ver tu historial financiero.");
+        openAccountModal();
+        return;
+      }
+      const key = userKey(currentUser.name);
+      const entries = ledgerMap[key] || [];
+      const sumEl = document.getElementById("ledgerSummaryBox");
+      const listEl = document.getElementById("ledgerEntriesList");
+
+      const totalCredits = entries.filter(e => e.amountDelta > 0).reduce((acc, e) => acc + Number(e.amountDelta || 0), 0);
+      const totalDebits = entries.filter(e => e.amountDelta < 0).reduce((acc, e) => acc + Math.abs(Number(e.amountDelta || 0)), 0);
+
+      sumEl.innerHTML = `
+        Jugador: <strong>${escapeHtml(currentUser.name)}</strong> • Saldo actual: <strong>${getUserBalance().toFixed(2)} Bs</strong><br/>
+        Ingresos/Bonos registrados: <strong style="color:#4ade80;">+${totalCredits.toFixed(2)} Bs</strong> • Consumos/Retiros: <strong style="color:#fca5a5;">-${totalDebits.toFixed(2)} Bs</strong>
+      `;
+
+      if (!entries.length) {
+        listEl.innerHTML = `<div class="list-card">Aún no hay movimientos registrados en tu historial.</div>`;
+      } else {
+        listEl.innerHTML = entries.map(e => {
+          const sign = e.amountDelta > 0 ? "+" : "";
+          const color = e.amountDelta > 0 ? "#4ade80" : (e.amountDelta < 0 ? "#fca5a5" : "#fde68a");
+          return `
+            <div class="list-card">
+              <div style="display:flex; justify-content:space-between; gap:8px;">
+                <strong>${escapeHtml(e.type.toUpperCase())}</strong>
+                <strong style="color:${color};">${sign}${Number(e.amountDelta || 0).toFixed(2)} Bs</strong>
+              </div>
+              <div>${escapeHtml(e.detail)}</div>
+              <small style="color:var(--text-muted);">Sala ${e.roomId || 1} • ${new Date(e.ts || Date.now()).toLocaleString()}</small>
+            </div>
+          `;
+        }).join("");
+      }
+      openModal("ledgerModal");
+    }
+
+    function acceptLegalConsent() {
+      const c1 = document.getElementById("chkLegalRules").checked;
+      const c2 = document.getElementById("chkLegalAds").checked;
+      const c3 = document.getElementById("chkLegalFinance").checked;
+      const c4 = document.getElementById("chkLegalDevice").checked;
+
+      if (!c1 || !c2 || !c3 || !c4) {
+        showToast("Debes marcar las 4 casillas de permisos legales para continuar.");
+        return;
+      }
+
+      const record = {
+        accepted: true,
+        rules: true,
+        exclusiveAds: true,
+        financialAnalytics: true,
+        devicePermissions: true,
+        acceptedAt: Date.now()
+      };
+      localStorage.setItem(STORAGE_KEYS.LEGAL_CONSENT, JSON.stringify(record));
+      if (db) {
+        db.ref(`bingo_web/consents/${CLIENT_NODE_ID}`).set({
+          ...record,
+          user: currentUser ? currentUser.name : "Invitado"
+        });
+      }
+      closeModal("legalConsentModal");
+      showToast("Permisos legales aceptados. ¡Bienvenido a BINGO WEB!");
+    }
 
     function isCommunityCreator() {
       return !!(activeCommunity && activeCommunity.ownerId && activeCommunity.ownerId === CLIENT_NODE_ID);
@@ -1405,6 +1778,7 @@
     function goBackAction() {
       const openBackdrop = document.querySelector(".modal-backdrop.open");
       if (openBackdrop) {
+        if (openBackdrop.id === "legalConsentModal") return;
         openBackdrop.classList.remove("open");
         return;
       }
@@ -1416,14 +1790,23 @@
       }
     }
 
-    function exitOrResetAction() {
+    function exitAndResetGameFromBoard() {
+      applyAdsToUI();
+      openModal("exitAdModal");
+    }
+
+    function confirmExitAndReset() {
+      closeModal("exitAdModal");
       stopAutoDraw();
+      selectedCardQty = 0;
+      activeCards = [];
+      document.querySelectorAll(".qty-btn").forEach(b => b.classList.remove("active"));
       if (currentRoom.id > 1) {
         enterRoom(1);
-        showToast("Regresaste a Sala 1 Gratis.");
       } else {
         resetCurrentGame(true);
       }
+      showToast("Juego reiniciado y sesión de partida cerrada.");
     }
 
     function toggleVoice() {
@@ -1448,7 +1831,7 @@
       return [start, end];
     }
 
-function getBallLetter(num) {
+    function getBallLetter(num) {
       if (num <= 15) return "B";
       if (num <= 30) return "I";
       if (num <= 45) return "N";
@@ -1503,6 +1886,39 @@ function getBallLetter(num) {
           }
         });
 
+        db.ref("bingo_web/ads_config").on("value", (snap) => {
+          const val = snap.val();
+          if (val && typeof val === "object") {
+            localStorage.setItem(STORAGE_KEYS.ADS_CONFIG, JSON.stringify(val));
+            applyAdsToUI();
+          }
+        });
+
+        db.ref("bingo_web/offers_bonuses").on("value", (snap) => {
+          const val = snap.val() || {};
+          const arr = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          if (arr.length) {
+            offersBonusesList = arr;
+            localStorage.setItem(STORAGE_KEYS.OFFERS_BONUSES, JSON.stringify(offersBonusesList));
+            refreshSocialOffersBadge();
+          }
+        });
+
+        db.ref("bingo_web/ledgers").on("value", (snap) => {
+          const val = snap.val() || {};
+          Object.entries(val).forEach(([uKey, txMap]) => {
+            if (txMap && typeof txMap === "object") {
+              const cloudTx = Object.values(txMap).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+              const localTx = ledgerMap[uKey] || [];
+              const merged = new Map();
+              [...cloudTx, ...localTx].forEach(tx => { if (tx && tx.id) merged.set(tx.id, tx); });
+              ledgerMap[uKey] = Array.from(merged.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+            }
+          });
+          localStorage.setItem(STORAGE_KEYS.LEDGER_MAP, JSON.stringify(ledgerMap));
+          if (adminAuthenticated && activeAdminTab === "users") renderAdminTab("users");
+        });
+
         subscribeToActiveChannel();
         attachActiveCommunityChatListener();
         attachAdminInboxListeners();
@@ -1549,7 +1965,7 @@ function getBallLetter(num) {
       });
     }
 
-    function pushChannelStateToCloud(extra = {}) {
+function pushChannelStateToCloud(extra = {}) {
       if (!db) return;
       const channelKey = getActiveChannelKey();
       db.ref(`bingo_web/channels/${channelKey}`).update({
@@ -1569,10 +1985,18 @@ function getBallLetter(num) {
       commChatListenerRef = db.ref(`bingo_web/comm_chats/${chatKey}`);
       commChatListenerRef.limitToLast(60).on("value", (snap) => {
         const val = snap.val() || {};
+        const prevLen = (communityChatsMap[chatKey] || []).length;
         const msgs = Object.entries(val).map(([key, item]) => ({ id: key, ...item })).sort((a, b) => (a.ts || 0) - (b.ts || 0));
         communityChatsMap[chatKey] = msgs;
         localStorage.setItem(STORAGE_KEYS.COMM_CHATS, JSON.stringify(communityChatsMap));
         renderCommunityChat();
+        refreshSocialOffersBadge();
+        if (msgs.length > prevLen) {
+          const newest = msgs[msgs.length - 1];
+          if (newest && newest.senderNode !== CLIENT_NODE_ID) {
+            showToast(`💬 Chat (${newest.sender}): ${newest.type === "sticker" ? newest.sticker : (newest.text || "nuevo mensaje")}`);
+          }
+        }
       });
     }
 
@@ -1588,6 +2012,7 @@ function getBallLetter(num) {
         communityChatsMap[chatKey].push(msg);
         localStorage.setItem(STORAGE_KEYS.COMM_CHATS, JSON.stringify(communityChatsMap));
         renderCommunityChat();
+        refreshSocialOffersBadge();
       }
     }
 
@@ -1612,7 +2037,6 @@ function getBallLetter(num) {
         const val = snap.val() || {};
         const list = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
         localStorage.setItem(STORAGE_KEYS.DEPOSITS, JSON.stringify(list));
-        updateAdminNotificationBadge();
         if (adminAuthenticated && activeAdminTab === "deposits") renderAdminTab("deposits");
       });
 
@@ -1620,7 +2044,6 @@ function getBallLetter(num) {
         const val = snap.val() || {};
         const list = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
         localStorage.setItem(STORAGE_KEYS.WITHDRAWALS, JSON.stringify(list));
-        updateAdminNotificationBadge();
         if (adminAuthenticated && activeAdminTab === "withdrawals") renderAdminTab("withdrawals");
       });
 
@@ -1656,24 +2079,11 @@ function getBallLetter(num) {
       });
     }
 
-    function updateAdminNotificationBadge() {
-      const deps = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPOSITS) || "[]");
-      const wds = JSON.parse(localStorage.getItem(STORAGE_KEYS.WITHDRAWALS) || "[]");
-      const pendingCount =
-        deps.filter(d => d.status === "pending").length +
-        wds.filter(w => w.status === "pending").length;
-
-      const btn = document.getElementById("adminAlertBtn");
-      const badge = document.getElementById("adminPendingCount");
-      badge.textContent = String(pendingCount);
-      btn.style.display = pendingCount > 0 ? "inline-flex" : "none";
-    }
-
     function getUserBalance() {
       return currentUser ? Number(currentUser.balance || 0) : 0;
     }
 
-    function updateUserBalance(delta) {
+    function updateUserBalance(delta, txType = "ajuste", txDetail = "Actualización de saldo") {
       if (!currentUser) return false;
       const next = Number(currentUser.balance || 0) + delta;
       if (next < 0) return false;
@@ -1689,8 +2099,10 @@ function getBallLetter(num) {
       }
       localStorage.setItem(STORAGE_KEYS.USERS_DB, JSON.stringify(users));
 
+      recordFinancialMovement(currentUser.name, txType, delta, txDetail, { balanceAfter: currentUser.balance });
+
       if (db && currentUser.name) {
-        const safeKey = currentUser.name.toLowerCase().replace(/[^a-z0-9_]/g, "_");
+        const safeKey = userKey(currentUser.name);
         db.ref(`bingo_web/users/${safeKey}`).update({
           name: currentUser.name,
           email: currentUser.email || "",
@@ -1707,6 +2119,7 @@ function getBallLetter(num) {
     function applyRoomVisualTheme() {
       document.body.classList.remove("room-theme-free", "room-theme-standard", "room-theme-high", "room-theme-vip");
       document.body.classList.add(`room-theme-${currentRoom.tier}`);
+      applyAdsToUI();
     }
 
     function refreshHeaderAndBalances() {
@@ -1758,7 +2171,7 @@ function getBallLetter(num) {
       }
     }
 
-function enterRoom(roomId) {
+    function enterRoom(roomId) {
       const target = ROOMS.find(r => r.id === Number(roomId)) || ROOMS[0];
       const requiredBalance = getUnitCardPrice(target);
 
@@ -1842,7 +2255,9 @@ function enterRoom(roomId) {
           openWalletModal();
           return;
         }
-        updateUserBalance(-totalCost);
+        updateUserBalance(-totalCost, "compra_carton", `Apertura de ${count} cartón(es) en ${currentRoom.name}`);
+      } else if (currentUser) {
+        recordFinancialMovement(currentUser.name, "carton_gratis", 0, `Apertura de ${count} cartón(es) gratis en ${currentRoom.name}`);
       }
 
       selectedCardQty = count;
@@ -1858,7 +2273,7 @@ function enterRoom(roomId) {
       showToast(`${count} cartón(es) abierto(s) • Valor c/u: ${unitPrice === 0 ? "Gratis" : unitPrice + " Bs"}.`);
     }
 
-    function evaluateBonus106To120ForDrawnBalls() {
+function evaluateBonus106To120ForDrawnBalls() {
       if (!activeCards.length || !drawnBalls.length) return;
       let addedNow = 0;
       activeCards.forEach((card) => {
@@ -1877,7 +2292,9 @@ function enterRoom(roomId) {
 
       if (addedNow > 0) {
         bonusEarnedThisRound = Number((bonusEarnedThisRound + addedNow).toFixed(2));
-        if (currentUser) updateUserBalance(addedNow);
+        if (currentUser) {
+          updateUserBalance(addedNow, "bono_106_120", `Bono especial números 106–120 en ${currentRoom.name}`);
+        }
         showToast(`🌟 ¡Bono 106–120! +${addedNow.toFixed(2)} Bs por tener número(s) sorteado(s) del 106 al 120.`);
       }
     }
@@ -2008,7 +2425,9 @@ function enterRoom(roomId) {
         const playerGain = Number((grossPool * currentRoom.payoutRate).toFixed(2));
         const bingoWebFee = Number((grossPool * 0.10).toFixed(2));
         currentRoom.accumulatedPot = Math.max(0, Number((grossPool - playerGain - bingoWebFee).toFixed(2)));
-        if (currentUser && playerGain > 0) updateUserBalance(playerGain);
+        if (currentUser && playerGain > 0) {
+          updateUserBalance(playerGain, "premio_bingo", `Victoria (${winnerInfo.pattern}) en ${currentRoom.name}`);
+        }
         prizeMsg = ` • Ganancia (${Math.round(currentRoom.payoutRate * 100)}%): +${playerGain.toFixed(2)} Bs`;
       }
 
@@ -2063,7 +2482,7 @@ function enterRoom(roomId) {
       }).join("");
     }
 
-function drawNextBall() {
+    function drawNextBall() {
       if (activeCommunity && activeCommunity.ownerId && activeCommunity.ownerId !== CLIENT_NODE_ID) {
         showToast("Solo el creador de la comunidad puede lanzar bolas en esta sala.");
         return;
@@ -2221,7 +2640,7 @@ function drawNextBall() {
       }
     }
 
-    function leaveCommunity() {
+function leaveCommunity() {
       activeCommunity = null;
       localStorage.removeItem(STORAGE_KEYS.ACTIVE_COMM);
       updateCommunityUI();
@@ -2313,7 +2732,7 @@ function drawNextBall() {
       }
     }
 
-function renderCommunityChat() {
+    function renderCommunityChat() {
       const chatBox = document.getElementById("communityChatBox");
       const chatKey = getActiveChannelKey();
       const msgs = communityChatsMap[chatKey] || [];
@@ -2465,7 +2884,7 @@ function renderCommunityChat() {
       localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
 
       if (db && currentUser.name) {
-        const safeKey = name.toLowerCase().replace(/[^a-z0-9_]/g, "_");
+        const safeKey = userKey(name);
         db.ref(`bingo_web/users/${safeKey}`).update({
           name: currentUser.name,
           email: currentUser.email || "",
@@ -2481,7 +2900,7 @@ function renderCommunityChat() {
       showToast(`Perfil listo: ${currentUser.name} (Saldo: ${getUserBalance().toFixed(2)} Bs).`);
     }
 
-    function recoverAccountInfo() {
+function recoverAccountInfo() {
       const nameOrEmail = (document.getElementById("accNameInput").value || document.getElementById("accEmailInput").value || "").trim().toLowerCase();
       if (!nameOrEmail) {
         showToast("Escribe tu seudónimo, nombre o correo para recuperar tu cuenta.");
@@ -2609,13 +3028,25 @@ function renderCommunityChat() {
       }
     }
 
-function isSuspiciousOrFakeRef(ref) {
+    function isSuspiciousOrFakeRef(ref) {
       const clean = String(ref || "").trim();
       const lower = clean.toLowerCase();
       if (clean.length < 6) return true;
       if (/^(0+|1+|123456+|654321+|987654+)$/.test(clean)) return true;
       if (/(fake|falso|prueba|test|dummy|xxx)/.test(lower)) return true;
       return false;
+    }
+
+    function dispatchSilentAdminEmail(subject, body) {
+      try {
+        const mailUrl = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const link = document.createElement("a");
+        link.href = mailUrl;
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        setTimeout(() => link.remove(), 400);
+      } catch (_) {}
     }
 
     async function submitDepositRequest() {
@@ -2677,6 +3108,13 @@ function isSuspiciousOrFakeRef(ref) {
 
       if (db) await db.ref(`bingo_web/admin_inbox/deposits/${req.id}`).set(req);
 
+      recordFinancialMovement(currentUser.name, "recarga_reportada", 0, `Recarga OCR reportada por ${amount} Bs (Ref: ${ref})`, { ref, status: "pending" });
+
+      dispatchSilentAdminEmail(
+        `[BINGO WEB] Recarga OCR - ${currentUser.name} (${amount} Bs)`,
+        `Jugador: ${currentUser.name}\nCorreo: ${currentUser.email || "N/A"}\nMonto: ${amount} Bs\nReferencia: ${ref}\nOCR Verificado: ${req.ocrVerified ? "Sí" : "Revisar"}\nID: ${req.id}`
+      );
+
       document.getElementById("depAmountInput").value = "";
       document.getElementById("depRefInput").value = "";
       document.getElementById("ocrStatusHint").textContent = "";
@@ -2684,9 +3122,8 @@ function isSuspiciousOrFakeRef(ref) {
       lastOcrDetectedRefs = [];
       lastOcrDetectedAmounts = [];
       if (fileInput) fileInput.value = "";
-      updateAdminNotificationBadge();
       closeModal("walletModal");
-      showToast("Recarga enviada con respaldo de captura y lectura OCR.");
+      showToast("Recarga enviada en privado al administrador (OCR y respaldo guardados).");
     }
 
     async function submitWithdrawRequest() {
@@ -2705,7 +3142,7 @@ function isSuspiciousOrFakeRef(ref) {
         return;
       }
 
-      updateUserBalance(-amount);
+      updateUserBalance(-amount, "retiro_solicitado", `Solicitud de retiro a ${dest}`);
       const req = {
         id: "WD-" + Date.now() + "-" + CLIENT_NODE_ID.slice(-4),
         email: currentUser.email || "",
@@ -2723,9 +3160,13 @@ function isSuspiciousOrFakeRef(ref) {
 
       if (db) await db.ref(`bingo_web/admin_inbox/withdrawals/${req.id}`).set(req);
 
-      updateAdminNotificationBadge();
+      dispatchSilentAdminEmail(
+        `[BINGO WEB] Solicitud de Retiro - ${currentUser.name} (${amount} Bs)`,
+        `Jugador: ${currentUser.name}\nMonto: ${amount} Bs\nPago Móvil: ${dest}\nID: ${req.id}\nHorario de pagos: 6 a 8 AM y 7 a 9 PM.`
+      );
+
       closeModal("walletModal");
-      showToast("Retiro solicitado. Pagos de 6 a 8 AM y de 7 a 9 PM.");
+      showToast("Retiro enviado en privado. Pagos de 6 a 8 AM y de 7 a 9 PM.");
     }
 
     let marqueeTapCount = 0;
@@ -2768,7 +3209,7 @@ function isSuspiciousOrFakeRef(ref) {
       renderAdminTab(activeAdminTab);
     }
 
-    function recoverAdminPassword() {
+function recoverAdminPassword() {
       const subject = "Recuperación de clave Admin - Bingo Web";
       const body = `Clave administrativa actual configurada: ${getAdminPassword()}`;
       window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -2817,6 +3258,71 @@ function isSuspiciousOrFakeRef(ref) {
       window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
+    function grantCustomBonusToUser(encodedName) {
+      const targetName = decodeURIComponent(encodedName);
+      const amtInput = document.getElementById(`bonusAmt_${userKey(targetName)}`);
+      const titleInput = document.getElementById(`bonusTitle_${userKey(targetName)}`);
+      const amount = Number(amtInput ? amtInput.value : 0);
+      const title = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : "Bono Personalizado BINGO-WEB";
+
+      if (!amount || amount <= 0) {
+        showToast("Ingresa un monto de bono mayor a 0 Bs.");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS_DB) || "[]");
+      const u = users.find(x => (x.name || "").toLowerCase() === targetName.toLowerCase());
+      if (u) {
+        u.balance = Number((Number(u.balance || 0) + amount).toFixed(2));
+        localStorage.setItem(STORAGE_KEYS.USERS_DB, JSON.stringify(users));
+      }
+
+      recordFinancialMovement(targetName, "bono_admin", amount, `${title} asignado por administración`, { balanceAfter: u ? u.balance : amount });
+
+      if (db) {
+        const safeKey = userKey(targetName);
+        db.ref(`bingo_web/users/${safeKey}/balance`).transaction((curr) => Number((Number(curr || 0) + amount).toFixed(2)));
+      }
+
+      if (currentUser && currentUser.name.toLowerCase() === targetName.toLowerCase()) {
+        currentUser.balance = u ? u.balance : Number((Number(currentUser.balance || 0) + amount).toFixed(2));
+        localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+        refreshHeaderAndBalances();
+      }
+
+      pushOfferOrBonusNotification("bono", title, `Recibiste un bono especial adaptado a tu perfil en BINGO-WEB.`, targetName, amount);
+      renderAdminTab("users");
+      showToast(`Bono de ${amount.toFixed(2)} Bs enviado a ${targetName}.`);
+    }
+
+    function sendGlobalOfferFromAdmin() {
+      const title = document.getElementById("globalOfferTitle").value.trim();
+      const msg = document.getElementById("globalOfferMsg").value.trim();
+      if (!title || !msg) {
+        showToast("Completa título y mensaje de la oferta.");
+        return;
+      }
+      pushOfferOrBonusNotification("oferta", title, msg, "ALL", 0);
+      document.getElementById("globalOfferTitle").value = "";
+      document.getElementById("globalOfferMsg").value = "";
+      showToast("Oferta enviada a las notificaciones de jugadores.");
+    }
+
+    function saveAdsFromAdmin() {
+      const nextAds = {
+        entryTitle: document.getElementById("adEntryTitleInput").value.trim() || DEFAULT_ADS.entryTitle,
+        entryText: document.getElementById("adEntryTextInput").value.trim() || DEFAULT_ADS.entryText,
+        freeTitle: document.getElementById("adFreeTitleInput").value.trim() || DEFAULT_ADS.freeTitle,
+        freeText: document.getElementById("adFreeTextInput").value.trim() || DEFAULT_ADS.freeText,
+        exitTitle: document.getElementById("adExitTitleInput").value.trim() || DEFAULT_ADS.exitTitle,
+        exitText: document.getElementById("adExitTextInput").value.trim() || DEFAULT_ADS.exitText
+      };
+      localStorage.setItem(STORAGE_KEYS.ADS_CONFIG, JSON.stringify(nextAds));
+      if (db) db.ref("bingo_web/ads_config").set(nextAds);
+      applyAdsToUI();
+      showToast("Publicidad de BINGO-WEB actualizada.");
+    }
+
     function renderAdminTab(tab) {
       activeAdminTab = tab;
       const box = document.getElementById("adminTabContent");
@@ -2862,9 +3368,79 @@ function isSuspiciousOrFakeRef(ref) {
         `).join("");
       } else if (tab === "users") {
         const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS_DB) || "[]");
-        box.innerHTML = users.length
-          ? users.map(u => `<div class="list-card"><strong>${escapeHtml(u.name)}</strong> ${u.email ? `(${escapeHtml(u.email)})` : ""} • Pago Móvil: ${escapeHtml(u.bank || "")} ${escapeHtml(u.phone || "")} • Saldo: <strong>${Number(u.balance || 0).toFixed(2)} Bs</strong></div>`).join("")
-          : "<div class='list-card'>Aún no hay jugadores registrados.</div>";
+        const offerComposerHtml = `
+          <div class="list-card">
+            <strong>📣 Enviar Oferta General a Notificaciones</strong>
+            <div class="field-group" style="margin-top:6px;">
+              <input type="text" id="globalOfferTitle" class="input" placeholder="Título de la oferta (ej. Promo Salas VIP)" />
+            </div>
+            <div class="field-group">
+              <input type="text" id="globalOfferMsg" class="input" placeholder="Detalle de la oferta o beneficio" />
+            </div>
+            <button class="btn btn-gold" onclick="sendGlobalOfferFromAdmin()">Publicar Oferta</button>
+          </div>
+        `;
+
+        if (!users.length) {
+          box.innerHTML = offerComposerHtml + "<div class='list-card'>Aún no hay jugadores registrados para analizar.</div>";
+          return;
+        }
+
+        const usersCardsHtml = users.map(u => {
+          const uKey = userKey(u.name);
+          const txList = ledgerMap[uKey] || [];
+          const totalIn = txList.filter(t => t.amountDelta > 0).reduce((s, t) => s + Number(t.amountDelta || 0), 0);
+          const totalOut = txList.filter(t => t.amountDelta < 0).reduce((s, t) => s + Math.abs(Number(t.amountDelta || 0)), 0);
+          const capacityLabel = totalOut >= 10000 ? "Alta capacidad" : (totalOut >= 2000 ? "Capacidad media" : "Inicial / Recreativa");
+          const safeEnc = encodeURIComponent(u.name);
+
+          return `
+            <div class="list-card">
+              <strong>${escapeHtml(u.name)}</strong> ${u.email ? `(${escapeHtml(u.email)})` : ""}<br/>
+              Saldo: <strong>${Number(u.balance || 0).toFixed(2)} Bs</strong> • Movimientos: <strong>${txList.length}</strong> • Perfil: <strong>${capacityLabel}</strong><br/>
+              <small style="color:var(--text-muted);">Acumulado ingresado/bonos: +${totalIn.toFixed(2)} Bs • Jugado/retirado: -${totalOut.toFixed(2)} Bs</small>
+              <div style="margin-top:6px; display:flex; gap:5px; flex-wrap:wrap;">
+                <input type="number" id="bonusAmt_${uKey}" class="input" style="width:105px; padding:5px 7px;" placeholder="Bono Bs" min="0.5" step="0.5" />
+                <input type="text" id="bonusTitle_${uKey}" class="input" style="flex:1; min-width:130px; padding:5px 7px;" placeholder="Motivo / Bono especial" />
+                <button class="btn btn-green" onclick="grantCustomBonusToUser('${safeEnc}')">🎁 Dar Bono</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        box.innerHTML = offerComposerHtml + usersCardsHtml;
+      } else if (tab === "ads") {
+        const ads = getAdsConfig();
+        box.innerHTML = `
+          <div class="list-card">
+            <strong>📢 Publicidad Exclusiva de BINGO-WEB (Propia o de Terceros)</strong>
+            <div class="field-group" style="margin-top:6px;">
+              <label>Título al Entrar</label>
+              <input type="text" id="adEntryTitleInput" class="input" value="${escapeHtml(ads.entryTitle)}" />
+            </div>
+            <div class="field-group">
+              <label>Texto al Entrar</label>
+              <input type="text" id="adEntryTextInput" class="input" value="${escapeHtml(ads.entryText)}" />
+            </div>
+            <div class="field-group">
+              <label>Título en Sala Gratuita</label>
+              <input type="text" id="adFreeTitleInput" class="input" value="${escapeHtml(ads.freeTitle)}" />
+            </div>
+            <div class="field-group">
+              <label>Texto en Sala Gratuita</label>
+              <input type="text" id="adFreeTextInput" class="input" value="${escapeHtml(ads.freeText)}" />
+            </div>
+            <div class="field-group">
+              <label>Título al Salir</label>
+              <input type="text" id="adExitTitleInput" class="input" value="${escapeHtml(ads.exitTitle)}" />
+            </div>
+            <div class="field-group">
+              <label>Texto al Salir</label>
+              <input type="text" id="adExitTextInput" class="input" value="${escapeHtml(ads.exitText)}" />
+            </div>
+            <button class="btn btn-gold" onclick="saveAdsFromAdmin()">Guardar Pauta Publicitaria</button>
+          </div>
+        `;
       } else if (tab === "security") {
         box.innerHTML = `
           <div class="field-group">
@@ -2876,7 +3452,7 @@ function isSuspiciousOrFakeRef(ref) {
       }
     }
 
-function approveDepositById(id) {
+    function approveDepositById(id) {
       const deps = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEPOSITS) || "[]");
       const item = deps.find(d => d.id === id);
       if (!item || item.status !== "pending") return;
@@ -2886,7 +3462,7 @@ function approveDepositById(id) {
       if (db) {
         db.ref(`bingo_web/admin_inbox/deposits/${id}`).update({ status: "approved", approvedAt: Date.now() });
         if (item.name) {
-          const safeKey = item.name.toLowerCase().replace(/[^a-z0-9_]/g, "_");
+          const safeKey = userKey(item.name);
           db.ref(`bingo_web/users/${safeKey}/balance`).transaction((curr) => Number((Number(curr || 0) + Number(item.amount)).toFixed(2)));
         }
       }
@@ -2903,7 +3479,7 @@ function approveDepositById(id) {
         refreshHeaderAndBalances();
       }
 
-      updateAdminNotificationBadge();
+      recordFinancialMovement(item.name, "recarga_aprobada", Number(item.amount), `Recarga aprobada (Ref: ${item.ref})`);
       renderAdminTab("deposits");
       showToast(`Recarga de ${item.amount} Bs acreditada.`);
     }
@@ -2915,7 +3491,6 @@ function approveDepositById(id) {
       item.status = "rejected";
       localStorage.setItem(STORAGE_KEYS.DEPOSITS, JSON.stringify(deps));
       if (db) db.ref(`bingo_web/admin_inbox/deposits/${id}`).update({ status: "rejected" });
-      updateAdminNotificationBadge();
       renderAdminTab("deposits");
       showToast("Recarga marcada como rechazada.");
     }
@@ -2927,7 +3502,7 @@ function approveDepositById(id) {
       item.status = "paid";
       localStorage.setItem(STORAGE_KEYS.WITHDRAWALS, JSON.stringify(wds));
       if (db) db.ref(`bingo_web/admin_inbox/withdrawals/${id}`).update({ status: "paid", paidAt: Date.now() });
-      updateAdminNotificationBadge();
+      recordFinancialMovement(item.name, "retiro_pagado", 0, `Retiro pagado de ${item.amount} Bs a ${item.dest}`);
       renderAdminTab("withdrawals");
       showToast("Retiro marcado como pagado.");
     }
@@ -2954,9 +3529,10 @@ function approveDepositById(id) {
         }
       }
 
+applyAdsToUI();
       refreshHeaderAndBalances();
       renderTombolaUI();
-      updateAdminNotificationBadge();
+      refreshSocialOffersBadge();
       initRealtimeCloud();
 
       if (urlComm && urlComm !== "general") {
@@ -2964,7 +3540,12 @@ function approveDepositById(id) {
       } else {
         updateCommunityUI();
       }
+
+      const consent = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEGAL_CONSENT) || "null");
+      if (!consent || !consent.accepted) {
+        openModal("legalConsentModal");
+      }
     })();
   </script>
 </body>
-</html>
+</html>   
