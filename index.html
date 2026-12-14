@@ -922,10 +922,90 @@
       text-align: center;
       max-width: 92%;
     }
+
   </style>
+
+<!-- SOPORTE PWA / ACCESO DIRECTO EN CHROME Y SAFARI (IOS / ANDROID) -->
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BINGO-WEB">
+<link id="pwaManifestLink" rel="manifest">
+
 </head>
 <body class="room-theme-free">
   <div id="toast" class="toast"></div>
+
+<!-- ===================================================================== -->
+<!-- MÓDULO PWA / MANIFIESTO DINÁMICO + GUÍA SAFARI (IOS) & CHROME       -->
+<!-- ===================================================================== -->
+<script>
+(function() {
+  "use strict";
+
+  // Genera un manifiesto PWA en memoria para Chrome/Android sin tocar archivos externos
+  function activarManifestDinamico() {
+    try {
+      const linkEl = document.getElementById("pwaManifestLink");
+      if (!linkEl) return;
+
+      const manifestObj = {
+        name: "BINGO-WEB",
+        short_name: "BINGO-WEB",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0f172a",
+        theme_color: "#0f172a",
+        description: "Plataforma interactiva BINGO-WEB con salas, tablero y comunidad."
+      };
+
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      const manifestUrl = URL.createObjectURL(blob);
+      linkEl.setAttribute("href", manifestUrl);
+    } catch (e) {
+      console.warn("[BINGO-WEB PWA] No se pudo inicializar el manifiesto dinámico:", e);
+    }
+  }
+
+  // Inserta una nota de instalación en iPhone/Safari y Chrome dentro del modal de descarga
+  function inyectarGuiaNavegadorEnModal() {
+    const modal = document.getElementById("modalDescargarApk");
+    if (!modal || document.getElementById("boxGuiaIosChrome")) return;
+
+    const tarjeta = modal.firstElementChild;
+    if (!tarjeta) return;
+
+    const guiaBox = document.createElement("div");
+    guiaBox.id = "boxGuiaIosChrome";
+    guiaBox.style.cssText = "background:#111827;border-left:3px solid #a855f7;border-radius:8px;padding:10px 12px;margin-bottom:14px;";
+    guiaBox.innerHTML = `
+      <strong style="font-size:13px;color:#c084fc;display:block;margin-bottom:6px;">🍏 iPhone / Safari o acceso directo en Chrome:</strong>
+      <ul style="margin:0;padding-left:18px;font-size:12px;color:#cbd5e1;line-height:1.55;">
+        <li><strong>En iPhone / iPad (Safari):</strong> Los archivos <code>.apk</code> son exclusivos de Android. En Safari, toca el botón <strong>Compartir</strong> y elige <strong>Agregar a inicio</strong> para abrir BINGO-WEB como app.</li>
+        <li><strong>En Chrome (Android / Escritorio):</strong> También puedes abrir el menú de tres puntos (<code>⋮</code>) y tocar <strong>Instalar aplicación</strong> o <strong>Agregar a la pantalla principal</strong>.</li>
+      </ul>
+    `;
+
+    const botonCerrar = tarjeta.lastElementChild;
+    if (botonCerrar) {
+      tarjeta.insertBefore(guiaBox, botonCerrar);
+    } else {
+      tarjeta.appendChild(guiaBox);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function() {
+      activarManifestDinamico();
+      inyectarGuiaNavegadorEnModal();
+    });
+  } else {
+    activarManifestDinamico();
+    inyectarGuiaNavegadorEnModal();
+  }
+})();
+</script>
 
   <!-- Tubo transparente vertical al lado derecho donde bajan las bolitas -->
   <aside id="rightTransparentTube" class="right-transparent-tube" aria-label="Tubo de bolas sorteadas">
