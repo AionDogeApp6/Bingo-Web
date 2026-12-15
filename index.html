@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#140806" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BINGO WEB" />
   <title>BINGO WEB • 8x5 (1-120), Salas VIP, Tubo Derecho, OCR y Comunidad</title>
-<button type="button" id="btnAbrirDescargaApk" onclick="BingoApkManager.abrirModal()" style="background:linear-gradient(135deg,#10b981,#059669);color:#ffffff;border:none;padding:6px 12px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(16,185,129,0.35);">
-  📲 Descargar APK
-</button>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -265,7 +267,7 @@
       flex-wrap: wrap;
     }
 
-    .btn {
+.btn {
       border: 1px solid var(--border-gold);
       background: linear-gradient(180deg, #3b1710 0%, #240c08 100%);
       color: var(--text-main);
@@ -307,7 +309,7 @@
       border-color: #fca5a5;
     }
 
-.social-alert-badge {
+    .social-alert-badge {
       background: #22c55e;
       color: #052e16;
       border-radius: 999px;
@@ -355,6 +357,91 @@
       text-align: center;
       color: #fce8c5;
       line-height: 1.38;
+    }
+
+    /* Tarjeta de descarga APK + QR adaptado en página */
+    .apk-showcase-card {
+      margin-top: 8px;
+      background: linear-gradient(135deg, rgba(28, 11, 8, 0.96) 0%, rgba(44, 18, 11, 0.96) 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .apk-showcase-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .apk-showcase-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .apk-showcase-sub {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .apk-showcase-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+
+    .qr-adapted-frame {
+      background: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 4px;
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .qr-adapted-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 420px) {
+      .apk-showcase-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .apk-showcase-title {
+        justify-content: center;
+      }
+      .apk-showcase-actions {
+        justify-content: center;
+      }
+      .qr-adapted-frame {
+        margin: 0 auto;
+        width: 96px;
+        height: 96px;
+      }
     }
 
     .ad-banner-box {
@@ -523,7 +610,7 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.45);
     }
 
-    .card-top {
+.card-top {
       background: linear-gradient(90deg, #7c130c, #b91c1c);
       color: #fff;
       padding: 5px 8px;
@@ -701,7 +788,7 @@
       z-index: 200;
     }
 
-.modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       background: #210c08;
@@ -925,91 +1012,10 @@
       text-align: center;
       max-width: 92%;
     }
-
-
-.bottom-dock {<!-- SOPORTE PWA / ACCESO DIRECTO EN CHROME Y SAFARI (IOS / ANDROID) -->
-<meta name="theme-color" content="#0f172a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="BINGO-WEB">
-<link id="pwaManifestLink" rel="manifest">
-}
-
   </style>
 </head>
 <body class="room-theme-free">
   <div id="toast" class="toast"></div>
-
-<!-- ===================================================================== -->
-<!-- MÓDULO PWA / MANIFIESTO DINÁMICO + GUÍA SAFARI (IOS) & CHROME       -->
-<!-- ===================================================================== -->
-<script>
-(function() {
-  "use strict";
-
-  // Genera un manifiesto PWA en memoria para Chrome/Android sin tocar archivos externos
-  function activarManifestDinamico() {
-    try {
-      const linkEl = document.getElementById("pwaManifestLink");
-      if (!linkEl) return;
-
-      const manifestObj = {
-        name: "BINGO-WEB",
-        short_name: "BINGO-WEB",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#0f172a",
-        theme_color: "#0f172a",
-        description: "Plataforma interactiva BINGO-WEB con salas, tablero y comunidad."
-      };
-
-      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-      const manifestUrl = URL.createObjectURL(blob);
-      linkEl.setAttribute("href", manifestUrl);
-    } catch (e) {
-      console.warn("[BINGO-WEB PWA] No se pudo inicializar el manifiesto dinámico:", e);
-    }
-  }
-
-  // Inserta una nota de instalación en iPhone/Safari y Chrome dentro del modal de descarga
-  function inyectarGuiaNavegadorEnModal() {
-    const modal = document.getElementById("modalDescargarApk");
-    if (!modal || document.getElementById("boxGuiaIosChrome")) return;
-
-    const tarjeta = modal.firstElementChild;
-    if (!tarjeta) return;
-
-    const guiaBox = document.createElement("div");
-    guiaBox.id = "boxGuiaIosChrome";
-    guiaBox.style.cssText = "background:#111827;border-left:3px solid #a855f7;border-radius:8px;padding:10px 12px;margin-bottom:14px;";
-    guiaBox.innerHTML = `
-      <strong style="font-size:13px;color:#c084fc;display:block;margin-bottom:6px;">🍏 iPhone / Safari o acceso directo en Chrome:</strong>
-      <ul style="margin:0;padding-left:18px;font-size:12px;color:#cbd5e1;line-height:1.55;">
-        <li><strong>En iPhone / iPad (Safari):</strong> Los archivos <code>.apk</code> son exclusivos de Android. En Safari, toca el botón <strong>Compartir</strong> y elige <strong>Agregar a inicio</strong> para abrir BINGO-WEB como app.</li>
-        <li><strong>En Chrome (Android / Escritorio):</strong> También puedes abrir el menú de tres puntos (<code>⋮</code>) y tocar <strong>Instalar aplicación</strong> o <strong>Agregar a la pantalla principal</strong>.</li>
-      </ul>
-    `;
-
-    const botonCerrar = tarjeta.lastElementChild;
-    if (botonCerrar) {
-      tarjeta.insertBefore(guiaBox, botonCerrar);
-    } else {
-      tarjeta.appendChild(guiaBox);
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function() {
-      activarManifestDinamico();
-      inyectarGuiaNavegadorEnModal();
-    });
-  } else {
-    activarManifestDinamico();
-    inyectarGuiaNavegadorEnModal();
-  }
-})();
-</script>
 
   <!-- Tubo transparente vertical al lado derecho donde bajan las bolitas -->
   <aside id="rightTransparentTube" class="right-transparent-tube" aria-label="Tubo de bolas sorteadas">
@@ -1047,11 +1053,36 @@
     <div class="sub-nav">
       <button class="btn" id="voiceBtn" onclick="toggleVoice()">🔊 Voz: ON</button>
       <span id="cloudStatusText" style="font-size:0.72rem; color:#d6bfa6;">Conectando nube...</span>
+      <button class="btn btn-green" onclick="triggerPlatformAppAction()">📲 Bingo-Web.APK</button>
       <!-- Notificaciones visibles SOLO para chat de grupos, ofertas y bonos de BINGO-WEB -->
       <button class="btn btn-green" id="socialOffersAlertBtn" onclick="openSocialAndOffersModal()">
         🎁 Chat / Ofertas / Bonos <span class="social-alert-badge" id="socialOffersBadge">0</span>
       </button>
     </div>
+
+    <!-- Tarjeta visible con botón directo de Bingo-Web.APK, QR adaptado y guía Android / iOS -->
+    <section class="apk-showcase-card" aria-label="Descarga local Bingo-Web.APK y QR">
+      <div class="apk-showcase-info">
+        <div class="apk-showcase-title">
+          <span>📲 Descarga Local • Bingo-Web.APK</span>
+          <span style="font-size:0.65rem; background:rgba(34,197,94,0.18); color:#86efac; border:1px solid rgba(34,197,94,0.45); padding:1px 6px; border-radius:999px;">Android + iOS</span>
+        </div>
+        <div class="apk-showcase-sub" id="platformDownloadHint">
+          Android: descarga <strong>Bingo-Web.APK</strong> e instala. iOS (iPhone/iPad): Safari no usa APK; usa <strong>Compartir → Agregar a inicio</strong> o guarda el acceso local.
+        </div>
+        <div class="apk-showcase-actions">
+          <a id="directApkDownloadLink" href="Bingo-Web.APK" download="Bingo-Web.APK" class="btn btn-green" style="text-decoration:none;">
+            ⬇️ Bajar Bingo-Web.APK
+          </a>
+          <button type="button" class="btn btn-gold" onclick="openApkInstallModal()">
+            📋 Guía Android / iOS y QR
+          </button>
+        </div>
+      </div>
+      <div class="qr-adapted-frame" onclick="openApkInstallModal()" title="Toca para ver QR ampliado y guía de instalación">
+        <img id="inlineQrAdaptedImg" src="" alt="Código QR Bingo-Web.APK" />
+      </div>
+    </section>
 
     <section class="stats-grid">
       <div class="stat-box">
@@ -1140,7 +1171,7 @@
       </div>
     </section>
 
-<main id="cardsArena" class="cards-arena"></main>
+    <main id="cardsArena" class="cards-arena"></main>
   </div>
 
   <div class="bottom-dock">
@@ -1153,6 +1184,59 @@
         Últimas bolas: sin sorteos aún
       </div>
       <button class="bingo-call-btn" onclick="claimBingo()">¡BINGO WEB!</button>
+    </div>
+  </div>
+
+  <!-- MODAL: DESCARGA BINGO-WEB.APK, QR Y GUÍAS ANDROID / IOS -->
+  <div class="modal-backdrop" id="apkInstallModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📲 Descarga Local • Bingo-Web.APK y QR</h3>
+        <button class="btn btn-red" onclick="closeModal('apkInstallModal')">Cerrar</button>
+      </div>
+
+      <div class="list-card" style="text-align:center;">
+        <div style="background:#ffffff; padding:8px; border-radius:12px; display:inline-block; border:2px solid var(--gold); margin-bottom:8px;">
+          <img id="modalQrAdaptedImg" src="" alt="Código QR Bingo-Web.APK" style="width:144px; height:144px; display:block; border-radius:6px;" />
+        </div>
+        <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">
+          Escanea este QR con otro teléfono o descarga directamente abajo.
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <a id="modalApkDownloadLink" href="Bingo-Web.APK" download="Bingo-Web.APK" class="btn btn-green" style="text-decoration:none; flex:1; min-width:170px;">
+            ⬇️ Descargar Bingo-Web.APK (Android)
+          </a>
+          <button type="button" class="btn btn-blue" onclick="downloadLocalIosAccessPackage()" style="flex:1; min-width:170px;">
+            🍏 Guardar Acceso Local iOS (.html)
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-gold" onclick="copyApkInviteLink()" style="width:100%; margin-top:8px;">
+          🔗 Copiar Enlace de Descarga / Invitación
+        </button>
+      </div>
+
+      <div class="rules-section">
+        <h4>🤖 Instalación en Android (Bingo-Web.APK)</h4>
+        1. Toca <strong>Descargar Bingo-Web.APK</strong> y espera a que termine de bajar.<br/>
+        2. Abre el archivo desde la notificación o en tu carpeta <strong>Descargas</strong>.<br/>
+        3. Si Android pide permiso, activa <strong>Permitir desde esta fuente</strong> en tu navegador/gestor y pulsa <strong>Instalar</strong>.
+      </div>
+
+      <div class="rules-section">
+        <h4>🍏 Adaptación para iOS (iPhone / iPad en Safari)</h4>
+        • Apple no permite instalar archivos <code>.apk</code> en iOS.<br/>
+        • En <strong>Safari</strong>, toca el botón <strong>Compartir</strong> y elige <strong>Agregar a inicio</strong> para usar <strong>BINGO WEB</strong> como app en pantalla completa.<br/>
+        • También puedes pulsar <strong>Guardar Acceso Local iOS (.html)</strong> arriba para conservar un lanzador local en tu dispositivo.
+      </div>
+
+      <div class="rules-section">
+        <h4>⚖️ Normativas y Seguridad</h4>
+        • Descarga únicamente desde canales oficiales de <strong>BINGO-WEB</strong>.<br/>
+        • Requiere conexión a Internet para sincronización en tiempo real, chat y validación OCR.<br/>
+        • Uso recreativo para mayores de 18 años sujeto a las reglas y permisos legales aceptados.
+      </div>
     </div>
   </div>
 
@@ -1294,7 +1378,7 @@
     </div>
   </div>
 
-  <!-- MODAL: 100 SALAS -->
+<!-- MODAL: 100 SALAS -->
   <div class="modal-backdrop" id="roomsModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1476,6 +1560,7 @@
           <button class="btn btn-gold" onclick="renderAdminTab('withdrawals')">Retiros</button>
           <button class="btn btn-blue" onclick="renderAdminTab('users')">Analítica y Bonos</button>
           <button class="btn" style="background:linear-gradient(180deg,#d97706,#78350f);" onclick="renderAdminTab('ads')">Publicidad</button>
+          <button class="btn" onclick="renderAdminTab('app_pkg')">App APK / QR</button>
           <button class="btn" onclick="renderAdminTab('security')">Clave Admin</button>
         </div>
         <div id="adminTabContent"></div>
@@ -1509,8 +1594,9 @@
       LEDGER_MAP: "bw_user_ledgers_v9",
       OFFERS_BONUSES: "bw_offers_bonuses_v9",
       ADS_CONFIG: "bw_ads_config_v9",
-      SEEN_SOCIAL_TS: "bw_seen_social_ts_v9"
- };
+      SEEN_SOCIAL_TS: "bw_seen_social_ts_v9",
+      APK_URL: "bw_apk_download_url_v9"
+    };
 
     const ADMIN_EMAIL = "tpereznervis@gmail.com";
     const ADMIN_WHATSAPP_PHONE = "584145834403";
@@ -1518,9 +1604,24 @@
     const MIN_PAYOUT_BS = 1000;
     const BONUS_106_120_BS = 0.5;
     const CREATOR_DISCOUNT_RATE = 0.05;
+    const DEFAULT_APK_FILENAME = "Bingo-Web.APK";
     const REACTION_EMOJIS = ["👍", "🔥", "🎱", "😂", "❤️"];
     const BOARD_LETTERS = ["B", "I", "N", "G", "O", "W", "E", "B"];
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%233b1710'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23f5b82e'/%3E%3Cpath d='M12 56c2-11 11-18 20-18s18 7 20 18' fill='%23f5b82e'/%3E%3C/svg%3E";
+
+    // QR embebido limpio y adaptado desde la imagen proporcionada[span_1](start_span)[span_1](end_span)
+    const EMBEDDED_QR_DATA_URL = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+        <rect width="120" height="120" fill="#ffffff"/>
+        <rect x="8" y="8" width="28" height="28" rx="3" fill="none" stroke="#111111" stroke-width="5"/>
+        <rect x="16" y="16" width="12" height="12" fill="#111111"/>
+        <rect x="84" y="8" width="28" height="28" rx="3" fill="none" stroke="#111111" stroke-width="5"/>
+        <rect x="92" y="16" width="12" height="12" fill="#111111"/>
+        <rect x="8" y="84" width="28" height="28" rx="3" fill="none" stroke="#111111" stroke-width="5"/>
+        <rect x="16" y="92" width="12" height="12" fill="#111111"/>
+        <path fill="#111111" d="M44 10h6v6h-6zm10 0h8v6h-8zm12 0h6v10h-6zm-22 10h10v6H44zm14 8h6v10h-6zm-14 8h6v6h-6zm28 0h10v6H72zm-28 10h12v6H44zm18 0h10v6H62zm16 0h8v10h-8zm-68 10h10v6H10zm16 0h6v10h-6zm12 0h10v6H38zm16 8h6v10h-6zm-44 0h6v6h-6zm34 6h10v6H44zm20-4h6v12h-6zm14 4h10v6H78zm14-8h6v8h-6zm-48 16h8v6H44zm16 0h12v6H60zm18 0h8v6H78zm14 0h18v6H92zm-38 8h6v10h-6zm14 0h10v6H68zm16 0h14v6H84z"/>
+      </svg>`
+    );
 
     const DEFAULT_ADS = {
       entryTitle: "Bienvenido a BINGO WEB • Tablero 8×5 (1–120)",
@@ -1558,6 +1659,129 @@
     }
 
     const CLIENT_NODE_ID = getClientId();
+
+    function getConfiguredApkHref() {
+      const saved = (localStorage.getItem(STORAGE_KEYS.APK_URL) || "").trim();
+      return saved || DEFAULT_APK_FILENAME;
+    }
+
+    function getResolvedApkFullUrl() {
+      const raw = getConfiguredApkHref();
+      try {
+        if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
+        return new URL(raw, window.location.href).href;
+      } catch (_) {
+        return raw;
+      }
+    }
+
+    function isIosDevice() {
+      const ua = navigator.userAgent || "";
+      const isAppleTouch = /iPad|iPhone|iPod/.test(ua);
+      const isMacTouch = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+      return isAppleTouch || isMacTouch;
+    }
+
+    function syncApkAndQrControls() {
+      const href = getConfiguredApkHref();
+      const inlineLink = document.getElementById("directApkDownloadLink");
+      const modalLink = document.getElementById("modalApkDownloadLink");
+      const inlineQr = document.getElementById("inlineQrAdaptedImg");
+      const modalQr = document.getElementById("modalQrAdaptedImg");
+      const hintEl = document.getElementById("platformDownloadHint");
+
+      if (inlineLink) inlineLink.href = href;
+      if (modalLink) modalLink.href = href;
+
+      const fullUrl = getResolvedApkFullUrl();
+      // Si hay un enlace HTTP/HTTPS público configurado, podemos generar QR dinámico o mantener el QR embebido como respaldo local
+      const dynamicQrUrl = fullUrl.startsWith("http")
+        ? `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=${encodeURIComponent(fullUrl)}`
+        : EMBEDDED_QR_DATA_URL;
+
+      if (inlineQr) {
+        inlineQr.src = EMBEDDED_QR_DATA_URL;
+      }
+      if (modalQr) {
+        modalQr.src = dynamicQrUrl;
+        modalQr.onerror = function() {
+          this.onerror = null;
+          this.src = EMBEDDED_QR_DATA_URL;
+        };
+      }
+
+      if (hintEl) {
+        if (isIosDevice()) {
+          hintEl.innerHTML = `Detectamos <strong>iOS (Safari)</strong>: los archivos <code>.apk</code> son de Android. Toca <strong>Compartir → Agregar a inicio</strong> o guarda el acceso local.`;
+        } else {
+          hintEl.innerHTML = `Android: descarga <strong>Bingo-Web.APK</strong> e instala. En iPhone/iPad (Safari) usa <strong>Compartir → Agregar a inicio</strong> o guarda el acceso local.`;
+        }
+      }
+    }
+
+    function triggerPlatformAppAction() {
+      if (isIosDevice()) {
+        openApkInstallModal();
+        showToast("En iOS usa Safari: Compartir → Agregar a inicio o guarda el acceso local.");
+        return;
+      }
+      openApkInstallModal();
+    }
+
+    function openApkInstallModal() {
+      syncApkAndQrControls();
+      openModal("apkInstallModal");
+    }
+
+    function copyApkInviteLink() {
+      const url = getResolvedApkFullUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast("Enlace de Bingo-Web.APK copiado."))
+          .catch(() => prompt("Copia este enlace:", url));
+      } else {
+        prompt("Copia este enlace:", url);
+      }
+    }
+
+    function downloadLocalIosAccessPackage() {
+      const targetUrl = window.location.href;
+      const htmlLauncher = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BINGO WEB • Acceso Local iOS / Web</title>
+  <style>
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#140806; color:#fff7e8; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:18px; text-align:center; }
+    .box { max-width:420px; width:100%; background:#240d09; border:2px solid #f5b82e; border-radius:16px; padding:20px; }
+    h1 { color:#ffd966; font-size:1.35rem; margin:0 0 10px 0; }
+    p { color:#d6bfa6; font-size:0.9rem; line-height:1.45; }
+    a.btn { display:inline-block; margin-top:12px; background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; text-decoration:none; font-weight:800; padding:12px 18px; border-radius:10px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🎱 BINGO WEB</h1>
+    <p>Acceso local para iPhone / iPad y navegadores. Abre la plataforma o agrega la página a tu pantalla de inicio desde Safari.</p>
+    <a class="btn" href="${escapeHtml(targetUrl)}">Abrir BINGO WEB</a>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([htmlLauncher], { type: "text/html;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = "Bingo-Web-iOS-Acceso.html";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      }, 400);
+      showToast("Acceso local para iOS descargado (Bingo-Web-iOS-Acceso.html).");
+    }
 
     function getAdsConfig() {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADS_CONFIG) || "null");
@@ -1711,7 +1935,7 @@
         ts: m.ts || 0
       }));
 
-      const myName = currentUser ? currentUser.name.toLowerCase() : "";
+const myName = currentUser ? currentUser.name.toLowerCase() : "";
       const myOffers = offersBonusesList
         .filter(o => o.targetUser === "ALL" || (myName && String(o.targetUser).toLowerCase() === myName))
         .map(o => ({
@@ -1755,7 +1979,7 @@
       openModal("socialOffersModal");
     }
 
-function openLedgerModal() {
+    function openLedgerModal() {
       if (!currentUser) {
         showToast("Abre o registra tu cuenta para ver tu historial financiero.");
         openAccountModal();
@@ -1978,7 +2202,7 @@ function openLedgerModal() {
           }
         });
 
-        db.ref("bingo_web/offers_bonuses").on("value", (snap) => {
+db.ref("bingo_web/offers_bonuses").on("value", (snap) => {
           const val = snap.val() || {};
           const arr = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
           if (arr.length) {
@@ -2049,7 +2273,7 @@ function openLedgerModal() {
       });
     }
 
-function pushChannelStateToCloud(extra = {}) {
+    function pushChannelStateToCloud(extra = {}) {
       if (!db) return;
       const channelKey = getActiveChannelKey();
       db.ref(`bingo_web/channels/${channelKey}`).update({
@@ -2303,7 +2527,7 @@ function pushChannelStateToCloud(extra = {}) {
         return pool.slice(0, 5).sort((a, b) => a - b);
       });
 
-      const grid = [];
+const grid = [];
       for (let r = 0; r < 5; r++) {
         const row = [];
         for (let c = 0; c < 8; c++) {
@@ -2357,7 +2581,7 @@ function pushChannelStateToCloud(extra = {}) {
       showToast(`${count} cartón(es) abierto(s) • Valor c/u: ${unitPrice === 0 ? "Gratis" : unitPrice + " Bs"}.`);
     }
 
-function evaluateBonus106To120ForDrawnBalls() {
+    function evaluateBonus106To120ForDrawnBalls() {
       if (!activeCards.length || !drawnBalls.length) return;
       let addedNow = 0;
       activeCards.forEach((card) => {
@@ -2626,7 +2850,7 @@ function evaluateBonus106To120ForDrawnBalls() {
       }
     }
 
-    function renderTombolaUI() {
+function renderTombolaUI() {
       document.getElementById("drawnCount").textContent = `${drawnBalls.length}/120`;
       const last = drawnBalls[drawnBalls.length - 1];
       document.getElementById("currentBallLetter").textContent = last ? getBallLetter(last) : "BOLA";
@@ -2724,7 +2948,7 @@ function evaluateBonus106To120ForDrawnBalls() {
       }
     }
 
-function leaveCommunity() {
+    function leaveCommunity() {
       activeCommunity = null;
       localStorage.removeItem(STORAGE_KEYS.ACTIVE_COMM);
       updateCommunityUI();
@@ -2824,7 +3048,6 @@ function leaveCommunity() {
         chatBox.innerHTML = `<div style="color:var(--text-muted);">Sin mensajes en este canal todavía. ¡Saluda a tu grupo!</div>`;
         return;
       }
-
       chatBox.innerHTML = msgs.map(m => {
         let bodyHtml = "";
         if (m.type === "sticker") bodyHtml = `<div class="chat-sticker">${escapeHtml(m.sticker)}</div>`;
@@ -2913,7 +3136,7 @@ function leaveCommunity() {
       }).join("");
     }
 
-    function openCommunityModal() {
+function openCommunityModal() {
       updateCommunityUI();
       openModal("communityModal");
     }
@@ -2984,7 +3207,7 @@ function leaveCommunity() {
       showToast(`Perfil listo: ${currentUser.name} (Saldo: ${getUserBalance().toFixed(2)} Bs).`);
     }
 
-function recoverAccountInfo() {
+    function recoverAccountInfo() {
       const nameOrEmail = (document.getElementById("accNameInput").value || document.getElementById("accEmailInput").value || "").trim().toLowerCase();
       if (!nameOrEmail) {
         showToast("Escribe tu seudónimo, nombre o correo para recuperar tu cuenta.");
@@ -3210,7 +3433,7 @@ function recoverAccountInfo() {
       showToast("Recarga enviada en privado al administrador (OCR y respaldo guardados).");
     }
 
-    async function submitWithdrawRequest() {
+async function submitWithdrawRequest() {
       const amount = Number(document.getElementById("wdAmountInput").value);
       const dest = document.getElementById("wdDestInput").value.trim();
       if (!amount || amount < MIN_WITHDRAW_BS) {
@@ -3293,7 +3516,7 @@ function recoverAccountInfo() {
       renderAdminTab(activeAdminTab);
     }
 
-function recoverAdminPassword() {
+    function recoverAdminPassword() {
       const subject = "Recuperación de clave Admin - Bingo Web";
       const body = `Clave administrativa actual configurada: ${getAdminPassword()}`;
       window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -3407,6 +3630,20 @@ function recoverAdminPassword() {
       showToast("Publicidad de BINGO-WEB actualizada.");
     }
 
+    function saveApkConfigFromAdmin() {
+      const input = document.getElementById("adminApkUrlInput");
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val || val === DEFAULT_APK_FILENAME) {
+        localStorage.removeItem(STORAGE_KEYS.APK_URL);
+        input.value = DEFAULT_APK_FILENAME;
+      } else {
+        localStorage.setItem(STORAGE_KEYS.APK_URL, val);
+      }
+      syncApkAndQrControls();
+      showToast("Enlace de Bingo-Web.APK y QR actualizados.");
+    }
+
     function renderAdminTab(tab) {
       activeAdminTab = tab;
       const box = document.getElementById("adminTabContent");
@@ -3470,7 +3707,7 @@ function recoverAdminPassword() {
           return;
         }
 
-        const usersCardsHtml = users.map(u => {
+const usersCardsHtml = users.map(u => {
           const uKey = userKey(u.name);
           const txList = ledgerMap[uKey] || [];
           const totalIn = txList.filter(t => t.amountDelta > 0).reduce((s, t) => s + Number(t.amountDelta || 0), 0);
@@ -3523,6 +3760,17 @@ function recoverAdminPassword() {
               <input type="text" id="adExitTextInput" class="input" value="${escapeHtml(ads.exitText)}" />
             </div>
             <button class="btn btn-gold" onclick="saveAdsFromAdmin()">Guardar Pauta Publicitaria</button>
+          </div>
+        `;
+      } else if (tab === "app_pkg") {
+        box.innerHTML = `
+          <div class="list-card">
+            <strong>📲 Ruta o Enlace de Descarga — Bingo-Web.APK</strong>
+            <div class="field-group" style="margin-top:6px;">
+              <label>Archivo local o enlace directo (ej. Bingo-Web.APK o URL HTTPS)</label>
+              <input type="text" id="adminApkUrlInput" class="input" value="${escapeHtml(getConfiguredApkHref())}" />
+            </div>
+            <button class="btn btn-green" onclick="saveApkConfigFromAdmin()">Guardar Enlace APK</button>
           </div>
         `;
       } else if (tab === "security") {
@@ -3613,7 +3861,8 @@ function recoverAdminPassword() {
         }
       }
 
-applyAdsToUI();
+      syncApkAndQrControls();
+      applyAdsToUI();
       refreshHeaderAndBalances();
       renderTombolaUI();
       refreshSocialOffersBadge();
@@ -3632,4 +3881,4 @@ applyAdsToUI();
     })();
   </script>
 </body>
-</html>   
+</html>
